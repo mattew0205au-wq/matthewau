@@ -391,7 +391,7 @@
           <a href="https://www.x.com/Matthew_0205au" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center p-3 hover:scale-110 transition shadow-lg">
             <svg class="w-full h-full fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href="https://v.douyin.com/u-TTADd83nE/" target="_blank" rel="noopener noreferrer" title="抖音 Douyin" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg">
+          <a id="social-douyin" href="https://v.douyin.com/u-TTADd83nE/" target="_blank" rel="noopener noreferrer" title="抖音 Douyin" aria-label="抖音 Douyin" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg">
             <i class="fa-brands fa-tiktok"></i>
           </a>
           <a href="https://line.me/ti/p/ZgS5EXbPSF" target="_blank" rel="noopener noreferrer" title="LINE" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg">
@@ -1381,16 +1381,23 @@
         timestamp: Date.now()
       };
       const ipLoc = ipRes ? [ipRes.city, ipRes.region, ipRes.country].filter(Boolean).join(', ') : '定位解析中...';
-      if (!navigator.geolocation) { base.location = ipLoc; base.coords = null; return saveLogToFirebase(base); }
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          base.coords = pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6);
-          base.location = 'GPS 精準定位 (' + base.coords + ')';
-          saveLogToFirebase(base);
-        },
-        () => { base.coords = null; base.location = ipLoc; saveLogToFirebase(base); },
-        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-      );
+      base.location = ipLoc;
+      base.coords = null;
+      saveLogToFirebase(base);
+    }
+
+    // ===== 抖音 / TikTok：內地、香港、澳門用抖音，其餘地區用 TikTok =====
+    const DOUYIN_URL = 'https://v.douyin.com/u-TTADd83nE/';
+    const TIKTOK_URL = 'https://www.tiktok.com/@matthew0205_';
+    async function setupDouyinLink() {
+      const a = $('social-douyin');
+      if (!a) return;
+      const j = await getIpInfo();
+      if (!j) return; // 查不到 IP 時維持抖音連結
+      const cn = ['CN', 'HK', 'MO'].includes(j.country_code);
+      a.href = cn ? DOUYIN_URL : TIKTOK_URL;
+      const label = cn ? '抖音 Douyin' : 'TikTok';
+      a.title = label; a.setAttribute('aria-label', label);
     }
 
     // ===== 商城：幣別與付款 =====
@@ -1470,6 +1477,7 @@
       loadCustomTexts();
       loadNews();
       detectUserCurrencyByIP();
+      setupDouyinLink();
       trackUserAnalytics(startTab);
       if (lsGet('admin_hint') === '1') ensureAuth().catch(() => { });
     });
