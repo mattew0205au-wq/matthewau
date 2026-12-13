@@ -660,7 +660,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
 
   </main>
 
-  <!-- 💳 付款選擇 Modal (PayPal + AlipayHK) -->
+  <!-- 付款選擇 Modal (PayPal + AlipayHK) -->
   <div id="payment-modal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
     <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
@@ -688,7 +688,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
-        <a id="paypal-link-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mattew0205au@gmail.com&currency_code=HKD&amount=5000" target="_blank" rel="noopener noreferrer" class="pay-option items-center justify-between group">
+        <a id="paypal-link-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mattewau0205@gmail.com&currency_code=HKD&amount=5000" target="_blank" rel="noopener noreferrer" class="pay-option items-center justify-between group">
           <div class="flex items-center gap-4">
             <span class="text-3xl" aria-hidden="true">🅿️</span>
             <div class="text-left">
@@ -712,7 +712,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       </div>
 
       <div id="alipay-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
-        <h4 class="font-bold text-white" data-i18n="alipay_scan_title">📱 請使用 AlipayHK App 掃碼付款</h4>
+        <h4 class="font-bold text-white" data-i18n="alipay_scan_title">請使用 AlipayHK App 掃碼付款</h4>
         <p class="text-sm text-gray-300"><span data-i18n="alipay_amount_label">請轉帳金額（港幣）：</span><strong id="alipay-amount" class="text-amber-500"></strong></p>
         <div class="bg-white p-3 rounded-xl inline-block shadow-lg">
           <img src="alipay.jpg" alt="Alipay QR Code" class="w-48 h-48 mx-auto object-contain" onerror="this.onerror=null; this.classList.add('hidden'); document.getElementById('alipay-fallback').classList.remove('hidden');">
