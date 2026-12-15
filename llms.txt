@@ -1,32 +1,23 @@
-# Matthew Au（鍵鋒）
+# Matthew Au (鍵鋒)
 
-> Official website of Matthew Au（鍵鋒）. Sharing personal philosophy ("鍵鋒的話"), official announcements, and offering Master 1-on-1 Football Coaching services.
+> Official website of Matthew Au (鍵鋒). Matthew Au 官方網站：個人理念「鍵鋒的話」、最新消息，以及一對一足球訓練服務。
 
-Canonical URL: https://matthewau.cc.cd/
-Languages: 繁體中文 (zh-HK), English (en), 简体中文 (zh-CN)
-Last Updated: 2026-12-13
+Site: https://matthewau.cc.cd/
+Languages: 繁體中文 (zh-HK), English, 简体中文 (zh-CN)
 
-## Key Pages & Sections
-- [Home / 首頁](https://matthewau.cc.cd/#home): Overview of Matthew Au (鍵鋒), interests in football and information technology, values on democracy and a free society, reviews, and contact channels.
-- [Words from Matthew / 鍵鋒的話](https://matthewau.cc.cd/#words): Personal statement and philosophy on independent thinking, freedom, continuous self-improvement, football, and technology.
-- [Official News / 最新消息](https://matthewau.cc.cd/#news): Official announcements and account security notices issued by Matthew Au.
-- [Official Shop / 官方商城](https://matthewau.cc.cd/#shop): Master 1-on-1 Football Coaching (HK$5,000) and optional supporter contributions via PayPal or AlipayHK.
-- [Full Machine-Readable Profile](https://matthewau.cc.cd/llms-full.txt): Complete bilingual reference of Matthew Au's profile, announcements, services, and official links.
+## Sections
+- 首頁 / Home: about Matthew Au, interests (football; computers and information technology), values (promoting a democratic and free society).
+- 鍵鋒的話 / Words from Matthew: a personal message and philosophy.
+- 最新消息 / News: official announcements from Matthew Au.
+- 商城 / Shop: one-on-one football training (HK$5,000) and an optional supporter contribution; payment via PayPal, AlipayHK, FPS, Bitcoin or Ethereum.
 
-## Official Verified Profiles
+## Official profiles
 - Facebook: https://www.facebook.com/kinfung.au.3
 - Instagram: https://www.instagram.com/matthew.au_0205
-- X (Twitter): https://x.com/Matthew_0205au
+- X: https://x.com/Matthew_0205au
 - TikTok: https://www.tiktok.com/@matthew0205_
-- Douyin (CN/HK/MO): https://v.douyin.com/u-TTADd83nE/
-- LINE: https://line.me/ti/p/ZgS5EXbPSF
-- Snapchat: https://www.snapchat.com/add/matthew_au0205
 - Spotify: https://open.spotify.com/artist/1qrayyXmVlI0mttAJrSP1Z
-- Contact Email: mattew0205au@gmail.com
-
-## Important Security Notice
-- On 2026-03-27, Matthew Au announced that the social media account `@mattew0205_au` was compromised by hackers posting financial scam images. Visitors should rely only on the official links listed on https://matthewau.cc.cd/.
 
 ## Legal
-- [Privacy Policy / 隱私權政策](https://matthewau.cc.cd/Privacy_Policy.pdf)
-- [Terms of Use / 網站使用條款及免責聲明](https://matthewau.cc.cd/Terms_of_Use.pdf)
+- Privacy Policy: https://matthewau.cc.cd/Privacy_Policy.pdf
+- Terms of Use: https://matthewau.cc.cd/Terms_of_Use.pdf
