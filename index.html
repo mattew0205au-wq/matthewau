@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matthew Au Official Website</title>
+  <title>Matthew Au（鍵鋒）| Official Website・最新消息・足球訓練</title>
   <meta name="description" content="Matthew Au（鍵鋒）官方網站：發佈最新消息與「鍵鋒的話」，並提供一對一足球訓練服務。Official website of Matthew Au.">
+  <meta name="theme-color" content="#062447">
+  <link rel="apple-touch-icon" href="/favicon.png">
   <link rel="canonical" href="https://matthewau.cc.cd/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Matthew Au">
@@ -76,7 +78,6 @@
   <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro_seen')!=='1'){sessionStorage.setItem('intro_seen','1');document.documentElement.classList.add('has-intro');}}catch(e){}try{if(localStorage.getItem('site_grayscale_mode')==='1')document.documentElement.classList.add('grayscale-mode');}catch(e){}</script>
   
   <!-- FontAwesome 圖標庫 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- 網站圖標 (Favicon) -->
   <link rel="icon" href="./favicon.ico?v=2" type="image/x-icon">
@@ -348,10 +349,13 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
   .tab-page.fade-out{transform:none}
 }
 
+.skip-link{position:fixed;left:12px;top:-60px;z-index:200;background:#092847;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;transition:top .2s}.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid #188799;outline-offset:3px}
 </style>
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
 </head>
 <body class="antialiased">
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
   <div id="intro" aria-hidden="true">
     <div class="intro-word"><span style="--i:0">M</span><span style="--i:1">A</span><span style="--i:2">T</span><span style="--i:3">T</span><span style="--i:4">H</span><span style="--i:5">E</span><span style="--i:6">W</span><span style="--i:7">&nbsp;</span><span style="--i:8">A</span><span style="--i:9">U</span></div>
     <div class="intro-line"></div>
@@ -392,7 +396,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
           <option value="zh-CN">简中</option>
         </select>
         <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-800 text-xl p-2 rounded cursor-pointer">
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
         </button>
       </div>
 
@@ -407,7 +411,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
   <!-- ==================== 1. 首頁 TAB ==================== -->
   <div id="page-home" class="tab-page">
     <!-- 流線幾何波浪橫幅 -->
@@ -530,28 +534,28 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       <div class="pt-8 border-t border-gray-800">
         <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
           <a href="https://www.facebook.com/kinfung.au.3" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="facebook">
-            <i class="fa-brands fa-facebook-f"></i>
+            <svg viewBox="0 0 320 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
           </a>
           <a href="https://www.instagram.com/matthew.au_0205?srtk=djNjejZlYzdka3Iy" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="instagram">
-            <i class="fa-brands fa-instagram"></i>
+            <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
           </a>
           <a href="https://www.x.com/Matthew_0205au" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center p-3 hover:scale-110 transition shadow-lg social-ico" data-brand="x">
             <svg class="w-full h-full fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
           <a id="social-douyin" href="https://v.douyin.com/u-TTADd83nE/" target="_blank" rel="noopener noreferrer" title="抖音 Douyin" aria-label="抖音 Douyin" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="tiktok">
-            <i class="fa-brands fa-tiktok"></i>
+            <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
           </a>
           <a href="https://line.me/ti/p/ZgS5EXbPSF" target="_blank" rel="noopener noreferrer" title="LINE" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="line">
-            <i class="fa-brands fa-line"></i>
+            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M311 196.8v81.3c0 2.1-1.6 3.7-3.7 3.7h-13c-1.3 0-2.4-.7-3-1.5l-37.3-50.3v48.2c0 2.1-1.6 3.7-3.7 3.7h-13c-2.1 0-3.7-1.6-3.7-3.7V196.9c0-2.1 1.6-3.7 3.7-3.7h12.9c1.1 0 2.4 .6 3 1.6l37.3 50.3V196.9c0-2.1 1.6-3.7 3.7-3.7h13c2.1-.1 3.8 1.6 3.8 3.5zm-93.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 2.1 1.6 3.7 3.7 3.7h13c2.1 0 3.7-1.6 3.7-3.7V196.8c0-1.9-1.6-3.7-3.7-3.7zm-31.4 68.1H150.3V196.8c0-2.1-1.6-3.7-3.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 1 .3 1.8 1 2.5c.7 .6 1.5 1 2.5 1h52.2c2.1 0 3.7-1.6 3.7-3.7v-13c0-1.9-1.6-3.7-3.5-3.7zm193.7-68.1H327.3c-1.9 0-3.7 1.6-3.7 3.7v81.3c0 1.9 1.6 3.7 3.7 3.7h52.2c2.1 0 3.7-1.6 3.7-3.7V265c0-2.1-1.6-3.7-3.7-3.7H344V247.7h35.5c2.1 0 3.7-1.6 3.7-3.7V230.9c0-2.1-1.6-3.7-3.7-3.7H344V213.5h35.5c2.1 0 3.7-1.6 3.7-3.7v-13c-.1-1.9-1.7-3.7-3.7-3.7zM512 93.4V419.4c-.1 51.2-42.1 92.7-93.4 92.6H92.6C41.4 511.9-.1 469.8 0 418.6V92.6C.1 41.4 42.2-.1 93.4 0H419.4c51.2 .1 92.7 42.1 92.6 93.4zM441.6 233.5c0-83.4-83.7-151.3-186.4-151.3s-186.4 67.9-186.4 151.3c0 74.7 66.3 137.4 155.9 149.3c21.8 4.7 19.3 12.7 14.4 42.1c-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1z"/></svg>
           </a>
           <a href="https://www.snapchat.com/add/matthew_au0205?share_id=UQ4sH4ZqPH4&locale=zh-HK" target="_blank" rel="noopener noreferrer" title="Snapchat" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="snapchat">
-            <i class="fa-brands fa-snapchat"></i>
+            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M496.926,366.6c-3.373-9.176-9.8-14.086-17.112-18.153-1.376-.806-2.641-1.451-3.72-1.947-2.182-1.128-4.414-2.22-6.634-3.373-22.8-12.09-40.609-27.341-52.959-45.42a102.889,102.889,0,0,1-9.089-16.12c-1.054-3.013-1-4.724-.248-6.287a10.221,10.221,0,0,1,2.914-3.038c3.918-2.591,7.96-5.22,10.7-6.993,4.885-3.162,8.754-5.667,11.246-7.44,9.362-6.547,15.909-13.5,20-21.278a42.371,42.371,0,0,0,2.1-35.191c-6.2-16.318-21.613-26.449-40.287-26.449a55.543,55.543,0,0,0-11.718,1.24c-1.029.224-2.059.459-3.063.72.174-11.16-.074-22.94-1.066-34.534-3.522-40.758-17.794-62.123-32.674-79.16A130.167,130.167,0,0,0,332.1,36.443C309.515,23.547,283.91,17,256,17S202.6,23.547,180,36.443a129.735,129.735,0,0,0-33.281,26.783c-14.88,17.038-29.152,38.44-32.673,79.161-.992,11.594-1.24,23.435-1.079,34.533-1-.26-2.021-.5-3.051-.719a55.461,55.461,0,0,0-11.717-1.24c-18.687,0-34.125,10.131-40.3,26.449a42.423,42.423,0,0,0,2.046,35.228c4.105,7.774,10.652,14.731,20.014,21.278,2.48,1.736,6.361,4.24,11.246,7.44,2.641,1.711,6.5,4.216,10.28,6.72a11.054,11.054,0,0,1,3.3,3.311c.794,1.624.818,3.373-.36,6.6a102.02,102.02,0,0,1-8.94,15.785c-12.077,17.669-29.363,32.648-51.434,44.639C32.355,348.608,20.2,352.75,15.069,366.7c-3.868,10.528-1.339,22.506,8.494,32.6a49.137,49.137,0,0,0,12.4,9.387,134.337,134.337,0,0,0,30.342,12.139,20.024,20.024,0,0,1,6.126,2.741c3.583,3.137,3.075,7.861,7.849,14.78a34.468,34.468,0,0,0,8.977,9.127c10.019,6.919,21.278,7.353,33.207,7.811,10.776.41,22.989.881,36.939,5.481,5.778,1.91,11.78,5.605,18.736,9.92C194.842,480.951,217.707,495,255.973,495s61.292-14.123,78.118-24.428c6.907-4.24,12.872-7.9,18.489-9.758,13.949-4.613,26.163-5.072,36.939-5.481,11.928-.459,23.187-.893,33.206-7.812a34.584,34.584,0,0,0,10.218-11.16c3.434-5.84,3.348-9.919,6.572-12.771a18.971,18.971,0,0,1,5.753-2.629A134.893,134.893,0,0,0,476.02,408.71a48.344,48.344,0,0,0,13.019-10.193l.124-.149C498.389,388.5,500.708,376.867,496.926,366.6Zm-34.013,18.277c-20.745,11.458-34.533,10.23-45.259,17.137-9.114,5.865-3.72,18.513-10.342,23.076-8.134,5.617-32.177-.4-63.239,9.858-25.618,8.469-41.961,32.822-88.038,32.822s-62.036-24.3-88.076-32.884c-31-10.255-55.092-4.241-63.239-9.858-6.609-4.563-1.24-17.211-10.341-23.076-10.739-6.907-24.527-5.679-45.26-17.075-13.206-7.291-5.716-11.8-1.314-13.937,75.143-36.381,87.133-92.552,87.666-96.719.645-5.046,1.364-9.014-4.191-14.148-5.369-4.96-29.189-19.7-35.8-24.316-10.937-7.638-15.748-15.264-12.2-24.638,2.48-6.485,8.531-8.928,14.879-8.928a27.643,27.643,0,0,1,5.965.67c12,2.6,23.659,8.617,30.392,10.242a10.749,10.749,0,0,0,2.48.335c3.6,0,4.86-1.811,4.612-5.927-.768-13.132-2.628-38.725-.558-62.644,2.84-32.909,13.442-49.215,26.04-63.636,6.051-6.932,34.484-36.976,88.857-36.976s82.88,29.92,88.931,36.827c12.611,14.421,23.225,30.727,26.04,63.636,2.071,23.919.285,49.525-.558,62.644-.285,4.327,1.017,5.927,4.613,5.927a10.648,10.648,0,0,0,2.48-.335c6.745-1.624,18.4-7.638,30.4-10.242a27.641,27.641,0,0,1,5.964-.67c6.386,0,12.4,2.48,14.88,8.928,3.546,9.374-1.24,17-12.189,24.639-6.609,4.612-30.429,19.343-35.8,24.315-5.568,5.134-4.836,9.1-4.191,14.149.533,4.228,12.511,60.4,87.666,96.718C468.629,373.011,476.119,377.524,462.913,384.877Z"/></svg>
           </a>
           <a href="https://open.spotify.com/artist/1qrayyXmVlI0mttAJrSP1Z" target="_blank" rel="noopener noreferrer" title="Spotify" aria-label="Spotify" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="spotify">
-            <i class="fa-brands fa-spotify"></i>
+            <svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 26.2 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/></svg>
           </a>
           <a href="mailto:mattew0205au@gmail.com" title="Email" class="w-12 h-12 rounded-full bg-white text-gray-900 flex items-center justify-center text-xl hover:scale-110 transition shadow-lg social-ico" data-brand="email">
-            <i class="fa-solid fa-envelope"></i>
+            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
           </a>
         </div>
       </div>
@@ -660,7 +664,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
 
   </main>
 
-  <!-- 付款選擇 Modal (PayPal + AlipayHK) -->
+  <!-- 💳 付款選擇 Modal (PayPal + AlipayHK) -->
   <div id="payment-modal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
     <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
@@ -688,7 +692,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
-        <a id="paypal-link-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mattewau0205@gmail.com&currency_code=HKD&amount=5000" target="_blank" rel="noopener noreferrer" class="pay-option items-center justify-between group">
+        <a id="paypal-link-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mattew0205au@gmail.com&currency_code=HKD&amount=5000" target="_blank" rel="noopener noreferrer" class="pay-option items-center justify-between group">
           <div class="flex items-center gap-4">
             <span class="text-3xl" aria-hidden="true">🅿️</span>
             <div class="text-left">
@@ -712,7 +716,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       </div>
 
       <div id="alipay-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
-        <h4 class="font-bold text-white" data-i18n="alipay_scan_title">請使用 AlipayHK App 掃碼付款</h4>
+        <h4 class="font-bold text-white" data-i18n="alipay_scan_title">📱 請使用 AlipayHK App 掃碼付款</h4>
         <p class="text-sm text-gray-300"><span data-i18n="alipay_amount_label">請轉帳金額（港幣）：</span><strong id="alipay-amount" class="text-amber-500"></strong></p>
         <div class="bg-white p-3 rounded-xl inline-block shadow-lg">
           <img src="alipay.jpg" alt="Alipay QR Code" class="w-48 h-48 mx-auto object-contain" onerror="this.onerror=null; this.classList.add('hidden'); document.getElementById('alipay-fallback').classList.remove('hidden');">
@@ -746,120 +750,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         </button>
       </div>
 
-      <div id="admin-dashboard" class="hidden p-6 overflow-y-auto space-y-6 text-sm text-gray-300">
-        
-        <div class="flex justify-between items-center gap-3 text-xs">
-          <span id="admin-user-label" class="text-gray-400"></span>
-          <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 border border-gray-600 rounded font-bold cursor-pointer">登出</button>
-        </div>
-
-        <!-- 🖤 全站黑白模式切換（雲端同步） -->
-        <div class="bg-stone-800 p-4 rounded border border-gray-700 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-          <div>
-            <h4 class="font-bold text-white text-base">🖤 全站黑白模式（紀念／哀悼模式）</h4>
-            <p class="text-xs text-gray-400">開啟後整個網頁（含所有圖片與介面）將轉為黑白灰階，並即時同步至所有訪客端。</p>
-            <span id="grayscale-status-text" class="inline-block mt-1 text-xs font-bold text-amber-500">目前狀態：彩色正常模式</span>
-          </div>
-          <div>
-            <button type="button" id="grayscale-toggle-btn" onclick="toggleGrayscaleMode()" style="color: #ffffff !important;" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded font-bold text-xs cursor-pointer shadow">開啟全站黑白模式</button>
-          </div>
-        </div>
-
-        <!-- 📣 跑馬燈設定（雲端同步） -->
-        <div class="bg-stone-800 p-4 rounded border border-gray-700 space-y-3">
-          <div class="flex justify-between items-center gap-3">
-            <h4 class="font-bold text-white text-base">📣 跑馬燈設定</h4>
-            <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer"><input type="checkbox" id="mq-enabled" checked> 顯示跑馬燈</label>
-          </div>
-          <div class="space-y-2">
-            <label for="mq-text-zh-HK" class="block text-xs text-gray-400">繁體中文</label>
-            <input type="text" id="mq-text-zh-HK" maxlength="100" class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white">
-            <label for="mq-text-en" class="block text-xs text-gray-400">English</label>
-            <input type="text" id="mq-text-en" maxlength="100" class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white">
-            <label for="mq-text-zh-CN" class="block text-xs text-gray-400">简体中文</label>
-            <input type="text" id="mq-text-zh-CN" maxlength="100" class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white">
-            <p class="text-xs text-gray-400">留空 = 使用預設文字（灰色字）。每種語言可分別設定。</p>
-          </div>
-          <div class="flex items-center gap-3 text-xs text-gray-300">
-            <label for="mq-speed">速度</label>
-            <input type="range" id="mq-speed" min="20" max="140" step="5" value="60" class="flex-1" oninput="$('mq-speed-val').textContent=this.value">
-            <span id="mq-speed-val" class="w-8 text-right font-bold">60</span>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="saveMarqueeCfg()" style="color: #ffffff !important;" class="px-4 py-2 bg-amber-600 text-white rounded font-bold text-xs cursor-pointer">儲存並同步</button>
-            <button type="button" onclick="resetMarqueeCfg()" class="px-4 py-2 border border-gray-600 rounded font-bold text-xs cursor-pointer">還原預設</button>
-          </div>
-        </div>
-
-        <!-- 全域內容編輯模式切換 -->
-        <div class="bg-stone-800 p-4 rounded border border-amber-600/40 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-          <div>
-            <h4 class="font-bold text-white text-base">✏️ 網頁全域內容編輯模式</h4>
-            <p class="text-xs text-gray-400">開啟後可直接在網頁上點擊並修改任何文字，關閉時雲端儲存。</p>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="resetCustomTexts()" style="color: #ffffff !important;" class="px-3 py-2 bg-red-700 hover:bg-red-600 text-white rounded font-bold text-xs cursor-pointer">🗑️ 重置雲端文字</button>
-            <button type="button" id="edit-mode-btn" onclick="toggleEditMode()" style="color: #ffffff !important;" class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded font-bold text-xs cursor-pointer">開啟編輯模式</button>
-          </div>
-        </div>
-
-        <!-- 聯絡表單訊息 -->
-        <div class="border-b border-gray-800 pb-6 space-y-3">
-          <div class="flex justify-between items-center">
-            <h4 class="font-bold text-base text-amber-500">✉️ 聯絡表單訊息</h4>
-            <button type="button" onclick="loadContactMessages()" style="color: #ffffff !important;" class="px-2 py-1 bg-amber-800 hover:bg-amber-700 text-white text-xs rounded cursor-pointer">🔄 重新整理</button>
-          </div>
-          <div id="admin-contact-viewer" class="max-h-72 overflow-y-auto space-y-3 text-xs"><p class="text-gray-500">尚未載入。</p></div>
-        </div>
-
-        <!-- 發布最新消息 -->
-        <div class="border-b border-gray-800 pb-6 space-y-3">
-          <h4 class="font-bold text-white text-base text-amber-500">📢 發布最新消息</h4>
-          <input type="text" id="new-news-date" placeholder="日期 (例：21/10/2026)" class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white">
-          <textarea id="new-news-content" placeholder="內容..." class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white"></textarea>
-          <button type="button" onclick="addNewsPost()" style="color: #ffffff !important;" class="px-4 py-2 bg-amber-600 text-white rounded font-bold hover:bg-amber-500 cursor-pointer">即時發布並同步</button>
-        </div>
-
-        <!-- 實時數據統計儀表板 (Analytics & Charts) -->
-        <div class="border-b border-gray-800 pb-6 space-y-4">
-          <h4 class="font-bold text-white text-base text-amber-500">📊 實時流量與數據統計儀表板</h4>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div class="bg-black p-3 rounded border border-gray-800">
-              <div class="text-2xl font-bold text-amber-500" id="stat-total-visits">0</div>
-              <div class="text-xs text-gray-400">頁面瀏覽次數（最近 500 筆）</div>
-            </div>
-            <div class="bg-black p-3 rounded border border-gray-800">
-              <div class="text-2xl font-bold text-amber-500" id="stat-mobile-pct">0%</div>
-              <div class="text-xs text-gray-400">行動裝置佔比</div>
-            </div>
-            <div class="bg-black p-3 rounded border border-gray-800">
-              <div class="text-2xl font-bold text-amber-500" id="stat-desktop-pct">0%</div>
-              <div class="text-xs text-gray-400">桌面裝置佔比</div>
-            </div>
-            <div class="bg-black p-3 rounded border border-gray-800">
-              <div class="text-2xl font-bold text-amber-500" id="stat-top-page">-</div>
-              <div class="text-xs text-gray-400">熱門分頁</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 訪客軌跡與高精準定位 -->
-        <div class="border-b border-gray-800 pb-6 space-y-3">
-          <details class="bg-black rounded border border-gray-800 p-4">
-            <summary class="cursor-pointer font-bold text-amber-500 text-base flex justify-between items-center">
-              <span>🎯 訪客精確軌跡與 IP 定位日誌（點擊展開/收合）</span>
-              <div class="space-x-2">
-                <button type="button" onclick="event.stopPropagation(); loadVisitorLogs()" style="color: #ffffff !important;" class="px-2 py-1 bg-amber-800 hover:bg-amber-700 text-white text-xs rounded cursor-pointer">🔄 重新整理</button>
-                <button type="button" onclick="event.stopPropagation(); clearAllVisitorLogs()" style="color: #ffffff !important;" class="px-2 py-1 bg-red-700 hover:bg-red-600 text-white text-xs rounded cursor-pointer">🗑️ 清除全部</button>
-              </div>
-            </summary>
-            <div id="admin-logs-viewer" class="mt-4 max-h-72 overflow-y-auto space-y-3 text-xs font-mono">
-              <p class="text-gray-500">正在加載精確數據...</p>
-            </div>
-          </details>
-        </div>
-
-      </div>
+      <div id="admin-dashboard" class="hidden p-6 overflow-y-auto space-y-6 text-sm text-gray-300"></div>
     </div>
   </div>
 
@@ -920,7 +811,9 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
     } catch (e) { console.warn('Firebase 初始化失敗', e); }
 
     // Auth 只在需要時才載入（一般訪客不下載）
-    const ALLOWED_ADMINS = ['mattew0205au@gmail.com', 's25001@student.ccst.edu.hk'];
+    // 僅作介面判斷；真正權限由 Firebase 規則在伺服器端強制執行
+    const ADMIN_HASHES = ["8hr9yzph27","r2qguarqme"];
+    const cyrb53 = (str, seed = 0) => { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
     let auth = null, authLoading = null, isAdmin = false, loginPending = false;
 
     function loadScriptOnce(src) {
@@ -942,7 +835,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       return authLoading;
     }
     function isAdminUser(user) {
-      return !!(user && user.email && user.emailVerified !== false && ALLOWED_ADMINS.includes(user.email.toLowerCase()));
+      return !!(user && user.email && user.emailVerified !== false && ADMIN_HASHES.includes(cyrb53(user.email.toLowerCase())));
     }
     function handleAuthState(user) {
       if (user && isAdminUser(user)) {
@@ -1021,13 +914,6 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       if (btn) btn.textContent = isGrayscaleMode ? '關閉全站黑白模式' : '開啟全站黑白模式';
       if (st) st.textContent = isGrayscaleMode ? '目前狀態：黑白模式' : '目前狀態：彩色正常模式';
     }
-    function toggleGrayscaleMode() {
-      if (!db) return alert('資料庫未連線');
-      const next = !isGrayscaleMode;
-      db.ref('site_settings/grayscale_mode').set(next)
-        .then(() => alert(next ? '已開啟全站黑白模式。' : '已關閉全站黑白模式。'))
-        .catch(e => alert('操作失敗（可能沒有權限）：' + e.message));
-    }
     function initGrayscaleSync() {
       applyGrayscaleState(lsGet('site_grayscale_mode') === '1');
       if (db) db.ref('site_settings/grayscale_mode').on('value', s => applyGrayscaleState(s.val() === true), () => { });
@@ -1061,11 +947,11 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         prod2_desc: "感謝您的贊助與支持，您的心靈鼓勵是我持續創作與前進的最大動力！",
         prod2_input_label: "請輸入自由贊助金額：",
         btn_support: "給予心靈支持",
-        label_select_currency: "選擇結帳幣別：",
+        label_select_currency: "🌐 選擇結帳幣別：",
         opt_hkd: "HKD (港幣)", opt_usd: "USD (美元)", opt_cny: "CNY (人民幣)", opt_eur: "EUR (歐元)", opt_twd: "TWD (新台幣)",
         privacy_policy: "隱私權政策", cookie_text: "本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見", cookie_accept: "接受", cookie_reject: "拒絕", cookie_settings: "Cookie 設定", terms_of_use: "網站使用條款及免責聲明",
-        pay_title: "請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
-        alipay_name: "AlipayHK 支付寶", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
+        pay_title: "💳 請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
+        alipay_name: "AlipayHK 支付寶", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "📱 請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
         footer_rights: "保留所有權利", admin_login: "管理員登入", ph_amount: "自定義金額", quote_napoleon_author: "—— Napoléon Bonaparte 拿破崙",
         contact_ok: "訊息已成功傳送！", contact_fail: "傳送失敗，請稍後再試或直接以電郵聯絡。", contact_wait: "請稍候片刻再傳送。", contact_invalid: "請填寫有效的名稱、電子郵件及訊息。", amount_invalid: "請輸入有效的金額（1 至 1,000,000）！"
       },
@@ -1095,11 +981,11 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         prod2_desc: "Thank you for your sponsorship and support. Your moral encouragement is my biggest motivation to keep creating and moving forward!",
         prod2_input_label: "Enter custom sponsorship amount:",
         btn_support: "Give Moral Support",
-        label_select_currency: "Select Payment Currency:",
+        label_select_currency: "🌐 Select Payment Currency:",
         opt_hkd: "HKD (Hong Kong Dollar)", opt_usd: "USD (US Dollar)", opt_cny: "CNY (Chinese Yuan)", opt_eur: "EUR (Euro)", opt_twd: "TWD (New Taiwan Dollar)",
         privacy_policy: "Privacy Policy", cookie_text: "This site uses cookies and similar technologies (e.g. analytics and advertising). Click “Accept” to consent; you can change your choice at any time via “Cookie settings” in the footer. See our", cookie_accept: "Accept", cookie_reject: "Reject", cookie_settings: "Cookie settings", terms_of_use: "Terms of Use",
-        pay_title: "Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
-        alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
+        pay_title: "💳 Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
+        alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "📱 Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
         footer_rights: "All rights reserved", admin_login: "Admin login", ph_amount: "Custom amount", quote_napoleon_author: "—— Napoléon Bonaparte",
         contact_ok: "Your message has been sent!", contact_fail: "Failed to send. Please try again later or email us directly.", contact_wait: "Please wait a moment before sending again.", contact_invalid: "Please enter a valid name, email and message.", amount_invalid: "Please enter a valid amount (1 to 1,000,000)!"
       },
@@ -1129,11 +1015,11 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         prod2_desc: "感谢您的赞助与支持，您的心灵鼓励是我持续创作与前进的最大动力！",
         prod2_input_label: "请输入自由赞助金额：",
         btn_support: "给予心灵支持",
-        label_select_currency: "选择结算币别：",
+        label_select_currency: "🌐 选择结算币别：",
         opt_hkd: "HKD (港币)", opt_usd: "USD (美元)", opt_cny: "CNY (人民币)", opt_eur: "EUR (欧元)", opt_twd: "TWD (新台币)",
         privacy_policy: "隐私权政策", cookie_text: "本网站会使用 Cookie 及类似技术（如浏览统计、广告）。点击“接受”即表示你同意；你可随时通过页脚“Cookie 设置”更改。详见", cookie_accept: "接受", cookie_reject: "拒绝", cookie_settings: "Cookie 设置", terms_of_use: "网站使用条款及免责声明",
-        pay_title: "请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
-        alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
+        pay_title: "💳 请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
+        alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "📱 请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
         footer_rights: "保留所有权利", admin_login: "管理员登录", ph_amount: "自定义金额", quote_napoleon_author: "—— Napoléon Bonaparte 拿破仑",
         contact_ok: "消息已成功发送！", contact_fail: "发送失败，请稍后再试或直接以电邮联系。", contact_wait: "请稍候片刻再发送。", contact_invalid: "请填写有效的名称、电子邮件及消息。", amount_invalid: "请输入有效的金额（1 至 1,000,000）！"
       }
@@ -1193,54 +1079,6 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         applyMarqueeCfg();
       }).catch(e => console.warn('讀取自訂文字失敗', e));
     }
-    function toggleEditMode() {
-      const els = document.querySelectorAll('.editable-element');
-      const btn = $('edit-mode-btn');
-      if (!isEditMode) {
-        isEditMode = true;
-        document.body.classList.add('editable-mode');
-        els.forEach(el => el.setAttribute('contenteditable', 'true'));
-        btn.textContent = '關閉並儲存編輯';
-        closeModal('admin-modal');
-        alert('編輯模式已開啟：現在編輯的是【' + currentLang + '】版本的文字。完成後請再打開後台按「關閉並儲存編輯」。');
-      } else {
-        if (!db) return alert('資料庫未連線');
-        const langTexts = {};
-        els.forEach(el => {
-          if (!el.id) return;
-          const key = el.getAttribute('data-i18n');
-          const def = (key && i18nData[currentLang][key] !== undefined) ? i18nData[currentLang][key] : originalTexts[el.id];
-          const cur = el.innerText.replace(/\n+$/, '');
-          if (norm(cur) !== norm(def)) langTexts[el.id] = cur;
-        });
-        const next = Object.assign({}, customTexts, { [currentLang]: langTexts });
-        const payload = {};
-        Object.keys(next).forEach(l => { if (next[l] && Object.keys(next[l]).length) payload[l] = next[l]; });
-        db.ref('global_custom_texts').set(payload).then(() => {
-          customTexts = payload;
-          els.forEach(el => el.removeAttribute('contenteditable'));
-          document.body.classList.remove('editable-mode');
-          isEditMode = false;
-          btn.textContent = '開啟編輯模式';
-          changeLanguage(currentLang);
-          alert('✅ 已儲存【' + currentLang + '】版本的自訂文字。');
-        }).catch(e => alert('❌ 儲存失敗（可能沒有權限）：' + e.message + '\n編輯模式仍保留，內容未遺失。'));
-      }
-    }
-    function resetCustomTexts() {
-      if (!db) return alert('資料庫未連線');
-      if (!confirm('確定要清除所有語言的自訂文字，還原成預設內容嗎？')) return;
-      db.ref('global_custom_texts').remove()
-        .then(() => { alert('已還原，頁面將重新載入。'); location.reload(); })
-        .catch(e => alert('還原失敗：' + e.message));
-    }
-    // 編輯模式：貼上時只保留純文字；導覽連結不跳轉
-    document.addEventListener('paste', e => {
-      if (!isEditMode || !e.target.closest || !e.target.closest('.editable-element')) return;
-      e.preventDefault();
-      const t = (e.clipboardData || window.clipboardData).getData('text/plain');
-      document.execCommand('insertText', false, t);
-    });
     document.addEventListener('click', e => {
       if (isEditMode && e.target.closest && e.target.closest('a.editable-element')) e.preventDefault();
     }, true);
@@ -1355,147 +1193,47 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         initScrollObserver();
       }).catch(e => console.warn('讀取新聞失敗', e));
     }
-    function addNewsPost() {
-      const dateIn = $('new-news-date'), contentIn = $('new-news-content');
-      const content = contentIn.value.trim();
-      if (!content) return alert('請輸入消息內容！');
-      if (!db) return alert('資料庫未連線');
-      const id = 'news-' + Date.now();
-      const n = { id, date: dateIn.value.trim() || formatDate(new Date()), content };
-      db.ref('news/' + id).set(n).then(() => {
-        renderNewsItem(n); initScrollObserver();
-        dateIn.value = ''; contentIn.value = '';
-        alert('消息發布成功！');
-      }).catch(e => alert('發布失敗（可能沒有權限）：' + e.message));
-    }
-    function deleteNews(id) {
-      if (!db) return alert('資料庫未連線');
-      if (!confirm('確定要刪除這則消息嗎？')) return;
-      const isStatic = id.indexOf('news-item-') === 0;
-      const p = isStatic ? db.ref('news_deleted/' + id).set(true) : db.ref('news/' + id).remove();
-      p.then(() => { const el = $(id); if (el) el.remove(); alert('已刪除。'); })
-        .catch(e => alert('刪除失敗（可能沒有權限）：' + e.message));
-    }
 
     // ===== 後台鎖定 / 解鎖 =====
+    let adminPayload = null, adminScriptLoaded = false;
+    async function loadAdminModule(user) {
+      const box = $('admin-dashboard');
+      try {
+        if (!adminPayload) {
+          const snap = await db.ref('admin_ui').once('value');
+          adminPayload = snap.val();
+        }
+        if (!isAdmin) return;
+        if (!adminPayload || !adminPayload.html || !adminPayload.js) { box.textContent = '後台模組尚未安裝（請在 Firebase 匯入 admin_ui.json 到 admin_ui 節點）。'; return; }
+        box.innerHTML = adminPayload.html;
+        if (!adminScriptLoaded) {
+          const sc = document.createElement('script');
+          sc.textContent = adminPayload.js;
+          document.head.appendChild(sc); sc.remove();
+          adminScriptLoaded = true;
+        }
+        if ($('admin-user-label') && user) $('admin-user-label').textContent = user.email;
+        adminOnUnlock();
+      } catch (e) { box.textContent = '載入後台模組失敗：' + e.message; }
+    }
     function unlockDashboard(user) {
       isAdmin = true;
       $('admin-login-sec').classList.add('hidden');
       $('admin-dashboard').classList.remove('hidden');
-      if ($('admin-user-label') && user) $('admin-user-label').textContent = user.email;
       document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
-      applyGrayscaleState(isGrayscaleMode);
-      loadVisitorLogs();
-      loadContactMessages();
+      loadAdminModule(user);
     }
     function lockDashboard() {
       isAdmin = false;
+      adminPayload = null;
       $('admin-login-sec').classList.remove('hidden');
       $('admin-dashboard').classList.add('hidden');
+      $('admin-dashboard').replaceChildren();
       document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
     }
     function openAdminModal() { openModal('admin-modal'); ensureAuth().catch(() => { }); }
     function closeAdminModal() { closeModal('admin-modal'); }
 
-    // ===== 訪客日誌（全部使用 textContent，避免 XSS） =====
-    const LOG_LIMIT = 500;
-    function mapLinkFor(log) {
-      const c = String(log.coords || '');
-      if (/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(c)) return 'https://www.google.com/maps?q=' + encodeURIComponent(c.replace(/\s/g, ''));
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(log.location || ''));
-    }
-    function renderLogEntry(key, log) {
-      const row = mkEl('div', 'border-b border-gray-800 pb-2 mb-2 flex justify-between items-start gap-2');
-      row.id = 'log-' + key;
-      const info = mkEl('div');
-      const l1 = mkEl('div', 'text-amber-400 font-bold');
-      l1.appendChild(document.createTextNode('🎯 裝置: ' + String(log.device_name || log.device || '') + ' | 📍 '));
-      const a = mkEl('a', 'underline', String(log.location || '未知位置'));
-      a.href = mapLinkFor(log); a.target = '_blank'; a.rel = 'noopener noreferrer';
-      l1.appendChild(a);
-      info.appendChild(l1);
-      info.appendChild(mkEl('div', 'text-gray-400', '🌐 IP: ' + String(log.ip || '') + ' | 🗣️ ' + String(log.language || '') + ' | ⏰ ' + String(log.local_time || '') + ' | 📄 ' + String(log.visited_page || '')));
-      const del = mkEl('button', 'text-red-500 hover:underline cursor-pointer shrink-0', '[刪除]');
-      del.type = 'button';
-      del.addEventListener('click', () => deleteVisitorLog(key));
-      row.appendChild(info); row.appendChild(del);
-      return row;
-    }
-    function loadVisitorLogs() {
-      const viewer = $('admin-logs-viewer');
-      if (!viewer) return;
-      if (!db) { viewer.replaceChildren(mkEl('p', 'text-gray-400', '資料庫未連線。')); return; }
-      viewer.replaceChildren(mkEl('p', 'text-amber-500', '正在加載日誌數據...'));
-      db.ref('visitor_logs').orderByChild('timestamp').limitToLast(LOG_LIMIT).once('value').then(snap => {
-        const entries = [];
-        snap.forEach(ch => { entries.push([ch.key, ch.val() || {}]); });
-        entries.reverse();
-        updateStats(entries.map(e => e[1]));
-        if (!entries.length) { viewer.replaceChildren(mkEl('p', 'text-gray-400', '目前尚無訪客紀錄。')); return; }
-        const frag = document.createDocumentFragment();
-        entries.forEach(([k, l]) => frag.appendChild(renderLogEntry(k, l)));
-        viewer.replaceChildren(frag);
-      }).catch(err => viewer.replaceChildren(mkEl('p', 'text-red-500', '讀取失敗：' + err.message)));
-    }
-    function updateStats(logs) {
-      const total = logs.length;
-      const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
-      set('stat-total-visits', total);
-      if (!total) { set('stat-mobile-pct', '0%'); set('stat-desktop-pct', '0%'); set('stat-top-page', '-'); return; }
-      const mobile = logs.filter(l => /Mobile|Tablet/.test(String(l.device || ''))).length;
-      const mp = Math.round(mobile / total * 100);
-      set('stat-mobile-pct', mp + '%'); set('stat-desktop-pct', (100 - mp) + '%');
-      const counts = {};
-      logs.forEach(l => { const p = l.visited_page || '-'; counts[p] = (counts[p] || 0) + 1; });
-      set('stat-top-page', Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]);
-    }
-    function deleteVisitorLog(key) {
-      if (!db || !confirm('確定刪除此筆紀錄？')) return;
-      db.ref('visitor_logs/' + key).remove().then(() => { const el = $('log-' + key); if (el) el.remove(); })
-        .catch(e => alert('刪除失敗：' + e.message));
-    }
-    function clearAllVisitorLogs() {
-      if (!db || !confirm('⚠️ 確定要清空所有訪客日誌？此動作無法復原。')) return;
-      db.ref('visitor_logs').remove().then(loadVisitorLogs).catch(e => alert('清空失敗：' + e.message));
-    }
-
-    // ===== 聯絡訊息 =====
-    function loadContactMessages() {
-      const viewer = $('admin-contact-viewer');
-      if (!viewer) return;
-      if (!db) { viewer.replaceChildren(mkEl('p', 'text-gray-400', '資料庫未連線。')); return; }
-      viewer.replaceChildren(mkEl('p', 'text-amber-500', '載入中...'));
-      db.ref('contact_messages').orderByChild('timestamp').limitToLast(100).once('value').then(snap => {
-        const items = [];
-        snap.forEach(ch => { items.push([ch.key, ch.val() || {}]); });
-        items.reverse();
-        if (!items.length) { viewer.replaceChildren(mkEl('p', 'text-gray-400', '目前沒有訊息。')); return; }
-        const frag = document.createDocumentFragment();
-        items.forEach(([key, m]) => {
-          const box = mkEl('div', 'border border-gray-800 rounded p-3 space-y-1');
-          const top = mkEl('div', 'flex justify-between gap-2');
-          const who = mkEl('div', 'font-bold text-amber-400', String(m.name || ''));
-          const email = String(m.email || '');
-          who.appendChild(document.createTextNode(' '));
-          if (/^[^\s@<>]+@[^\s@<>]+$/.test(email)) {
-            const a = mkEl('a', 'underline font-normal', email); a.href = 'mailto:' + email; who.appendChild(a);
-          } else who.appendChild(mkEl('span', 'font-normal', email));
-          const del = mkEl('button', 'text-red-500 hover:underline cursor-pointer shrink-0', '[刪除]');
-          del.type = 'button';
-          del.addEventListener('click', () => {
-            if (!confirm('確定刪除此訊息？')) return;
-            db.ref('contact_messages/' + key).remove().then(() => box.remove()).catch(e => alert('刪除失敗：' + e.message));
-          });
-          top.appendChild(who); top.appendChild(del);
-          box.appendChild(top);
-          box.appendChild(mkEl('div', 'text-gray-500', new Date(Number(m.timestamp) || 0).toLocaleString()));
-          const body = mkEl('div', 'text-gray-300', String(m.message || '')); body.style.whiteSpace = 'pre-wrap';
-          box.appendChild(body);
-          frag.appendChild(box);
-        });
-        viewer.replaceChildren(frag);
-      }).catch(err => viewer.replaceChildren(mkEl('p', 'text-red-500', '讀取失敗：' + err.message)));
-    }
     async function handleContact(e) {
       e.preventDefault();
       const t = i18nData[currentLang];
@@ -1528,8 +1266,17 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
             const r = await fetch('https://ipwho.is/', { signal: c.signal });
             clearTimeout(timer);
             const j = await r.json();
-            return (j && j.success) ? j : null;
-          } catch (e) { return null; }
+            if (j && j.success) return j;
+            throw new Error('primary failed');
+          } catch (e) {
+            try { // 備援：ipapi.co
+              const c2 = new AbortController(); const t2 = setTimeout(() => c2.abort(), 4000);
+              const r2 = await fetch('https://ipapi.co/json/', { signal: c2.signal }); clearTimeout(t2);
+              const k = await r2.json();
+              if (!k || !k.country_code) return null;
+              return { success: true, ip: k.ip, country_code: k.country_code, country: k.country_name, region: k.region, city: k.city, is_eu: k.in_eu === true };
+            } catch (e2) { return null; }
+          }
         })();
       }
       return ipInfoPromise;
@@ -1652,33 +1399,8 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         marqueeCfg = snap.val();
         lsSet('marquee_cfg', JSON.stringify(marqueeCfg));
         applyMarqueeCfg();
-        fillMarqueeAdminForm();
+        if (typeof fillMarqueeAdminForm === 'function') fillMarqueeAdminForm();
       }, () => { });
-    }
-    function fillMarqueeAdminForm() {
-      const c = marqueeCfg || {};
-      if (!$('mq-enabled')) return;
-      $('mq-enabled').checked = c.enabled !== false;
-      const sp = Math.min(140, Math.max(20, Number(c.speed) || 60));
-      $('mq-speed').value = sp; $('mq-speed-val').textContent = sp;
-      ['zh-HK', 'en', 'zh-CN'].forEach(l => {
-        const el = $('mq-text-' + l); if (!el) return;
-        el.value = (c.texts && c.texts[l]) || '';
-        el.placeholder = (i18nData[l] && i18nData[l].marquee_text) || '';
-      });
-    }
-    function saveMarqueeCfg() {
-      if (!db) return alert('資料庫未連線');
-      const texts = {};
-      ['zh-HK', 'en', 'zh-CN'].forEach(l => { const v = ($('mq-text-' + l).value || '').trim().slice(0, 100); if (v) texts[l] = v; });
-      const cfg = { enabled: $('mq-enabled').checked, speed: Number($('mq-speed').value) || 60, texts: Object.keys(texts).length ? texts : null };
-      db.ref('site_settings/marquee').set(cfg)
-        .then(() => alert('跑馬燈設定已儲存，並即時同步。'))
-        .catch(e => alert('儲存失敗（可能沒有權限）：' + e.message));
-    }
-    function resetMarqueeCfg() {
-      if (!db || !confirm('還原跑馬燈為預設？')) return;
-      db.ref('site_settings/marquee').remove().catch(e => alert('操作失敗：' + e.message));
     }
 
     // ===== 抖音 / TikTok：內地、香港、澳門用抖音，其餘地區用 TikTok =====
