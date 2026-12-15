@@ -284,21 +284,21 @@
 @keyframes heroRule{to{width:64px}}
 
 /* 開場動畫（每個瀏覽階段只播一次；點擊可略過） */
-#intro{display:none;position:fixed;inset:0;z-index:100;background:#062447;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 #188799;animation:introCurtain .95s cubic-bezier(.77,0,.18,1) 2.1s forwards}
+#intro{display:none;position:fixed;inset:0;z-index:100;background:#062447;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 #188799;animation:introCurtain .75s cubic-bezier(.77,0,.18,1) 1.45s forwards}
 html.has-intro #intro{display:flex}
 .intro-word{display:flex;overflow:hidden;padding:.12em 0}
-.intro-word span{display:inline-block;color:#fff;font-weight:800;font-size:clamp(1.7rem,6.4vw,3.2rem);letter-spacing:.14em;transform:translateY(112%);animation:introRise .85s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.2s + var(--i) * .055s)}
-.intro-line{height:2px;width:0;margin-top:16px;background:#188799;animation:introLine .9s cubic-bezier(.77,0,.18,1) 1s forwards}
-.intro-sub{margin-top:14px;font-size:.7rem;letter-spacing:.44em;text-transform:uppercase;color:#9fb6cd;opacity:0;animation:introFade .9s ease 1.25s forwards}
+.intro-word span{display:inline-block;color:#fff;font-weight:800;font-size:clamp(1.7rem,6.4vw,3.2rem);letter-spacing:.14em;transform:translateY(112%);animation:introRise .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--i) * .04s)}
+.intro-line{height:2px;width:0;margin-top:16px;background:#188799;animation:introLine .7s cubic-bezier(.77,0,.18,1) .6s forwards}
+.intro-sub{margin-top:14px;font-size:.7rem;letter-spacing:.44em;text-transform:uppercase;color:#9fb6cd;opacity:0;animation:introFade .6s ease .8s forwards}
 #intro.intro-skip{animation:introSkip .45s ease forwards!important}
 @keyframes introRise{to{transform:none}}
 @keyframes introLine{to{width:min(220px,52vw)}}
 @keyframes introFade{to{opacity:1}}
 @keyframes introCurtain{to{transform:translateY(-100%);visibility:hidden}}
 @keyframes introSkip{to{opacity:0;visibility:hidden}}
-html.has-intro .ma-wave-hero-title{animation-delay:2.25s}
-html.has-intro .ma-wave-hero::after{animation-delay:3.1s}
-html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36,1) 2.1s both}
+html.has-intro .ma-wave-hero-title{animation-delay:1.6s}
+html.has-intro .ma-wave-hero::after{animation-delay:2.5s}
+html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36,1) 1.45s both}
 @keyframes heroSvgIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 
 /* 卡片、圖片：只做輕微回應 */
@@ -329,6 +329,15 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
 /* 分頁切換 */
 .tab-page{transition:opacity .4s ease-in-out,transform .4s cubic-bezier(.22,1,.36,1)}
 .tab-page.fade-out{transform:translateY(10px)}
+
+.copy-btn{flex:0 0 auto;padding:6px 14px;border:1px solid #092847;border-radius:999px;background:#fff;color:#092847;font-size:.75rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.copy-btn:hover{background:#092847;color:#fff}
+
+.ico::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.4em;vertical-align:-.15em;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.ico-globe{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z'/%3E%3C/svg%3E")}
+.ico-card{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath d='M64 32C28.7 32 0 60.7 0 96v32H576V96c0-35.3-28.7-64-64-64H64zM576 224H0V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V224zM112 352h64c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm112 16c0-8.8 7.2-16 16-16H368c8.8 0 16 7.2 16 16s-7.2 16-16 16H240c-8.8 0-16-7.2-16-16z'/%3E%3C/svg%3E")}
+.pay-logo{flex:0 0 auto;width:44px;height:44px;border-radius:10px;background:#fff;border:1px solid #e1e7e7;display:flex;align-items:center;justify-content:center}
+.pay-logo svg{width:26px;height:26px}
 
 /* 同意橫額 */
 .consent-banner{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 20px;background:#fff;color:#26383d;border:1px solid #d9e2e2;border-radius:14px;box-shadow:0 18px 50px -12px rgba(9,40,71,.35);font-size:.85rem;line-height:1.6;animation:bannerIn .5s cubic-bezier(.22,1,.36,1) both}
@@ -495,13 +504,13 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         <div class="grid md:grid-cols-2 gap-8">
           <div class="bg-white text-gray-900 p-8 flex flex-col items-center shadow-2xl rounded-lg fx-card">
             <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 text-2xl font-bold mb-4 editable-element" data-i18n="anon_user">匿</div>
-            <div class="text-amber-400 text-xl mb-4">★★★★★</div>
+            <div class="text-amber-400 text-xl mb-4" role="img" aria-label="5 stars"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg></div>
             <p id="editable-review-1" class="text-lg font-medium mb-6 editable-element" data-i18n="review1_text">"佢樣樣都好呀"</p>
             <p id="editable-review-1-author" class="text-xs text-gray-500 editable-element" data-i18n="review1_author">匿名 - 11/2/2023</p>
           </div>
           <div class="bg-white text-gray-900 p-8 flex flex-col items-center shadow-2xl rounded-lg fx-card">
             <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 text-2xl font-bold mb-4 editable-element" data-i18n="anon_user">匿</div>
-            <div class="text-amber-400 text-xl mb-4">★★★★★</div>
+            <div class="text-amber-400 text-xl mb-4" role="img" aria-label="5 stars"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;margin:0 .06em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg></div>
             <p id="editable-review-2" class="text-lg font-medium mb-6 editable-element" data-i18n="review2_text">"佢係我見過踢波最好嘅人！"</p>
             <p id="editable-review-2-author" class="text-xs text-gray-500 editable-element" data-i18n="review2_author">匿名 - 7/6/2023</p>
           </div>
@@ -613,7 +622,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       
       <!-- 商城左上角直接設定幣別 -->
       <div class="flex items-center gap-3 bg-gray-900 p-3 rounded-lg border border-gray-800 shadow">
-        <span class="text-xs text-gray-400 font-medium editable-element" data-i18n="label_select_currency">🌐 選擇結帳幣別：</span>
+        <span class="text-xs text-gray-400 font-medium editable-element ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</span>
         <select id="shop-top-currency-selector" aria-label="Currency" onchange="userSelectCurrency(this.value)" class="bg-gray-800 text-amber-400 font-bold border border-gray-700 text-xs px-3 py-1.5 rounded focus:outline-none cursor-pointer">
           <option value="HKD" data-i18n="opt_hkd">HKD (港幣)</option>
           <option value="USD" data-i18n="opt_usd">USD (美元)</option>
@@ -634,7 +643,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         <div>
           <h2 id="editable-shop-title" class="text-3xl font-bold text-amber-600/90 mb-4 editable-element" data-i18n="prod1_title">Matthew Au 大師級一對一足球訓練</h2>
           <p id="editable-prod1-price" class="text-2xl font-semibold text-white mb-6">HK$ 5,000.00</p>
-          <button type="button" onclick="openPaymentModal(PRODUCT1_HKD, 'prod1_title')" class="btn-buy px-8 py-3 rounded font-bold text-lg shadow mb-3 flex items-center gap-2 cursor-pointer">💳 <span data-i18n="btn_buy_now">條款與付費</span></button>
+          <button type="button" onclick="openPaymentModal(PRODUCT1_HKD, 'prod1_title')" class="btn-buy px-8 py-3 rounded font-bold text-lg shadow mb-3 flex items-center gap-2 cursor-pointer"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width:1.1em;height:1.1em;flex:0 0 auto"><path d="M64 32C28.7 32 0 60.7 0 96v32H576V96c0-35.3-28.7-64-64-64H64zM576 224H0V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V224zM112 352h64c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm112 16c0-8.8 7.2-16 16-16H368c8.8 0 16 7.2 16 16s-7.2 16-16 16H240c-8.8 0-16-7.2-16-16z"/></svg><span data-i18n="btn_buy_now">條款與付費</span></button>
         </div>
       </div>
 
@@ -655,7 +664,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
             </div>
           </div>
 
-          <button type="button" onclick="openCustomPaymentModal()" class="btn-buy px-8 py-3 rounded font-bold text-lg shadow mb-3 flex items-center gap-2 cursor-pointer">💖 <span data-i18n="btn_support">給予心靈支持</span></button>
+          <button type="button" onclick="openCustomPaymentModal()" class="btn-buy px-8 py-3 rounded font-bold text-lg shadow mb-3 flex items-center gap-2 cursor-pointer"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1.1em;height:1.1em;flex:0 0 auto"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg><span data-i18n="btn_support">給予心靈支持</span></button>
         </div>
       </div>
 
@@ -664,16 +673,16 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
 
   </main>
 
-  <!-- 💳 付款選擇 Modal (PayPal + AlipayHK) -->
+  <!-- 💳 付款選擇 Modal (PayPal + AlipayHK + FPS + BTC/ETH) -->
   <div id="payment-modal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
     <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
-        <h3 id="payment-modal-title" class="text-xl font-bold text-amber-500 flex items-center gap-2" data-i18n="pay_title">💳 請選擇您的付款方式</h3>
+        <h3 id="payment-modal-title" class="text-xl font-bold text-amber-500 flex items-center gap-2 ico ico-card" data-i18n="pay_title">請選擇您的付款方式</h3>
         <button type="button" onclick="closePaymentModal()" aria-label="Close" class="text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>
       </div>
 
       <div class="mb-4 flex items-center justify-between pay-info-box">
-        <label for="modal-currency-selector" class="pay-info-label" data-i18n="label_select_currency">🌐 選擇結帳幣別：</label>
+        <label for="modal-currency-selector" class="pay-info-label ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</label>
         <select id="modal-currency-selector" onchange="userSelectCurrency(this.value)" class="pay-currency-select text-xs cursor-pointer">
           <option value="HKD" data-i18n="opt_hkd">HKD (港幣)</option>
           <option value="USD" data-i18n="opt_usd">USD (美元)</option>
@@ -694,7 +703,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       <div class="space-y-4">
         <a id="paypal-link-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mattew0205au@gmail.com&currency_code=HKD&amount=5000" target="_blank" rel="noopener noreferrer" class="pay-option items-center justify-between group">
           <div class="flex items-center gap-4">
-            <span class="text-3xl" aria-hidden="true">🅿️</span>
+            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#003087"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/></svg></span>
             <div class="text-left">
               <div class="font-bold text-white text-base">PayPal /信用卡</div>
               <div class="text-xs text-gray-400"><span data-i18n="pay_receiver">收款帳號：</span>mattew0205au@gmail.com</div>
@@ -705,7 +714,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
 
         <button type="button" onclick="toggleAlipay()" class="pay-option items-center justify-between group">
           <div class="flex items-center gap-4">
-            <span class="text-3xl" aria-hidden="true">📱</span>
+            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#1677FF"><path d="M19.695 15.07c3.426 1.158 4.203 1.22 4.203 1.22V3.846c0-2.124-1.705-3.845-3.81-3.845H3.914C1.808.001.102 1.722.102 3.846v16.31c0 2.123 1.706 3.845 3.813 3.845h16.173c2.105 0 3.81-1.722 3.81-3.845v-.157s-6.19-2.602-9.315-4.119c-2.096 2.602-4.8 4.181-7.607 4.181-4.75 0-6.361-4.19-4.112-6.949.49-.602 1.324-1.175 2.617-1.497 2.025-.502 5.247.313 8.266 1.317a16.796 16.796 0 0 0 1.341-3.302H5.781v-.952h4.799V6.975H4.77v-.953h5.81V3.591s0-.409.411-.409h2.347v2.84h5.744v.951h-5.744v1.704h4.69a19.453 19.453 0 0 1-1.986 5.06c1.424.52 2.702 1.011 3.654 1.333m-13.81-2.032c-.596.06-1.71.325-2.321.869-1.83 1.608-.735 4.55 2.968 4.55 2.151 0 4.301-1.388 5.99-3.61-2.403-1.182-4.438-2.028-6.637-1.809"/></svg></span>
             <div class="text-left">
               <div class="font-bold text-white text-base" data-i18n="alipay_name">AlipayHK 支付寶</div>
               <div class="text-xs text-gray-400" data-i18n="alipay_sub">支付寶直接掃碼轉帳</div>
@@ -713,16 +722,74 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
           </div>
           <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="alipay_show">顯示 QR Code ➔</span>
         </button>
+        <button type="button" onclick="togglePayPanel('fps-sec')" class="pay-option items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 448 512" fill="#188799"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z"/></svg></span>
+            <div class="text-left">
+              <div class="font-bold text-white text-base" data-i18n="fps_name">FPS 轉數快</div>
+              <div class="text-xs text-gray-400" data-i18n="fps_sub">以 FPS ID 轉帳</div>
+            </div>
+          </div>
+          <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_show">顯示 ➔</span>
+        </button>
+        <button type="button" onclick="togglePayPanel('btc-sec')" class="pay-option items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#F7931A"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></svg></span>
+            <div class="text-left">
+              <div class="font-bold text-white text-base">Bitcoin (BTC)</div>
+              <div class="text-xs text-gray-400" data-i18n="btc_sub">僅限 Bitcoin 主網</div>
+            </div>
+          </div>
+          <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_show">顯示 ➔</span>
+        </button>
+        <button type="button" onclick="togglePayPanel('eth-sec')" class="pay-option items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#3C3C3D"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></svg></span>
+            <div class="text-left">
+              <div class="font-bold text-white text-base">Ethereum (ETH)</div>
+              <div class="text-xs text-gray-400" data-i18n="eth_sub">僅限 Ethereum 主網</div>
+            </div>
+          </div>
+          <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_show">顯示 ➔</span>
+        </button>
       </div>
 
       <div id="alipay-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
-        <h4 class="font-bold text-white" data-i18n="alipay_scan_title">📱 請使用 AlipayHK App 掃碼付款</h4>
+        <h4 class="font-bold text-white" data-i18n="alipay_scan_title">請使用 AlipayHK App 掃碼付款</h4>
         <p class="text-sm text-gray-300"><span data-i18n="alipay_amount_label">請轉帳金額（港幣）：</span><strong id="alipay-amount" class="text-amber-500"></strong></p>
         <div class="bg-white p-3 rounded-xl inline-block shadow-lg">
           <img src="alipay.jpg" alt="Alipay QR Code" class="w-48 h-48 mx-auto object-contain" onerror="this.onerror=null; this.classList.add('hidden'); document.getElementById('alipay-fallback').classList.remove('hidden');">
           <p id="alipay-fallback" class="hidden w-48 py-10 text-xs text-gray-500" data-i18n="alipay_qr_missing">QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。</p>
         </div>
         <p class="text-xs text-gray-400" data-i18n="alipay_note">完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。</p>
+      </div>
+      <div id="fps-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
+        <h4 class="font-bold text-white" data-i18n="fps_title">使用 FPS 轉數快付款</h4>
+        <p class="text-sm text-gray-300"><span data-i18n="alipay_amount_label">請轉帳金額（港幣）：</span><strong id="fps-amount" class="text-amber-500"></strong></p>
+        <div class="pay-info-box flex items-center justify-between gap-3">
+          <span class="pay-info-label" data-i18n="fps_id_label">FPS ID：</span>
+          <strong class="text-white select-all text-lg">69993645</strong>
+          <button type="button" onclick="copyText('69993645',this)" class="copy-btn" data-i18n="copy">複製</button>
+        </div>
+        <p class="text-xs text-gray-400" data-i18n="fps_note">轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。</p>
+      </div>
+      <div id="btc-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
+        <h4 class="font-bold text-white" data-i18n="btc_title">使用 Bitcoin 付款</h4>
+        <div class="bg-white p-3 rounded-xl inline-block shadow-lg"><img src="btc.png" alt="Bitcoin address QR code" width="176" height="176" class="w-44 h-44 mx-auto object-contain" loading="lazy"></div>
+        <div class="pay-info-box text-left">
+          <div class="pay-info-label text-xs mb-1" data-i18n="addr_label">收款地址：</div>
+          <div class="flex items-center gap-2"><code class="text-xs text-white break-all select-all flex-1">bc1qnn6gjs67755v5zeu8mhgn5pphlrw37kvejlrfp</code><button type="button" onclick="copyText('bc1qnn6gjs67755v5zeu8mhgn5pphlrw37kvejlrfp',this)" class="copy-btn" data-i18n="copy">複製</button></div>
+        </div>
+        <p class="text-xs text-gray-400" data-i18n="crypto_note">金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。</p>
+      </div>
+      <div id="eth-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
+        <h4 class="font-bold text-white" data-i18n="eth_title">使用 Ethereum 付款</h4>
+        <div class="bg-white p-3 rounded-xl inline-block shadow-lg"><img src="eth.png" alt="Ethereum address QR code" width="176" height="176" class="w-44 h-44 mx-auto object-contain" loading="lazy"></div>
+        <div class="pay-info-box text-left">
+          <div class="pay-info-label text-xs mb-1" data-i18n="addr_label">收款地址：</div>
+          <div class="flex items-center gap-2"><code class="text-xs text-white break-all select-all flex-1">0x02386a2d9475cC2e035C6cF3502A3e7b882C00c5</code><button type="button" onclick="copyText('0x02386a2d9475cC2e035C6cF3502A3e7b882C00c5',this)" class="copy-btn" data-i18n="copy">複製</button></div>
+        </div>
+        <p class="text-xs text-gray-400" data-i18n="crypto_note">金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。</p>
       </div>
     </div>
   </div>
@@ -731,7 +798,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
   <div id="admin-modal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="bg-gray-900 border border-gray-700 w-full max-w-4xl rounded-xl shadow-2xl max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center p-6 border-b border-gray-800">
-        <h3 id="admin-modal-title" class="text-xl font-bold text-amber-500">⚙️ 高級管理員後台控制中心 (Cloud Admin)</h3>
+        <h3 id="admin-modal-title" class="text-xl font-bold text-amber-500"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em;margin-right:.4em"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>高級管理員後台控制中心 (Cloud Admin)</h3>
         <button type="button" onclick="closeAdminModal()" aria-label="Close" class="text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
       </div>
       
@@ -844,7 +911,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         unlockDashboard(user);
       } else {
         if (user) {
-          if (loginPending) alert('⛔ 此帳號沒有管理員權限：' + user.email);
+          if (loginPending) alert('此帳號沒有管理員權限：' + user.email);
           auth.signOut();
         }
         loginPending = false;
@@ -947,11 +1014,11 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         prod2_desc: "感謝您的贊助與支持，您的心靈鼓勵是我持續創作與前進的最大動力！",
         prod2_input_label: "請輸入自由贊助金額：",
         btn_support: "給予心靈支持",
-        label_select_currency: "🌐 選擇結帳幣別：",
+        label_select_currency: "選擇結帳幣別：",
         opt_hkd: "HKD (港幣)", opt_usd: "USD (美元)", opt_cny: "CNY (人民幣)", opt_eur: "EUR (歐元)", opt_twd: "TWD (新台幣)",
         privacy_policy: "隱私權政策", cookie_text: "本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見", cookie_accept: "接受", cookie_reject: "拒絕", cookie_settings: "Cookie 設定", terms_of_use: "網站使用條款及免責聲明",
-        pay_title: "💳 請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
-        alipay_name: "AlipayHK 支付寶", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "📱 請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
+        pay_title: "請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
+        alipay_name: "AlipayHK 支付寶", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", pay_show: "顯示 ➔", fps_name: "FPS 轉數快", fps_sub: "以 FPS ID 轉帳", fps_title: "使用 FPS 轉數快付款", fps_id_label: "FPS ID：", fps_note: "轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。", btc_sub: "僅限 Bitcoin 主網", eth_sub: "僅限 Ethereum 主網", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。", copy: "複製", copied: "已複製", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
         footer_rights: "保留所有權利", admin_login: "管理員登入", ph_amount: "自定義金額", quote_napoleon_author: "—— Napoléon Bonaparte 拿破崙",
         contact_ok: "訊息已成功傳送！", contact_fail: "傳送失敗，請稍後再試或直接以電郵聯絡。", contact_wait: "請稍候片刻再傳送。", contact_invalid: "請填寫有效的名稱、電子郵件及訊息。", amount_invalid: "請輸入有效的金額（1 至 1,000,000）！"
       },
@@ -981,11 +1048,11 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         prod2_desc: "Thank you for your sponsorship and support. Your moral encouragement is my biggest motivation to keep creating and moving forward!",
         prod2_input_label: "Enter custom sponsorship amount:",
         btn_support: "Give Moral Support",
-        label_select_currency: "🌐 Select Payment Currency:",
+        label_select_currency: "Select Payment Currency:",
         opt_hkd: "HKD (Hong Kong Dollar)", opt_usd: "USD (US Dollar)", opt_cny: "CNY (Chinese Yuan)", opt_eur: "EUR (Euro)", opt_twd: "TWD (New Taiwan Dollar)",
         privacy_policy: "Privacy Policy", cookie_text: "This site uses cookies and similar technologies (e.g. analytics and advertising). Click “Accept” to consent; you can change your choice at any time via “Cookie settings” in the footer. See our", cookie_accept: "Accept", cookie_reject: "Reject", cookie_settings: "Cookie settings", terms_of_use: "Terms of Use",
-        pay_title: "💳 Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
-        alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "📱 Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
+        pay_title: "Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
+        alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", pay_show: "Show ➔", fps_name: "FPS (Hong Kong)", fps_sub: "Transfer via FPS ID", fps_title: "Pay with FPS", fps_id_label: "FPS ID:", fps_note: "Put your order number in the transfer remark; afterwards keep the screenshot and notify us by email.", btc_sub: "Bitcoin mainnet only", eth_sub: "Ethereum mainnet only", btc_title: "Pay with Bitcoin", eth_title: "Pay with Ethereum", addr_label: "Receiving address:", crypto_note: "The amount follows the exchange rate on the day of transfer; please email us to confirm first. Use the matching network only — funds sent on the wrong network cannot be recovered. Afterwards send the transaction hash (TxID) and your order number.", copy: "Copy", copied: "Copied", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
         footer_rights: "All rights reserved", admin_login: "Admin login", ph_amount: "Custom amount", quote_napoleon_author: "—— Napoléon Bonaparte",
         contact_ok: "Your message has been sent!", contact_fail: "Failed to send. Please try again later or email us directly.", contact_wait: "Please wait a moment before sending again.", contact_invalid: "Please enter a valid name, email and message.", amount_invalid: "Please enter a valid amount (1 to 1,000,000)!"
       },
@@ -1015,11 +1082,11 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         prod2_desc: "感谢您的赞助与支持，您的心灵鼓励是我持续创作与前进的最大动力！",
         prod2_input_label: "请输入自由赞助金额：",
         btn_support: "给予心灵支持",
-        label_select_currency: "🌐 选择结算币别：",
+        label_select_currency: "选择结算币别：",
         opt_hkd: "HKD (港币)", opt_usd: "USD (美元)", opt_cny: "CNY (人民币)", opt_eur: "EUR (欧元)", opt_twd: "TWD (新台币)",
         privacy_policy: "隐私权政策", cookie_text: "本网站会使用 Cookie 及类似技术（如浏览统计、广告）。点击“接受”即表示你同意；你可随时通过页脚“Cookie 设置”更改。详见", cookie_accept: "接受", cookie_reject: "拒绝", cookie_settings: "Cookie 设置", terms_of_use: "网站使用条款及免责声明",
-        pay_title: "💳 请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
-        alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "📱 请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
+        pay_title: "请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
+        alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", pay_show: "显示 ➔", fps_name: "FPS 转数快", fps_sub: "通过 FPS ID 转账", fps_title: "使用 FPS 转数快付款", fps_id_label: "FPS ID：", fps_note: "转账时请在备注填写订单编号；完成后请保留截图并通过电邮通知。", btc_sub: "仅限 Bitcoin 主网", eth_sub: "仅限 Ethereum 主网", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金额以转账当日汇率为准，请先通过电邮联系确认。仅限对应网络，转错网络资金将无法找回。完成后请附上交易哈希（TxID）及订单编号。", copy: "复制", copied: "已复制", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
         footer_rights: "保留所有权利", admin_login: "管理员登录", ph_amount: "自定义金额", quote_napoleon_author: "—— Napoléon Bonaparte 拿破仑",
         contact_ok: "消息已成功发送！", contact_fail: "发送失败，请稍后再试或直接以电邮联系。", contact_wait: "请稍候片刻再发送。", contact_invalid: "请填写有效的名称、电子邮件及消息。", amount_invalid: "请输入有效的金额（1 至 1,000,000）！"
       }
@@ -1376,7 +1443,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
         if (reduce) return done();
         intro.addEventListener('animationend', e => { if (e.animationName === 'introCurtain' || e.animationName === 'introSkip') done(); });
         intro.addEventListener('click', () => { intro.classList.add('intro-skip'); });
-        setTimeout(done, 4500); // 保底：一定會移除
+        setTimeout(done, 4000); // 保底：一定會移除
       }
     }
 
@@ -1456,7 +1523,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       currentGlobalAmountHKD = amountHKD;
       currentItemName = (i18nData[currentLang][titleKey] || i18nData['zh-HK'][titleKey] || 'Matthew Au');
       currentOrderRef = newOrderRef();
-      $('alipay-sec').classList.add('hidden');
+      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (e) e.classList.add('hidden'); });
       updatePaymentDisplay();
       openModal('payment-modal');
     }
@@ -1472,13 +1539,24 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.8s cubic-bezier(.22,1,.36
       $('payment-amount-display').textContent = fmtMoney(selectedCurrency, converted);
       $('order-ref').textContent = currentOrderRef;
       $('alipay-amount').textContent = fmtMoney('HKD', Math.round(currentGlobalAmountHKD * 100) / 100);
+      if ($('fps-amount')) $('fps-amount').textContent = $('alipay-amount').textContent;
       const p = new URLSearchParams({
         cmd: '_xclick', business: 'mattew0205au@gmail.com', currency_code: selectedCurrency,
         amount: converted.toFixed(2), item_name: currentItemName, invoice: currentOrderRef, no_shipping: '1'
       });
       $('paypal-link-btn').href = 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
     }
-    function toggleAlipay() { $('alipay-sec').classList.toggle('hidden'); }
+    function togglePayPanel(id) {
+      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (!e) return; if (x === id) e.classList.toggle('hidden'); else e.classList.add('hidden'); });
+      const t = $(id); if (t && !t.classList.contains('hidden')) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function toggleAlipay() { togglePayPanel('alipay-sec'); }
+    function copyText(text, btn) {
+      const label = btn.textContent;
+      const done = () => { btn.textContent = (i18nData[currentLang] && i18nData[currentLang].copied) || '✓'; setTimeout(() => { btn.textContent = label; }, 1500); };
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    }
 
     // ===== 啟動 =====
     document.addEventListener('DOMContentLoaded', () => {
