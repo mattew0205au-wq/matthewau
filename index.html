@@ -339,6 +339,32 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
 .pay-logo{flex:0 0 auto;width:44px;height:44px;border-radius:10px;background:#fff;border:1px solid #e1e7e7;display:flex;align-items:center;justify-content:center}
 .pay-logo svg{width:26px;height:26px}
 
+/* UX：底部分頁、回到頂部、表單狀態、骨架 */
+.bottom-tabs{display:none}
+.back-top{position:fixed;right:16px;bottom:20px;z-index:44;width:44px;height:44px;border-radius:50%;border:1px solid #d9e2e2;background:#fff;color:#092847;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -10px rgba(9,40,71,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
+.back-top svg{width:16px;height:16px}
+.back-top.show{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:767px){
+  .bottom-tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #e1e7e7;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:.68rem;font-weight:700;color:#5b6e72;transition:color .2s}
+  .bottom-tab svg{width:20px;height:20px}
+  .bottom-tab.active{color:#092847}
+  .bottom-tab.active svg{color:#188799}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  .consent-banner{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .back-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+.contact-status{min-height:1.4em;margin-top:12px;font-size:.85rem;font-weight:600;text-align:center}
+.contact-status.ok{color:#0d6b4f}.contact-status.err{color:#b42318}
+#contact-submit.is-loading{opacity:.8;cursor:progress}
+#contact-submit.is-loading::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.news-skel{padding:24px;border-radius:10px;border:1px solid #e1e7e7;background:#fff;display:grid;gap:12px}
+.news-skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#eef2f2 25%,#e1e8e8 37%,#eef2f2 63%);background-size:400% 100%;animation:skel 1.4s ease infinite}
+.news-skel i:nth-child(1){width:30%}.news-skel i:nth-child(3){width:70%}
+@keyframes skel{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){.news-skel i,#contact-submit.is-loading::after{animation:none!important}.back-top{transition:none}}
+
 /* 同意橫額 */
 .consent-banner{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 20px;background:#fff;color:#26383d;border:1px solid #d9e2e2;border-radius:14px;box-shadow:0 18px 50px -12px rgba(9,40,71,.35);font-size:.85rem;line-height:1.6;animation:bannerIn .5s cubic-bezier(.22,1,.36,1) both}
 .consent-banner[hidden]{display:none}
@@ -537,6 +563,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
         <textarea rows="4" id="contact-msg" name="message" maxlength="5000" placeholder="訊息" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_msg"></textarea>
         <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
         <button type="submit" id="contact-submit" style="color: #ffffff !important;" class="w-full py-3.5 bg-amber-700 text-white font-bold text-base tracking-wider rounded hover:bg-amber-600 transition cursor-pointer shadow" data-i18n="btn_send">傳送</button>
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
       </form>
 
       <!-- 社群連結按鈕 -->
@@ -820,6 +847,9 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       <div id="admin-dashboard" class="hidden p-6 overflow-y-auto space-y-6 text-sm text-gray-300"></div>
     </div>
   </div>
+
+  <nav class="bottom-tabs" aria-label="Primary"><a href="#home" class="bottom-tab active" data-tab="home"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg><span data-i18n="nav_home">首頁</span></a><a href="#words" class="bottom-tab" data-tab="words"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg><span data-i18n="nav_words">鍵鋒的話</span></a><a href="#news" class="bottom-tab" data-tab="news"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M96 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H80c-44.2 0-80-35.8-80-80V128c0-17.7 14.3-32 32-32s32 14.3 32 32V400c0 8.8 7.2 16 16 16s16-7.2 16-16V96zm64 24v80c0 13.3 10.7 24 24 24H296c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24H184c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16z"/></svg><span data-i18n="nav_news">最新消息</span></a><a href="#shop" class="bottom-tab" data-tab="shop"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160V112zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg><span data-i18n="nav_shop">商城</span></a></nav>
+  <button type="button" id="back-top" class="back-top" aria-label="回到頂部 / Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
 
   <!-- 歐盟／GDPR Cookie 同意橫額（只對歐盟等地區 IP 顯示） -->
   <div id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-labelledby="consent-text" hidden>
@@ -1171,6 +1201,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       document.querySelectorAll('.nav-link').forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
       const btn = $('tab-btn-' + tab);
       if (btn) { btn.classList.add('active'); btn.setAttribute('aria-current', 'page'); }
+      document.querySelectorAll('.bottom-tab').forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       const reveal = () => {
         document.querySelectorAll('.tab-page').forEach(p => { if (p !== target) { p.classList.add('hidden'); p.classList.remove('fade-out'); } });
         target.classList.remove('hidden');
@@ -1250,15 +1281,18 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       container.prepend(wrap);
     }
     function newsOrder(n) { return parseInt(String(n.id).replace(/\D/g, ''), 10) || 0; }
+    function showNewsSkeleton() { const c = $('news-container'); if (!c || c.querySelector('.news-skel')) return; for (let i = 0; i < 2; i++) { const d = document.createElement('div'); d.className = 'news-skel'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>'; c.appendChild(d); } }
+    function hideNewsSkeleton() { document.querySelectorAll('.news-skel').forEach(e => e.remove()); }
     function loadNews() {
       if (!db) return;
+      showNewsSkeleton();
       Promise.all([db.ref('news').once('value'), db.ref('news_deleted').once('value')]).then(([ns, ds]) => {
         const deleted = ds.val() || {};
         Object.keys(deleted).forEach(id => { const el = $(id); if (el) el.remove(); });
         const data = ns.val() || {};
         Object.values(data).sort((a, b) => newsOrder(a) - newsOrder(b)).forEach(renderNewsItem);
         initScrollObserver();
-      }).catch(e => console.warn('讀取新聞失敗', e));
+      }).catch(e => console.warn('讀取新聞失敗', e)).finally(hideNewsSkeleton);
     }
 
     // ===== 後台鎖定 / 解鎖 =====
@@ -1301,25 +1335,26 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
     function openAdminModal() { openModal('admin-modal'); ensureAuth().catch(() => { }); }
     function closeAdminModal() { closeModal('admin-modal'); }
 
-    async function handleContact(e) {
+    function contactStatus(msg, ok) { const el = $('contact-status'); if (!el) return; el.textContent = msg; el.className = 'contact-status ' + (ok ? 'ok' : 'err'); }
+  async function handleContact(e) {
       e.preventDefault();
       const t = i18nData[currentLang];
-      if ($('contact-website').value) { e.target.reset(); return alert(t.contact_ok); } // honeypot
+      if ($('contact-website').value) { e.target.reset(); return contactStatus(t.contact_ok, true); } // honeypot
       const name = $('contact-name').value.trim(), email = $('contact-email').value.trim(), message = $('contact-msg').value.trim();
-      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert(t.contact_invalid);
+      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return contactStatus(t.contact_invalid, false);
       const last = Number(lsGet('last_contact_ts')) || 0;
-      if (Date.now() - last < 30000) return alert(t.contact_wait);
-      if (!db) return alert(t.contact_fail);
+      if (Date.now() - last < 30000) return contactStatus(t.contact_wait, false);
+      if (!db) return contactStatus(t.contact_fail, false);
       const btn = $('contact-submit');
-      btn.disabled = true;
+      btn.disabled = true; btn.classList.add('is-loading'); contactStatus('', true);
       try {
         await db.ref('contact_messages').push({ name: name.slice(0, 100), email: email.slice(0, 200), message: message.slice(0, 5000), timestamp: Date.now(), lang: currentLang });
         lsSet('last_contact_ts', String(Date.now()));
         e.target.reset();
-        alert(t.contact_ok);
+        contactStatus(t.contact_ok, true);
       } catch (err) {
-        alert(t.contact_fail);
-      } finally { btn.disabled = false; }
+        contactStatus(t.contact_fail, false);
+      } finally { btn.disabled = false; btn.classList.remove('is-loading'); }
     }
 
     // ===== 訪客統計（行為維持原樣，僅修正寫入方式與裝置判斷） =====
@@ -1432,6 +1467,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       function update() {
         const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
         if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        const bt = $('back-top'); if (bt) bt.classList.toggle('show', h.scrollTop > 600);
         ticking = false;
       }
       window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
