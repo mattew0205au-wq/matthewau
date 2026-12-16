@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Matthew Au（鍵鋒）| Official Website・最新消息・足球訓練</title>
   <meta name="description" content="Matthew Au（鍵鋒）官方網站：發佈最新消息與「鍵鋒的話」，並提供一對一足球訓練服務。Official website of Matthew Au.">
-  <meta name="theme-color" content="#062447">
+  <meta name="theme-color" content="#092847">
+  <meta name="color-scheme" content="light dark">
   <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="canonical" href="https://matthewau.cc.cd/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Matthew Au">
@@ -71,11 +73,10 @@
     ]
   }
   </script>
-  <meta name="theme-color" content="#188799">
   
   <!-- Google AdSense：改由下方 loadAds() 在符合同意規則後才載入（歐盟訪客須先按「接受」） -->
 
-  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro_seen')!=='1'){sessionStorage.setItem('intro_seen','1');document.documentElement.classList.add('has-intro');}}catch(e){}try{if(localStorage.getItem('site_grayscale_mode')==='1')document.documentElement.classList.add('grayscale-mode');}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{var __t=localStorage.getItem('theme');if(!__t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)__t='dark';if(__t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}try{if(sessionStorage.getItem('intro_seen')!=='1'){sessionStorage.setItem('intro_seen','1');document.documentElement.classList.add('has-intro');}}catch(e){}try{if(localStorage.getItem('site_grayscale_mode')==='1')document.documentElement.classList.add('grayscale-mode');}catch(e){}</script>
   
   <!-- FontAwesome 圖標庫 -->
 
@@ -115,7 +116,6 @@
       opacity: 0;
       transform: translateY(42px) scale(0.92);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
-      will-change: opacity, transform;
     }
     .js .scroll-fade.visible {
       opacity: 1;
@@ -365,6 +365,89 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
 @keyframes skel{0%{background-position:100% 50%}100%{background-position:0 50%}}
 @media (prefers-reduced-motion:reduce){.news-skel i,#contact-submit.is-loading::after{animation:none!important}.back-top{transition:none}}
 
+/* ===== 深色模式 + 對比度 ===== */
+body .text-gray-400,body .text-gray-500{color:#5a6a70!important}
+body .text-amber-500,body .text-amber-600,body .text-amber-700,body .text-amber-600\/90,body .text-amber-200\/80{color:#0f7283!important}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid #cdd6d8;background:#fff;color:#163859;cursor:pointer;transition:background .2s,color .2s}
+.theme-toggle svg{width:16px;height:16px}
+.theme-toggle .ic-sun{display:none}
+html[data-theme="dark"] .theme-toggle .ic-sun{display:block}
+html[data-theme="dark"] .theme-toggle .ic-moon{display:none}
+.news-share{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 0;font-size:.75rem;font-weight:700;color:#0f7283;background:none;border:0;cursor:pointer}
+.news-share svg{width:14px;height:14px}
+.news-share:hover{text-decoration:underline}
+.tab-page:focus{outline:none}
+
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0f1a1f!important;color:#d7e0e3!important}
+html[data-theme="dark"] body .nav-bar{background:#111c21!important;border-color:#223239!important;box-shadow:none}
+html[data-theme="dark"] body .nav-link{color:#c3d6dc!important}
+html[data-theme="dark"] body .nav-link:hover,html[data-theme="dark"] body .nav-link.active{color:#fff!important}
+html[data-theme="dark"] body #mobile-menu{background:#111c21!important;border-color:#223239!important}
+html[data-theme="dark"] body #mobile-menu>a,html[data-theme="dark"] body .ma-brand span{color:#eef4f6!important}
+html[data-theme="dark"] body .ma-brand img{background:#fff;border-radius:8px;padding:2px 5px}
+html[data-theme="dark"] body .bg-gray-900,html[data-theme="dark"] body .bg-stone-900,html[data-theme="dark"] body .bg-neutral-900,html[data-theme="dark"] body .bg-black,html[data-theme="dark"] body .bg-white{background-color:#172329!important}
+html[data-theme="dark"] body .bg-gray-800,html[data-theme="dark"] body .bg-stone-800{background-color:#1d2c33!important}
+html[data-theme="dark"] body .text-white,html[data-theme="dark"] body #page-words h2,html[data-theme="dark"] body #page-news h2,html[data-theme="dark"] body #page-shop h2{color:#eef4f6!important}
+html[data-theme="dark"] body .text-gray-900,html[data-theme="dark"] body .text-gray-800,html[data-theme="dark"] body .text-gray-700,html[data-theme="dark"] body .text-gray-600,html[data-theme="dark"] body .text-gray-100,html[data-theme="dark"] body .text-gray-200,html[data-theme="dark"] body .text-gray-300{color:#c9d6db!important}
+html[data-theme="dark"] body .text-gray-400,html[data-theme="dark"] body .text-gray-500{color:#93a4ab!important}
+html[data-theme="dark"] body .text-amber-500,html[data-theme="dark"] body .text-amber-600,html[data-theme="dark"] body .text-amber-700,html[data-theme="dark"] body .text-amber-400,html[data-theme="dark"] body .news-share{color:#5ccbdd!important}
+html[data-theme="dark"] body .text-red-400,html[data-theme="dark"] body .text-red-500{color:#ff8b80!important}
+html[data-theme="dark"] body .border-gray-800,html[data-theme="dark"] body .border-gray-700,html[data-theme="dark"] body .border-gray-600{border-color:#2a3b43!important}
+html[data-theme="dark"] body .bg-amber-700,html[data-theme="dark"] body .bg-amber-600,html[data-theme="dark"] body .btn-buy{background:#188799!important;color:#fff!important}
+html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] body .hover\:bg-amber-500:hover,html[data-theme="dark"] body .btn-buy:hover{background:#1d9db1!important}
+html[data-theme="dark"] body .modal-bg{background:rgba(0,0,0,.74)!important}
+html[data-theme="dark"] body .pay-info-box{background-color:#1d2c33!important;border-color:#2a3b43!important}
+html[data-theme="dark"] body .pay-info-label{color:#e6eef2!important}
+html[data-theme="dark"] body .pay-info-amount{color:#5ccbdd!important}
+html[data-theme="dark"] body .pay-currency-select{background-color:#1d2c33!important;color:#e6eef2!important;border-color:#3a4f58!important}
+html[data-theme="dark"] body .pay-option{background:#1d2c33;border-color:#2a3b43}
+html[data-theme="dark"] body .pay-option:hover,html[data-theme="dark"] body .pay-option:focus-visible{background:#24363e;border-color:#5ccbdd}
+html[data-theme="dark"] body footer{background:#111c21!important;color:#93a4ab!important;border-color:#223239!important}
+html[data-theme="dark"] body footer a{color:#c3d6dc!important}
+html[data-theme="dark"] body .social-ico{background:#e8eef0!important;color:#0f1a1f!important}
+html[data-theme="dark"] body .white-signature{filter:brightness(0) invert(.88)}
+html[data-theme="dark"] ::placeholder{color:#7b8d94!important}
+html[data-theme="dark"] body select{background-color:#1d2c33!important;color:#e6eef2!important;border-color:#3a4f58!important}
+html[data-theme="dark"] .theme-toggle{background:#172329;border-color:#2a3b43;color:#e6eef2}
+html[data-theme="dark"] .consent-banner{background:#172329;color:#d7e0e3;border-color:#2a3b43}
+html[data-theme="dark"] .consent-banner a{color:#c3d6dc}
+html[data-theme="dark"] .consent-actions button,html[data-theme="dark"] .copy-btn{background:transparent;color:#e6eef2;border-color:#8fb3bd}
+html[data-theme="dark"] .consent-actions button:hover,html[data-theme="dark"] .copy-btn:hover{background:#e6eef2;color:#0f1a1f}
+html[data-theme="dark"] .bottom-tabs{background:rgba(17,28,33,.96);border-color:#223239}
+html[data-theme="dark"] .bottom-tab{color:#93a4ab}
+html[data-theme="dark"] .bottom-tab.active{color:#fff}
+html[data-theme="dark"] .bottom-tab.active svg{color:#5ccbdd}
+html[data-theme="dark"] .back-top{background:#172329;color:#e6eef2;border-color:#2a3b43}
+html[data-theme="dark"] .contact-status.ok{color:#5fd3a7}
+html[data-theme="dark"] .contact-status.err{color:#ff8b80}
+html[data-theme="dark"] .news-skel{background:#172329;border-color:#2a3b43}
+html[data-theme="dark"] .news-skel i{background:linear-gradient(90deg,#1d2c33 25%,#26373f 37%,#1d2c33 63%);background-size:400% 100%}
+html[data-theme="dark"] .fx-card:hover{box-shadow:0 14px 32px -16px rgba(0,0,0,.7)}
+
+/* UX 第三輪 */
+.news-tools{margin-bottom:24px}
+.news-tools input{width:100%;padding:11px 16px;border-radius:999px;border:1px solid #d3dcdc;background:#fff;color:#26383d;font-size:.9rem}
+.news-more,.lightbox-close{cursor:pointer}
+.news-more{padding:11px 30px;border-radius:999px;border:1px solid #092847;background:transparent;color:#092847;font-weight:700;font-size:.85rem;transition:background .2s,color .2s}
+.news-more:hover{background:#092847;color:#fff}
+.pay-guide{margin-top:20px;padding:14px 16px;border-radius:10px;background:#f1f4f3;border:1px solid #e1e7e7;color:#40525a}
+.last-badge{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:999px;background:#188799;color:#fff;font-size:.65rem;font-weight:700}
+.pay-option.last-used{border-color:#188799}
+.img-fade{opacity:0;transition:opacity .5s}.img-fade.loaded{opacity:1}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lightbox-close{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center}
+.lightbox-close svg{width:18px;height:18px}
+.marquee-section.touching .animate-marquee{animation-play-state:paused}
+@media (pointer:coarse){select,.theme-toggle,.copy-btn,.news-share,.consent-actions button,.news-more{min-height:44px}.theme-toggle{min-width:44px}button[aria-label="Close"]{min-width:44px;min-height:44px}}
+html[data-theme="dark"] .news-tools input{background:#172329;border-color:#2a3b43;color:#e6eef2}
+html[data-theme="dark"] .news-more{color:#e6eef2;border-color:#8fb3bd}
+html[data-theme="dark"] .news-more:hover{background:#e6eef2;color:#0f1a1f}
+html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color:#c9d6db}
+@media print{.nav-bar,.bottom-tabs,.back-top,#intro,#scroll-progress,.consent-banner,.marquee-section,.theme-toggle,.ma-wave-hero,.modal-bg,.skip-link,.news-tools,.news-more,.lightbox{display:none!important}body{background:#fff!important;color:#000!important;padding:0!important}*{box-shadow:none!important}main a[href^="http"]:not(.social-ico)::after{content:" (" attr(href) ")";font-size:.8em;color:#444}.tab-page.hidden{display:none!important}.scroll-fade{opacity:1!important;transform:none!important}}
+
 /* 同意橫額 */
 .consent-banner{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 20px;background:#fff;color:#26383d;border:1px solid #d9e2e2;border-radius:14px;box-shadow:0 18px 50px -12px rgba(9,40,71,.35);font-size:.85rem;line-height:1.6;animation:bannerIn .5s cubic-bezier(.22,1,.36,1) both}
 .consent-banner[hidden]{display:none}
@@ -421,6 +504,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
           <option value="en">English</option>
           <option value="zh-CN">简体中文</option>
         </select>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="深色模式 / Dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg><svg class="ic-sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></button>
       </div>
 
       <!-- 手機版選單控制 -->
@@ -430,6 +514,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
           <option value="en">EN</option>
           <option value="zh-CN">简中</option>
         </select>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="深色模式 / Dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg><svg class="ic-sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></button>
         <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-800 text-xl p-2 rounded cursor-pointer">
           <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
         </button>
@@ -496,7 +581,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
           <p id="editable-hobby-1" class="text-gray-400 leading-relaxed editable-element" data-i18n="hobby_football_desc">足球對我而言不只是一項運動，更是考驗團隊合作、戰術戰略與堅持不懈意志的舞台。在綠茵場上的每一次奔跑與傳球，都鍛鍊著我的專注力與大局觀。</p>
         </div>
         <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
-          <img src="Football.jpeg" alt="足球" class="w-full h-72 object-cover" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80';">
+          <img src="Football.jpeg" alt="足球" width="800" height="576" class="w-full h-72 object-cover" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80';">
         </div>
       </div>
 
@@ -507,14 +592,14 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
           <p id="editable-hobby-2" class="text-gray-400 leading-relaxed editable-element" data-i18n="hobby_computer_desc">熱衷於探索數位科技、電腦軟硬體與網路技術。透過電腦這個無限廣闊的工具，不僅能激發邏輯思維與創作靈感，更讓我得以自主學習最新的資訊技術。</p>
         </div>
         <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
-          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="電腦" class="w-full h-72 object-cover" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="電腦" width="800" height="576" class="w-full h-72 object-cover" loading="lazy">
         </div>
       </div>
 
       <!-- 政治理念 -->
       <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
         <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
-          <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80" alt="民主自由" class="w-full h-72 object-cover" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80" alt="民主自由" width="800" height="576" class="w-full h-72 object-cover" loading="lazy">
         </div>
         <div>
           <h2 id="editable-political-title" class="text-2xl font-bold mb-4 editable-element" data-i18n="political_view_title">政治理念</h2>
@@ -561,6 +646,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
         <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" placeholder="名稱" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_name">
         <input type="email" id="contact-email" name="email" autocomplete="email" maxlength="200" placeholder="電子郵件*" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_email">
         <textarea rows="4" id="contact-msg" name="message" maxlength="5000" placeholder="訊息" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_msg"></textarea>
+          <p id="contact-count" class="text-xs text-gray-400 text-right mt-1" aria-hidden="true">0 / 5000</p>
         <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
         <button type="submit" id="contact-submit" style="color: #ffffff !important;" class="w-full py-3.5 bg-amber-700 text-white font-bold text-base tracking-wider rounded hover:bg-amber-600 transition cursor-pointer shadow" data-i18n="btn_send">傳送</button>
           <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
@@ -620,11 +706,13 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
   <!-- ==================== 3. 最新消息 TAB ==================== -->
   <div id="page-news" class="tab-page hidden max-w-4xl mx-auto px-6 py-16">
     <h2 id="editable-news-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_news">最新消息</h2>
-    <div id="news-container" class="space-y-8">
+    <div class="news-tools"><input type="search" id="news-search" autocomplete="off" placeholder="搜尋消息" data-i18n-ph="ph_news_search" aria-label="搜尋消息 / Search news"></div>
+      <div id="news-container" class="space-y-8">
       <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-1">
         <div>
           <span id="editable-news-date-1" class="text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;13/5/2026&gt;</span>
           <p id="editable-news-body-1" class="text-white text-lg editable-element" data-i18n="news_1">本人熱烈歡迎美國總統訪華，與中方共同合作。</p>
+          <div><button type="button" class="news-share" onclick="shareNews('news-item-1',this)"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share">分享</span></button></div>
         </div>
         <button type="button" onclick="deleteNews('news-item-1')" class="admin-only hidden text-red-500 hover:text-red-400 text-xs px-2 py-1 border border-red-500/30 rounded cursor-pointer">刪除</button>
       </div>
@@ -634,10 +722,13 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
           <span id="editable-news-date-2" class="text-red-400 text-sm font-mono block mb-2 editable-element">&lt;27/3/2026&gt;</span>
           <p id="editable-news-body-2" class="text-white text-lg mb-4 editable-element" data-i18n="news_2_body">27日2時多，本人官方社交媒體（@mattew0205_au）受到黑客攻擊，黑客兩小時會發送一次圖片，圖片內容涉及金融詐騙，不排除採取法律行動或報警。</p>
           <p id="editable-news-sub-2" class="text-gray-300 text-sm border-l-2 border-red-500 pl-4 py-1 editable-element" data-i18n="news_2_sub">最後，本人強烈譴責盜用他人帳號、金融詐騙等行為，要求立即停止攻擊並給予賠償。</p>
+          <div><button type="button" class="news-share" onclick="shareNews('news-item-2',this)"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share">分享</span></button></div>
         </div>
         <button type="button" onclick="deleteNews('news-item-2')" class="admin-only hidden text-red-500 hover:text-red-400 text-xs px-2 py-1 border border-red-500/30 rounded cursor-pointer">刪除</button>
       </div>
     </div>
+      <p id="news-empty" class="hidden text-gray-400 text-center py-8" data-i18n="news_none">沒有符合的消息</p>
+      <div class="text-center mt-8"><button type="button" id="news-more" class="news-more hidden" onclick="newsShowMore()" data-i18n="news_more">載入更多</button></div>
   </div>
 
   <!-- ==================== 4. 商城 TAB ==================== -->
@@ -665,7 +756,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       <!-- 商品 1：固定金額足球訓練 -->
       <div class="grid md:grid-cols-2 gap-12 items-center border-b border-gray-800 pb-16 scroll-fade">
         <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
-          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80" alt="足球訓練" class="w-full h-80 object-cover" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80" alt="足球訓練" width="800" height="640" class="w-full h-80 object-cover" loading="lazy">
         </div>
         <div>
           <h2 id="editable-shop-title" class="text-3xl font-bold text-amber-600/90 mb-4 editable-element" data-i18n="prod1_title">Matthew Au 大師級一對一足球訓練</h2>
@@ -677,7 +768,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       <!-- 商品 2：得到心靈上的支持 (自定義金額) -->
       <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
         <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
-          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80" alt="心靈支持" class="w-full h-80 object-cover" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80" alt="心靈支持" width="800" height="640" class="w-full h-80 object-cover" loading="lazy">
         </div>
         <div>
           <h2 id="editable-prod2-title" class="text-3xl font-bold text-amber-500 mb-2 editable-element" data-i18n="prod2_title">得到我心靈上的支持</h2>
@@ -724,7 +815,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
         <span id="payment-amount-display" class="pay-info-amount">HK$ 5,000.00</span>
       </div>
 
-      <p class="text-xs text-gray-400 mb-1"><span data-i18n="pay_order_ref">訂單編號：</span><strong id="order-ref" class="text-white"></strong></p>
+      <p class="text-xs text-gray-400 mb-1"><span data-i18n="pay_order_ref">訂單編號：</span><strong id="order-ref" class="text-white"></strong> <button type="button" class="copy-btn" style="margin-left:8px;padding:3px 12px" onclick="copyText($('order-ref').textContent,this)" data-i18n="copy">複製</button></p>
       <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
@@ -818,6 +909,14 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
         </div>
         <p class="text-xs text-gray-400" data-i18n="crypto_note">金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。</p>
       </div>
+      <div class="pay-guide">
+        <div class="font-bold text-sm mb-2" data-i18n="guide_title">付款後怎樣做？</div>
+        <ol class="text-xs space-y-1 list-decimal pl-5">
+          <li data-i18n="guide_1">保留付款截圖（加密貨幣請保留交易哈希 TxID）。</li>
+          <li data-i18n="guide_2">以電郵連同訂單編號發送至 mattew0205au@gmail.com。</li>
+          <li data-i18n="guide_3">核對後會以電郵回覆確認。</li>
+        </ol>
+      </div>
     </div>
   </div>
 
@@ -848,6 +947,7 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
     </div>
   </div>
 
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden><button type="button" class="lightbox-close" aria-label="Close"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button><img alt=""></div>
   <nav class="bottom-tabs" aria-label="Primary"><a href="#home" class="bottom-tab active" data-tab="home"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg><span data-i18n="nav_home">首頁</span></a><a href="#words" class="bottom-tab" data-tab="words"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg><span data-i18n="nav_words">鍵鋒的話</span></a><a href="#news" class="bottom-tab" data-tab="news"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M96 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H80c-44.2 0-80-35.8-80-80V128c0-17.7 14.3-32 32-32s32 14.3 32 32V400c0 8.8 7.2 16 16 16s16-7.2 16-16V96zm64 24v80c0 13.3 10.7 24 24 24H296c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24H184c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16z"/></svg><span data-i18n="nav_news">最新消息</span></a><a href="#shop" class="bottom-tab" data-tab="shop"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160V112zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg><span data-i18n="nav_shop">商城</span></a></nav>
   <button type="button" id="back-top" class="back-top" aria-label="回到頂部 / Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
 
@@ -898,723 +998,3 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
       messagingSenderId: "574728253725",
       appId: "1:574728253725:web:99d03808b44ba300e171f4",
       measurementId: "G-0WX0EN7C7K"
-    };
-    let db = null;
-    try {
-      if (typeof firebase !== 'undefined') {
-        firebase.initializeApp(firebaseConfig);
-        db = firebase.database();
-      }
-    } catch (e) { console.warn('Firebase 初始化失敗', e); }
-
-    // Auth 只在需要時才載入（一般訪客不下載）
-    // 僅作介面判斷；真正權限由 Firebase 規則在伺服器端強制執行
-    const ADMIN_HASHES = ["8hr9yzph27","r2qguarqme"];
-    const cyrb53 = (str, seed = 0) => { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
-    let auth = null, authLoading = null, isAdmin = false, loginPending = false;
-
-    function loadScriptOnce(src) {
-      return new Promise((res, rej) => {
-        const s = document.createElement('script');
-        s.src = src; s.onload = res;
-        s.onerror = () => rej(new Error('載入失敗：' + src));
-        document.head.appendChild(s);
-      });
-    }
-    function ensureAuth() {
-      if (auth) return Promise.resolve(auth);
-      if (typeof firebase === 'undefined' || !firebase.apps.length) return Promise.reject(new Error('Firebase 未初始化'));
-      if (!authLoading) {
-        authLoading = (firebase.auth ? Promise.resolve() : loadScriptOnce('https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js'))
-          .then(() => { auth = firebase.auth(); auth.onAuthStateChanged(handleAuthState); return auth; })
-          .catch(e => { authLoading = null; throw e; });
-      }
-      return authLoading;
-    }
-    function isAdminUser(user) {
-      return !!(user && user.email && user.emailVerified !== false && ADMIN_HASHES.includes(cyrb53(user.email.toLowerCase())));
-    }
-    function handleAuthState(user) {
-      if (user && isAdminUser(user)) {
-        loginPending = false;
-        lsSet('admin_hint', '1');
-        unlockDashboard(user);
-      } else {
-        if (user) {
-          if (loginPending) alert('此帳號沒有管理員權限：' + user.email);
-          auth.signOut();
-        }
-        loginPending = false;
-        lockDashboard();
-      }
-    }
-    async function loginWithGoogle() {
-      try { await ensureAuth(); } catch (e) { alert('登入元件載入失敗：' + e.message); return; }
-      loginPending = true;
-      const provider = new firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      try {
-        await auth.signInWithPopup(provider);
-      } catch (error) {
-        if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error.code)) {
-          auth.signInWithRedirect(provider);
-          return;
-        }
-        loginPending = false;
-        if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error.code)) alert('登入失敗：' + error.message);
-      }
-    }
-    function logoutAdmin() {
-      lsSet('admin_hint', '0');
-      if (auth) auth.signOut().catch(() => { }); else lockDashboard();
-    }
-
-    // ===== 彈窗（無障礙：Esc、點背景、鎖捲動、焦點） =====
-    let lastFocus = null;
-    function openModal(id) {
-      const m = $(id);
-      lastFocus = document.activeElement;
-      m.classList.remove('hidden');
-      document.body.classList.add('modal-open');
-      const f = m.querySelector('button, a[href], input, select');
-      if (f) f.focus();
-    }
-    function closeModal(id) {
-      $(id).classList.add('hidden');
-      if (!document.querySelector('[role="dialog"]:not(.hidden)')) document.body.classList.remove('modal-open');
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('[role="dialog"]:not(.hidden)').forEach(m => closeModal(m.id));
-      } else if (e.key === 'Tab') {
-        const m = document.querySelector('[role="dialog"]:not(.hidden)');
-        if (!m) return;
-        const f = [...m.querySelectorAll('a[href],button,input,select,textarea')].filter(el => !el.disabled && el.offsetParent !== null);
-        if (!f.length) return;
-        const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-    ['payment-modal', 'admin-modal'].forEach(id => {
-      $(id).addEventListener('mousedown', e => { if (e.target === $(id)) closeModal(id); });
-    });
-
-    // ===== 黑白模式 =====
-    let isGrayscaleMode = false;
-    function applyGrayscaleState(on) {
-      isGrayscaleMode = !!on;
-      document.documentElement.classList.toggle('grayscale-mode', isGrayscaleMode);
-      lsSet('site_grayscale_mode', isGrayscaleMode ? '1' : '0');
-      const btn = $('grayscale-toggle-btn'), st = $('grayscale-status-text');
-      if (btn) btn.textContent = isGrayscaleMode ? '關閉全站黑白模式' : '開啟全站黑白模式';
-      if (st) st.textContent = isGrayscaleMode ? '目前狀態：黑白模式' : '目前狀態：彩色正常模式';
-    }
-    function initGrayscaleSync() {
-      applyGrayscaleState(lsGet('site_grayscale_mode') === '1');
-      if (db) db.ref('site_settings/grayscale_mode').on('value', s => applyGrayscaleState(s.val() === true), () => { });
-    }
-
-    // ===== 多國語言 =====
-    let i18nData = {
-      'zh-HK': {
-        nav_home: "首頁", nav_words: "鍵鋒的話", nav_news: "最新消息", nav_shop: "商城",
-        marquee_text: "歡迎 welcome",
-        quote_churchill_zh: "“要提升價值就要改變；要達到完美就得經常改變。”",
-        quote_churchill_author: "—— 溫斯頓·邱吉爾 Winston Churchill",
-        about_me: "關於我", hobby_title_1: "我的興趣：足球", hobby_football_desc: "足球對我而言不只是一項運動，更是考驗團隊合作、戰術戰略與堅持不懈意志的舞台。在綠茵場上的每一次奔跑與傳球，都鍛鍊著我的專注力與大局觀。",
-        hobby_title_2: "我的興趣：電腦與資訊科技", hobby_computer_desc: "熱衷於探索數位科技、電腦軟硬體與網路技術。透過電腦這個無限廣闊的工具，不僅能激發邏輯思維與創作靈感，更讓我得以自主學習最新的資訊技術。",
-        political_view_title: "政治理念", political_view_desc: "促進民主、自由社會發展，拒絕專制政權。",
-        reviews_title: "評論", anon_user: "匿",
-        review1_text: '"佢樣樣都好呀"', review1_author: "匿名 - 11/2/2023",
-        review2_text: '"佢係我見過踢波最好嘅人！"', review2_author: "匿名 - 7/6/2023",
-        quote_napoleon_zh: "有著必勝信念的人，從不說「不可能」。",
-        contact_title: "與我聯絡", contact_sub: "歡迎來信！",
-        ph_name: "名稱", ph_email: "電子郵件*", ph_msg: "訊息", btn_send: "傳送",
-        words_p1: "歡迎來到我的官方網站！作為一個堅定維護獨立思考、追求自由與民主社會發展的人，我希望能透過這個平台，與所有志同道合的朋友分享我的核心理念、生活點滴以及對社會時事的深度觀察。",
-        words_p2: "無論是在現實的足球場上揮灑汗水、追求團隊協作與卓越表現，還是在數位電腦世界中進行無限的科技探索與創作挑戰，我始終保持著高度的熱情與不屈不撓的毅力。人生正如同一場長跑，唯有不斷自我革新、適應環境並堅持信念，才能在瞬息萬變的時代中站穩腳步。",
-        words_p3: "感謝每一位一路走來給予我關心、支持與鼓勵的朋友。未來我也會繼續透過此平台發布最新動態與公報，願我們攜手並進，共創更美好的未來！",
-        signature_name: "Matthew Au",
-        news_1: "本人熱烈歡迎美國總統訪華，與中方共同合作。",
-        news_2_body: "27日2時多，本人官方社交媒體（@mattew0205_au）受到黑客攻擊，黑客兩小時會發送一次圖片，圖片內容涉及金融詐騙，不排除採取法律行動或報警。",
-        news_2_sub: "最後，本人強烈譴責盜用他人帳號、金融詐騙等行為，要求立即停止攻擊並給予賠償。",
-        shop_title: "官方商城", prod1_title: "Matthew Au 大師級一對一足球訓練", btn_buy_now: "條款與付費",
-        prod2_title: "得到我心靈上的支持",
-        prod2_desc: "感謝您的贊助與支持，您的心靈鼓勵是我持續創作與前進的最大動力！",
-        prod2_input_label: "請輸入自由贊助金額：",
-        btn_support: "給予心靈支持",
-        label_select_currency: "選擇結帳幣別：",
-        opt_hkd: "HKD (港幣)", opt_usd: "USD (美元)", opt_cny: "CNY (人民幣)", opt_eur: "EUR (歐元)", opt_twd: "TWD (新台幣)",
-        privacy_policy: "隱私權政策", cookie_text: "本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見", cookie_accept: "接受", cookie_reject: "拒絕", cookie_settings: "Cookie 設定", terms_of_use: "網站使用條款及免責聲明",
-        pay_title: "請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
-        alipay_name: "AlipayHK 支付寶", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", pay_show: "顯示 ➔", fps_name: "FPS 轉數快", fps_sub: "以 FPS ID 轉帳", fps_title: "使用 FPS 轉數快付款", fps_id_label: "FPS ID：", fps_note: "轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。", btc_sub: "僅限 Bitcoin 主網", eth_sub: "僅限 Ethereum 主網", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。", copy: "複製", copied: "已複製", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
-        footer_rights: "保留所有權利", admin_login: "管理員登入", ph_amount: "自定義金額", quote_napoleon_author: "—— Napoléon Bonaparte 拿破崙",
-        contact_ok: "訊息已成功傳送！", contact_fail: "傳送失敗，請稍後再試或直接以電郵聯絡。", contact_wait: "請稍候片刻再傳送。", contact_invalid: "請填寫有效的名稱、電子郵件及訊息。", amount_invalid: "請輸入有效的金額（1 至 1,000,000）！"
-      },
-      'en': {
-        nav_home: "Home", nav_words: "Articles", nav_news: "News", nav_shop: "Shop",
-        marquee_text: "Welcome 歡迎",
-        quote_churchill_zh: "“To improve is to change; to be perfect is to change often.”",
-        quote_churchill_author: "—— Winston Churchill",
-        about_me: "About Me", hobby_title_1: "My Hobby: Football", hobby_football_desc: "Football is more than just a sport to me; it is a test of teamwork, tactics, and perseverance. Every run on the pitch sharpens my vision and determination.",
-        hobby_title_2: "My Hobby: Computer & IT", hobby_computer_desc: "Passionate about computer technology, hardware, and software development. Computers allow me to explore infinite creativity and cultivate logical thinking.",
-        political_view_title: "Political Views", political_view_desc: "Promote democracy, free society, and resist authoritarian regimes.",
-        reviews_title: "Reviews", anon_user: "A",
-        review1_text: '"He is great at everything!"', review1_author: "Anonymous - 11/2/2023",
-        review2_text: '"Best football player I have ever seen!"', review2_author: "Anonymous - 7/6/2023",
-        quote_napoleon_zh: "Those who believe in victory never say “impossible.”",
-        contact_title: "Contact Me", contact_sub: "Feel free to get in touch!",
-        ph_name: "Name", ph_email: "Email*", ph_msg: "Message", btn_send: "Send",
-        words_p1: "Welcome to my official website! As someone who upholds independent thinking and advocates for freedom and democracy, I hope to share my vision, reflections, and insights here.",
-        words_p2: "Whether playing football on the pitch or exploring infinite tech possibilities through computers, I approach everything with passion and persistence. Life is a marathon where continuous adaptation is key.",
-        words_p3: "Thank you for your support. I will continue to post updates here. Let's move forward together!",
-        signature_name: "Matthew Au",
-        news_1: "Warmly welcome the President of the United States on visiting China for cooperation.",
-        news_2_body: "On the 27th around 2 AM, my official social media (@mattew0205_au) was hacked. The hacker posts financial scam images every 2 hours. Legal action or police reports may follow.",
-        news_2_sub: "Finally, I strongly condemn account theft and financial fraud, demanding an immediate stop and compensation.",
-        shop_title: "Official Shop", prod1_title: "Matthew Au Master 1-on-1 Football Coaching", btn_buy_now: "Buy Now",
-        prod2_title: "Get My Moral Support",
-        prod2_desc: "Thank you for your sponsorship and support. Your moral encouragement is my biggest motivation to keep creating and moving forward!",
-        prod2_input_label: "Enter custom sponsorship amount:",
-        btn_support: "Give Moral Support",
-        label_select_currency: "Select Payment Currency:",
-        opt_hkd: "HKD (Hong Kong Dollar)", opt_usd: "USD (US Dollar)", opt_cny: "CNY (Chinese Yuan)", opt_eur: "EUR (Euro)", opt_twd: "TWD (New Taiwan Dollar)",
-        privacy_policy: "Privacy Policy", cookie_text: "This site uses cookies and similar technologies (e.g. analytics and advertising). Click “Accept” to consent; you can change your choice at any time via “Cookie settings” in the footer. See our", cookie_accept: "Accept", cookie_reject: "Reject", cookie_settings: "Cookie settings", terms_of_use: "Terms of Use",
-        pay_title: "Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
-        alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", pay_show: "Show ➔", fps_name: "FPS (Hong Kong)", fps_sub: "Transfer via FPS ID", fps_title: "Pay with FPS", fps_id_label: "FPS ID:", fps_note: "Put your order number in the transfer remark; afterwards keep the screenshot and notify us by email.", btc_sub: "Bitcoin mainnet only", eth_sub: "Ethereum mainnet only", btc_title: "Pay with Bitcoin", eth_title: "Pay with Ethereum", addr_label: "Receiving address:", crypto_note: "The amount follows the exchange rate on the day of transfer; please email us to confirm first. Use the matching network only — funds sent on the wrong network cannot be recovered. Afterwards send the transaction hash (TxID) and your order number.", copy: "Copy", copied: "Copied", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
-        footer_rights: "All rights reserved", admin_login: "Admin login", ph_amount: "Custom amount", quote_napoleon_author: "—— Napoléon Bonaparte",
-        contact_ok: "Your message has been sent!", contact_fail: "Failed to send. Please try again later or email us directly.", contact_wait: "Please wait a moment before sending again.", contact_invalid: "Please enter a valid name, email and message.", amount_invalid: "Please enter a valid amount (1 to 1,000,000)!"
-      },
-      'zh-CN': {
-        nav_home: "首页", nav_words: "键锋的话", nav_news: "最新消息", nav_shop: "商城",
-        marquee_text: "欢迎 welcome",
-        quote_churchill_zh: "“要提升价值就要改变；要达到完美就得经常改变。”",
-        quote_churchill_author: "—— 温斯顿·邱吉尔 Winston Churchill",
-        about_me: "关于我", hobby_title_1: "我的兴趣：足球", hobby_football_desc: "足球对我而言不只是一项运动，更是考验团队合作、战术战略与坚持不懈意志的舞台。在绿茵场上的每一次奔跑与传球，都锻炼着我的专注力与大局观。",
-        hobby_title_2: "我的兴趣：电脑与资讯科技", hobby_computer_desc: "热衷于探索数字科技、电脑软硬件与网络技术。透过电脑这个无限广阔的工具，不仅能激发逻辑思维与创作灵感，更让我得以自主学习最新的资讯技术。",
-        political_view_title: "政治理念", political_view_desc: "促进民主、自由社会发展，拒绝专制政权。",
-        reviews_title: "评论", anon_user: "匿",
-        review1_text: '"他样样都好啊"', review1_author: "匿名 - 11/2/2023",
-        review2_text: '"他是我见过踢球最好的人！"', review2_author: "匿名 - 7/6/2023",
-        quote_napoleon_zh: "有着必胜信念的人，从不说“不可能”。",
-        contact_title: "与我联络", contact_sub: "欢迎来信！",
-        ph_name: "名称", ph_email: "电子邮件*", ph_msg: "讯息", btn_send: "传送",
-        words_p1: "欢迎来到我的官方网站！作为一个坚定维护独立思考、追求自由与民主社会发展的人，我希望能透过这个平台，与所有志同道合的朋友分享我的核心理念、生活点滴以及对社会时事的深度观察。",
-        words_p2: "无论是在现实的足球场上挥洒汗水、追求团队协作与卓越表现，还是在数字电脑世界中进行无限的科技探索与创作挑战，我始终保持着高度的热情与不屈不挠的毅力。人生正如同一场长跑，唯有不断自我革新、适应环境并坚持信念，才能在瞬息万变的时代中站稳脚步。",
-        words_p3: "感谢每一位一路走来给予我关心、支持与鼓励的朋友。未来我也会继续透过此平台发布最新动态与公报，愿我们携手并进，共创更美好的未来！",
-        signature_name: "Matthew Au",
-        news_1: "本人热烈欢迎美国总统访华，与中方共同合作。",
-        news_2_body: "27日2时多，本人官方社交媒体（@mattew0205_au）受到黑客攻击，黑客两小时会发送一次图片，图片内容涉及金融诈骗，不排除采取法律行动或报警。",
-        news_2_sub: "最后，本人强烈谴责盗用他人账号、金融诈骗等行为，要求立即停止攻击并给予赔偿。",
-        shop_title: "官方商城", prod1_title: "Matthew Au 大师级一对一足球训练", btn_buy_now: "立即购买",
-        prod2_title: "获得我心灵上的支持",
-        prod2_desc: "感谢您的赞助与支持，您的心灵鼓励是我持续创作与前进的最大动力！",
-        prod2_input_label: "请输入自由赞助金额：",
-        btn_support: "给予心灵支持",
-        label_select_currency: "选择结算币别：",
-        opt_hkd: "HKD (港币)", opt_usd: "USD (美元)", opt_cny: "CNY (人民币)", opt_eur: "EUR (欧元)", opt_twd: "TWD (新台币)",
-        privacy_policy: "隐私权政策", cookie_text: "本网站会使用 Cookie 及类似技术（如浏览统计、广告）。点击“接受”即表示你同意；你可随时通过页脚“Cookie 设置”更改。详见", cookie_accept: "接受", cookie_reject: "拒绝", cookie_settings: "Cookie 设置", terms_of_use: "网站使用条款及免责声明",
-        pay_title: "请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
-        alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", pay_show: "显示 ➔", fps_name: "FPS 转数快", fps_sub: "通过 FPS ID 转账", fps_title: "使用 FPS 转数快付款", fps_id_label: "FPS ID：", fps_note: "转账时请在备注填写订单编号；完成后请保留截图并通过电邮通知。", btc_sub: "仅限 Bitcoin 主网", eth_sub: "仅限 Ethereum 主网", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金额以转账当日汇率为准，请先通过电邮联系确认。仅限对应网络，转错网络资金将无法找回。完成后请附上交易哈希（TxID）及订单编号。", copy: "复制", copied: "已复制", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
-        footer_rights: "保留所有权利", admin_login: "管理员登录", ph_amount: "自定义金额", quote_napoleon_author: "—— Napoléon Bonaparte 拿破仑",
-        contact_ok: "消息已成功发送！", contact_fail: "发送失败，请稍后再试或直接以电邮联系。", contact_wait: "请稍候片刻再发送。", contact_invalid: "请填写有效的名称、电子邮件及消息。", amount_invalid: "请输入有效的金额（1 至 1,000,000）！"
-      }
-    };
-
-
-    let currentLang = 'zh-HK';
-    let isEditMode = false;
-    const originalTexts = {};
-    let customTexts = {};
-
-    function captureOriginalTexts() {
-      document.querySelectorAll('.editable-element[id]').forEach(el => { originalTexts[el.id] = el.textContent; });
-    }
-    function changeLanguage(lang) {
-      if (isEditMode) {
-        alert('請先儲存並關閉編輯模式，再切換語言。');
-        ['lang-select-desktop', 'lang-select-mobile'].forEach(id => { if ($(id)) $(id).value = currentLang; });
-        return;
-      }
-      if (!i18nData[lang]) lang = 'zh-HK';
-      currentLang = lang;
-      lsSet('user_preferred_lang', lang);
-      document.documentElement.lang = lang;
-      const t = i18nData[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (t[k] !== undefined) el.textContent = t[k];
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const k = el.getAttribute('data-i18n-ph');
-        if (t[k] !== undefined) { el.placeholder = t[k]; el.setAttribute('aria-label', t[k]); }
-      });
-      ['lang-select-desktop', 'lang-select-mobile'].forEach(id => { if ($(id)) $(id).value = lang; });
-      applyCustomTexts(lang);
-      applyMarqueeCfg();
-    }
-
-    // 自訂文字：依語言分開儲存，只存「與預設不同」的部分
-    function applyCustomTexts(lang) {
-      const m = customTexts[lang] || {};
-      Object.keys(m).forEach(id => {
-        const el = $(id);
-        if (el && el.classList.contains('editable-element')) el.innerText = m[id];
-      });
-    }
-    function loadCustomTexts() {
-      if (!db) return Promise.resolve();
-      return db.ref('global_custom_texts').once('value').then(snap => {
-        const v = snap.val() || {};
-        customTexts = {};
-        Object.keys(v).forEach(k => {
-          if (typeof v[k] === 'string') { (customTexts['zh-HK'] = customTexts['zh-HK'] || {})[k] = v[k]; } // 舊格式
-          else if (v[k] && typeof v[k] === 'object') customTexts[k] = Object.assign(customTexts[k] || {}, v[k]);
-        });
-        applyCustomTexts(currentLang);
-        applyMarqueeCfg();
-      }).catch(e => console.warn('讀取自訂文字失敗', e));
-    }
-    document.addEventListener('click', e => {
-      if (isEditMode && e.target.closest && e.target.closest('a.editable-element')) e.preventDefault();
-    }, true);
-
-    // ===== 分頁（hash 路由，支援返回鍵與分享連結） =====
-    const TABS = ['home', 'words', 'news', 'shop'];
-    let currentTab = 'home', tabTimer = null;
-
-    function switchTab(tab) {
-      if (!TABS.includes(tab)) return;
-      if (location.hash === '#' + tab) showTab(tab); else location.hash = tab;
-    }
-    window.addEventListener('hashchange', () => {
-      const t = location.hash.slice(1) || 'home';
-      if (TABS.includes(t)) showTab(t);
-    });
-    function showTab(tab, instant) {
-      if (tab === currentTab && !instant) return;
-      const target = $('page-' + tab);
-      if (!target) return;
-      clearTimeout(tabTimer);
-      currentTab = tab;
-      document.querySelectorAll('.nav-link').forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
-      const btn = $('tab-btn-' + tab);
-      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-current', 'page'); }
-      document.querySelectorAll('.bottom-tab').forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-      const reveal = () => {
-        document.querySelectorAll('.tab-page').forEach(p => { if (p !== target) { p.classList.add('hidden'); p.classList.remove('fade-out'); } });
-        target.classList.remove('hidden');
-        target.classList.add('fade-out');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          target.classList.remove('fade-out');
-          initScrollObserver();
-          if (tab === 'home') buildMarquee();
-        }));
-      };
-      if (instant) { reveal(); }
-      else {
-        document.querySelectorAll('.tab-page:not(.hidden)').forEach(p => p.classList.add('fade-out'));
-        tabTimer = setTimeout(reveal, 300);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        trackUserAnalytics(tab);
-      }
-    }
-    function toggleMobileMenu() {
-      const menu = $('mobile-menu');
-      menu.classList.toggle('hidden');
-      const b = document.querySelector('[aria-controls="mobile-menu"]');
-      if (b) b.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
-    }
-
-    // ===== 捲動淡入 =====
-    let scrollObserver = null;
-    function initScrollObserver() {
-      const els = document.querySelectorAll('.scroll-fade:not(.visible)');
-      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); return; }
-      if (!scrollObserver) {
-        scrollObserver = new IntersectionObserver(entries => {
-          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); scrollObserver.unobserve(en.target); } });
-        }, { threshold: 0.08 });
-      }
-      els.forEach(e => scrollObserver.observe(e));
-    }
-
-    // ===== 跑馬燈：依螢幕寬度自動補足內容，無縫循環 =====
-    function buildMarquee() {
-      const track = $('marquee-track'), base = $('marquee-base');
-      if (!track || !base) return;
-      track.querySelectorAll('.marquee-clone').forEach(n => n.remove());
-      const w = base.getBoundingClientRect().width;
-      if (!w) return;
-      const vw = document.documentElement.clientWidth;
-      const copies = Math.max(2, Math.ceil(vw / w) * 2);
-      for (let i = 1; i < copies; i++) {
-        const c = base.cloneNode(true);
-        c.removeAttribute('id');
-        c.classList.add('marquee-clone');
-        c.setAttribute('aria-hidden', 'true');
-        c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-        c.querySelectorAll('.editable-element').forEach(n => n.classList.remove('editable-element'));
-        track.appendChild(c);
-      }
-      track.style.animationDuration = Math.max(8, (w * copies / 2) / marqueeSpeed) + 's';
-    }
-    let marqueeResizeTimer = null;
-    window.addEventListener('resize', () => { clearTimeout(marqueeResizeTimer); marqueeResizeTimer = setTimeout(buildMarquee, 200); });
-
-    // ===== 新聞 =====
-    function formatDate(d) { return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
-    function renderNewsItem(n) {
-      if (!n || !n.id || $(n.id)) return;
-      const container = $('news-container');
-      const wrap = mkEl('div', 'bg-gray-900 border-l-4 border-amber-600 p-6 rounded-r-lg shadow-lg scroll-fade');
-      wrap.id = n.id;
-      const head = mkEl('div', 'flex justify-between items-center mb-2');
-      head.appendChild(mkEl('span', 'text-amber-500 text-xs font-bold tracking-wider', '<' + String(n.date || '') + '>'));
-      const del = mkEl('button', 'admin-only text-red-500 text-xs hover:underline cursor-pointer' + (isAdmin ? '' : ' hidden'), '[刪除]');
-      del.type = 'button';
-      del.addEventListener('click', () => deleteNews(n.id));
-      head.appendChild(del);
-      wrap.appendChild(head);
-      wrap.appendChild(mkEl('p', 'text-gray-300 text-sm leading-relaxed', String(n.content || '')));
-      container.prepend(wrap);
-    }
-    function newsOrder(n) { return parseInt(String(n.id).replace(/\D/g, ''), 10) || 0; }
-    function showNewsSkeleton() { const c = $('news-container'); if (!c || c.querySelector('.news-skel')) return; for (let i = 0; i < 2; i++) { const d = document.createElement('div'); d.className = 'news-skel'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>'; c.appendChild(d); } }
-    function hideNewsSkeleton() { document.querySelectorAll('.news-skel').forEach(e => e.remove()); }
-    function loadNews() {
-      if (!db) return;
-      showNewsSkeleton();
-      Promise.all([db.ref('news').once('value'), db.ref('news_deleted').once('value')]).then(([ns, ds]) => {
-        const deleted = ds.val() || {};
-        Object.keys(deleted).forEach(id => { const el = $(id); if (el) el.remove(); });
-        const data = ns.val() || {};
-        Object.values(data).sort((a, b) => newsOrder(a) - newsOrder(b)).forEach(renderNewsItem);
-        initScrollObserver();
-      }).catch(e => console.warn('讀取新聞失敗', e)).finally(hideNewsSkeleton);
-    }
-
-    // ===== 後台鎖定 / 解鎖 =====
-    let adminPayload = null, adminScriptLoaded = false;
-    async function loadAdminModule(user) {
-      const box = $('admin-dashboard');
-      try {
-        if (!adminPayload) {
-          const snap = await db.ref('admin_ui').once('value');
-          adminPayload = snap.val();
-        }
-        if (!isAdmin) return;
-        if (!adminPayload || !adminPayload.html || !adminPayload.js) { box.textContent = '後台模組尚未安裝（請在 Firebase 匯入 admin_ui.json 到 admin_ui 節點）。'; return; }
-        box.innerHTML = adminPayload.html;
-        if (!adminScriptLoaded) {
-          const sc = document.createElement('script');
-          sc.textContent = adminPayload.js;
-          document.head.appendChild(sc); sc.remove();
-          adminScriptLoaded = true;
-        }
-        if ($('admin-user-label') && user) $('admin-user-label').textContent = user.email;
-        adminOnUnlock();
-      } catch (e) { box.textContent = '載入後台模組失敗：' + e.message; }
-    }
-    function unlockDashboard(user) {
-      isAdmin = true;
-      $('admin-login-sec').classList.add('hidden');
-      $('admin-dashboard').classList.remove('hidden');
-      document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
-      loadAdminModule(user);
-    }
-    function lockDashboard() {
-      isAdmin = false;
-      adminPayload = null;
-      $('admin-login-sec').classList.remove('hidden');
-      $('admin-dashboard').classList.add('hidden');
-      $('admin-dashboard').replaceChildren();
-      document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
-    }
-    function openAdminModal() { openModal('admin-modal'); ensureAuth().catch(() => { }); }
-    function closeAdminModal() { closeModal('admin-modal'); }
-
-    function contactStatus(msg, ok) { const el = $('contact-status'); if (!el) return; el.textContent = msg; el.className = 'contact-status ' + (ok ? 'ok' : 'err'); }
-  async function handleContact(e) {
-      e.preventDefault();
-      const t = i18nData[currentLang];
-      if ($('contact-website').value) { e.target.reset(); return contactStatus(t.contact_ok, true); } // honeypot
-      const name = $('contact-name').value.trim(), email = $('contact-email').value.trim(), message = $('contact-msg').value.trim();
-      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return contactStatus(t.contact_invalid, false);
-      const last = Number(lsGet('last_contact_ts')) || 0;
-      if (Date.now() - last < 30000) return contactStatus(t.contact_wait, false);
-      if (!db) return contactStatus(t.contact_fail, false);
-      const btn = $('contact-submit');
-      btn.disabled = true; btn.classList.add('is-loading'); contactStatus('', true);
-      try {
-        await db.ref('contact_messages').push({ name: name.slice(0, 100), email: email.slice(0, 200), message: message.slice(0, 5000), timestamp: Date.now(), lang: currentLang });
-        lsSet('last_contact_ts', String(Date.now()));
-        e.target.reset();
-        contactStatus(t.contact_ok, true);
-      } catch (err) {
-        contactStatus(t.contact_fail, false);
-      } finally { btn.disabled = false; btn.classList.remove('is-loading'); }
-    }
-
-    // ===== 訪客統計（行為維持原樣，僅修正寫入方式與裝置判斷） =====
-    let ipInfoPromise = null;
-    function getIpInfo() {
-      if (!ipInfoPromise) {
-        ipInfoPromise = (async () => {
-          try {
-            const c = new AbortController();
-            const timer = setTimeout(() => c.abort(), 4000);
-            const r = await fetch('https://ipwho.is/', { signal: c.signal });
-            clearTimeout(timer);
-            const j = await r.json();
-            if (j && j.success) return j;
-            throw new Error('primary failed');
-          } catch (e) {
-            try { // 備援：ipapi.co
-              const c2 = new AbortController(); const t2 = setTimeout(() => c2.abort(), 4000);
-              const r2 = await fetch('https://ipapi.co/json/', { signal: c2.signal }); clearTimeout(t2);
-              const k = await r2.json();
-              if (!k || !k.country_code) return null;
-              return { success: true, ip: k.ip, country_code: k.country_code, country: k.country_name, region: k.region, city: k.city, is_eu: k.in_eu === true };
-            } catch (e2) { return null; }
-          }
-        })();
-      }
-      return ipInfoPromise;
-    }
-    function detectDeviceType() {
-      const ua = navigator.userAgent;
-      const touchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
-      if (/iPad/i.test(ua) || touchMac || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'Tablet 平板';
-      if (/Mobi|iPhone|Android/i.test(ua)) return 'Mobile 手機';
-      return 'Desktop 電腦';
-    }
-    function parseDeviceName() {
-      const ua = navigator.userAgent;
-      if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad';
-      if (/iPhone/i.test(ua)) return 'iPhone';
-      if (/Samsung|SM-/i.test(ua)) return 'Samsung 手機';
-      if (/HUAWEI|HONOR/i.test(ua)) return 'Huawei / Honor';
-      if (/Xiaomi|Redmi|MI /i.test(ua)) return 'Xiaomi';
-      if (/Android/i.test(ua)) return 'Android 裝置';
-      if (/Windows/i.test(ua)) return 'Windows PC';
-      if (/Macintosh/i.test(ua)) return 'Mac';
-      if (/Linux/i.test(ua)) return 'Linux';
-      return '未知裝置';
-    }
-    function saveLogToFirebase(data) {
-      if (db) db.ref('visitor_logs').push(data).catch(() => { });
-    }
-    async function trackUserAnalytics(pageName) {
-      await consentReady;
-      if (consentRequired && getConsent() !== 'granted') return; // 歐盟訪客未同意：不記錄
-      const ipRes = await getIpInfo();
-      const base = {
-        ip: (ipRes && ipRes.ip) || '未知',
-        device: detectDeviceType(),
-        device_name: parseDeviceName(),
-        language: lsGet('user_preferred_lang') || navigator.language,
-        local_time: new Date().toLocaleString(),
-        visited_page: pageName,
-        timestamp: Date.now()
-      };
-      const ipLoc = ipRes ? [ipRes.city, ipRes.region, ipRes.country].filter(Boolean).join(', ') : '定位解析中...';
-      base.location = ipLoc;
-      base.coords = null;
-      saveLogToFirebase(base);
-    }
-
-    // ===== 歐盟 / EEA / 英國 / 瑞士：Cookie 同意橫額（其他地區不顯示、照常運作） =====
-    const CONSENT_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
-    let consentRequired = null, consentResolve, adsLoaded = false;
-    const consentReady = new Promise(r => { consentResolve = r; });
-    function getConsent() { return lsGet('cookie_consent'); } // 'granted' | 'denied' | null
-    function loadAds() {
-      if (adsLoaded) return; adsLoaded = true;
-      const s = document.createElement('script');
-      s.async = true; s.crossOrigin = 'anonymous';
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5676302736000722';
-      document.head.appendChild(s);
-    }
-    function showConsentBanner() { const b = $('consent-banner'); if (b) b.hidden = false; }
-    function setConsent(v) {
-      lsSet('cookie_consent', v);
-      $('consent-banner').hidden = true;
-      if (v === 'granted') { loadAds(); trackUserAnalytics(currentTab); }
-      else if (adsLoaded) location.reload(); // 撤回同意：重新載入以停止廣告腳本
-    }
-    async function initConsent() {
-      const j = await getIpInfo();
-      // 查唔到 IP 地區時，保守處理：當作需要同意
-      consentRequired = j ? (j.is_eu === true || CONSENT_REGIONS.includes(j.country_code)) : true;
-      if (!consentRequired) { loadAds(); }
-      else {
-        const btn = $('cookie-settings-btn'); if (btn) btn.classList.remove('hidden');
-        const c = getConsent();
-        if (c === 'granted') loadAds();
-        else if (!c) showConsentBanner();
-      }
-      consentResolve();
-    }
-
-    // ===== 動態效果：捲動進度條、開場動畫、減少動態效果 =====
-    function initMotion() {
-      const bar = $('scroll-progress'), svg = document.querySelector('.ma-wave-hero svg');
-      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce && svg && svg.pauseAnimations) svg.pauseAnimations();
-      let ticking = false;
-      function update() {
-        const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-        if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
-        const bt = $('back-top'); if (bt) bt.classList.toggle('show', h.scrollTop > 600);
-        ticking = false;
-      }
-      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-      update();
-      const intro = $('intro');
-      if (intro) {
-        const root = document.documentElement;
-        const done = () => { root.classList.remove('has-intro'); intro.remove(); };
-        if (reduce) return done();
-        intro.addEventListener('animationend', e => { if (e.animationName === 'introCurtain' || e.animationName === 'introSkip') done(); });
-        intro.addEventListener('click', () => { intro.classList.add('intro-skip'); });
-        setTimeout(done, 4000); // 保底：一定會移除
-      }
-    }
-
-    // ===== 跑馬燈設定（雲端同步，後台可改） =====
-    let marqueeSpeed = 60, marqueeCfg = null;
-    try { marqueeCfg = JSON.parse(lsGet('marquee_cfg') || 'null'); } catch (e) { marqueeCfg = null; }
-    function applyMarqueeCfg() {
-      const sec = document.querySelector('.marquee-section');
-      if (!sec) return;
-      const c = marqueeCfg || {};
-      sec.style.display = c.enabled === false ? 'none' : '';
-      marqueeSpeed = Math.min(200, Math.max(15, Number(c.speed) || 60));
-      const txt = c.texts && c.texts[currentLang];
-      if (txt && !isEditMode) ['editable-marquee-1', 'editable-marquee-2', 'editable-marquee-3', 'editable-marquee-4'].forEach(id => { const e = $(id); if (e) e.textContent = txt; });
-      buildMarquee();
-    }
-    function initMarqueeSync() {
-      if (!db) return;
-      db.ref('site_settings/marquee').on('value', snap => {
-        marqueeCfg = snap.val();
-        lsSet('marquee_cfg', JSON.stringify(marqueeCfg));
-        applyMarqueeCfg();
-        if (typeof fillMarqueeAdminForm === 'function') fillMarqueeAdminForm();
-      }, () => { });
-    }
-
-    // ===== 抖音 / TikTok：內地、香港、澳門用抖音，其餘地區用 TikTok =====
-    const DOUYIN_URL = 'https://v.douyin.com/u-TTADd83nE/';
-    const TIKTOK_URL = 'https://www.tiktok.com/@matthew0205_';
-    async function setupDouyinLink() {
-      const a = $('social-douyin');
-      if (!a) return;
-      const j = await getIpInfo();
-      if (!j) return; // 查不到 IP 時維持抖音連結
-      const cn = ['CN', 'HK', 'MO'].includes(j.country_code);
-      a.href = cn ? DOUYIN_URL : TIKTOK_URL;
-      const label = cn ? '抖音 Douyin' : 'TikTok';
-      a.title = label; a.setAttribute('aria-label', label);
-    }
-
-    // ===== 商城：幣別與付款 =====
-    const RATES = { HKD: 1, USD: 1 / 7.82 * 1.15, CNY: 0.936 * 1.15, EUR: 0.118 * 1.15, GBP: 0.1 * 1.15, TWD: 4.139 * 1.15 };
-    const PRODUCT1_HKD = 5000;
-    let selectedCurrency = 'HKD', currencyChosenByUser = false;
-    let currentGlobalAmountHKD = PRODUCT1_HKD, currentItemName = '', currentOrderRef = '';
-
-    function fmtMoney(cur, amt) {
-      return (cur === 'HKD' ? 'HK$ ' : cur + ' ') + amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-    function userSelectCurrency(c) { currencyChosenByUser = true; updateShopCurrencySetting(c, true); }
-    function updateShopCurrencySetting(currency, convertInput) {
-      if (!RATES[currency]) currency = 'HKD';
-      const prev = selectedCurrency;
-      selectedCurrency = currency;
-      ['shop-top-currency-selector', 'modal-currency-selector'].forEach(id => { if ($(id)) $(id).value = currency; });
-      const inp = $('custom-amount-input');
-      if (convertInput && inp && prev !== currency) {
-        const v = parseFloat(inp.value);
-        if (isFinite(v) && v > 0) inp.value = String(Math.round(v / RATES[prev] * RATES[currency] * 100) / 100);
-      }
-      if ($('currency-symbol-label')) $('currency-symbol-label').textContent = currency;
-      const price = $('editable-prod1-price');
-      if (price) price.textContent = fmtMoney(currency, Math.round(PRODUCT1_HKD * RATES[currency] * 100) / 100);
-      if (!$('payment-modal').classList.contains('hidden')) updatePaymentDisplay();
-    }
-    async function detectUserCurrencyByIP() {
-      const j = await getIpInfo();
-      if (!j || currencyChosenByUser) return;
-      const map = { HK: 'HKD', CN: 'CNY', TW: 'TWD', GB: 'GBP', US: 'USD' };
-      const eu = ['DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'AT', 'PT', 'IE', 'FI', 'GR'];
-      const cc = j.country_code;
-      const cur = map[cc] || (eu.includes(cc) ? 'EUR' : 'USD');
-      updateShopCurrencySetting(cur, false);
-    }
-    function newOrderRef() { return 'MA' + Date.now().toString(36).toUpperCase(); }
-    function openPaymentModal(amountHKD, titleKey) {
-      currentGlobalAmountHKD = amountHKD;
-      currentItemName = (i18nData[currentLang][titleKey] || i18nData['zh-HK'][titleKey] || 'Matthew Au');
-      currentOrderRef = newOrderRef();
-      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (e) e.classList.add('hidden'); });
-      updatePaymentDisplay();
-      openModal('payment-modal');
-    }
-    function closePaymentModal() { closeModal('payment-modal'); }
-    function openCustomPaymentModal() {
-      const v = Math.round(parseFloat($('custom-amount-input').value) * 100) / 100;
-      if (!isFinite(v) || v < 1 || v > 1000000) return alert(i18nData[currentLang].amount_invalid);
-      const hkd = v / RATES[selectedCurrency];
-      openPaymentModal(hkd, 'prod2_title');
-    }
-    function updatePaymentDisplay() {
-      const converted = Math.round(currentGlobalAmountHKD * RATES[selectedCurrency] * 100) / 100;
-      $('payment-amount-display').textContent = fmtMoney(selectedCurrency, converted);
-      $('order-ref').textContent = currentOrderRef;
-      $('alipay-amount').textContent = fmtMoney('HKD', Math.round(currentGlobalAmountHKD * 100) / 100);
-      if ($('fps-amount')) $('fps-amount').textContent = $('alipay-amount').textContent;
-      const p = new URLSearchParams({
-        cmd: '_xclick', business: 'mattew0205au@gmail.com', currency_code: selectedCurrency,
-        amount: converted.toFixed(2), item_name: currentItemName, invoice: currentOrderRef, no_shipping: '1'
-      });
-      $('paypal-link-btn').href = 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
-    }
-    function togglePayPanel(id) {
-      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (!e) return; if (x === id) e.classList.toggle('hidden'); else e.classList.add('hidden'); });
-      const t = $(id); if (t && !t.classList.contains('hidden')) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    function toggleAlipay() { togglePayPanel('alipay-sec'); }
-    function copyText(text, btn) {
-      const label = btn.textContent;
-      const done = () => { btn.textContent = (i18nData[currentLang] && i18nData[currentLang].copied) || '✓'; setTimeout(() => { btn.textContent = label; }, 1500); };
-      const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-    }
-
-    // ===== 啟動 =====
-    document.addEventListener('DOMContentLoaded', () => {
-      captureOriginalTexts();
-      initGrayscaleSync();
-      initMarqueeSync();
-      changeLanguage(lsGet('user_preferred_lang') || 'zh-HK');
-      const h = location.hash.slice(1);
-      const startTab = TABS.includes(h) ? h : 'home';
-      showTab(startTab, true);
-      updateShopCurrencySetting(selectedCurrency, false);
-      initScrollObserver();
-      buildMarquee();
-      loadCustomTexts();
-      loadNews();
-      detectUserCurrencyByIP();
-      setupDouyinLink();
-      initConsent();
-      trackUserAnalytics(startTab);
-      initMotion();
-      if (lsGet('admin_hint') === '1') ensureAuth().catch(() => { });
-    });
-  </script>
-</body>
-</html>
