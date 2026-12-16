@@ -347,12 +347,14 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36
 .back-top svg{width:16px;height:16px}
 .back-top.show{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:767px){
-  .bottom-tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #e1e7e7;padding-bottom:env(safe-area-inset-bottom,0px)}
-  .bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:.68rem;font-weight:700;color:#5b6e72;transition:color .2s}
-  .bottom-tab svg{width:20px;height:20px}
-  .bottom-tab.active{color:#092847}
+  .bottom-tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:stretch;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #dbe4e5;padding:4px 4px env(safe-area-inset-bottom,0px);box-shadow:0 -8px 24px rgba(9,40,71,.07)}
+  .bottom-tab{position:relative;flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px 6px;font-size:.72rem;line-height:1.2;font-weight:700;color:#52666c;transition:color .2s,background .2s;border-radius:12px}
+  .bottom-tab svg{width:21px;height:21px;flex:0 0 auto}
+  .bottom-tab.active{color:#092847;background:rgba(24,135,153,.09)}
+  .bottom-tab.active::before{content:"";position:absolute;top:0;left:32%;right:32%;height:3px;border-radius:0 0 4px 4px;background:#188799}
   .bottom-tab.active svg{color:#188799}
-  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  .bottom-tab:active{background:rgba(24,135,153,.14)}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   .consent-banner{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .back-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
@@ -416,9 +418,11 @@ html[data-theme="dark"] .consent-banner a{color:#c3d6dc}
 html[data-theme="dark"] .consent-actions button,html[data-theme="dark"] .copy-btn{background:transparent;color:#e6eef2;border-color:#8fb3bd}
 html[data-theme="dark"] .consent-actions button:hover,html[data-theme="dark"] .copy-btn:hover{background:#e6eef2;color:#0f1a1f}
 html[data-theme="dark"] .bottom-tabs{background:rgba(17,28,33,.96);border-color:#223239}
-html[data-theme="dark"] .bottom-tab{color:#93a4ab}
-html[data-theme="dark"] .bottom-tab.active{color:#fff}
+html[data-theme="dark"] .bottom-tab{color:#aab9be}
+html[data-theme="dark"] .bottom-tab.active{color:#f2fbfc;background:rgba(92,203,221,.13)}
+html[data-theme="dark"] .bottom-tab.active::before{background:#5ccbdd}
 html[data-theme="dark"] .bottom-tab.active svg{color:#5ccbdd}
+html[data-theme="dark"] .bottom-tabs{box-shadow:0 -8px 24px rgba(0,0,0,.2)}
 html[data-theme="dark"] .back-top{background:#172329;color:#e6eef2;border-color:#2a3b43}
 html[data-theme="dark"] .contact-status.ok{color:#5fd3a7}
 html[data-theme="dark"] .contact-status.err{color:#ff8b80}
@@ -442,7 +446,11 @@ html[data-theme="dark"] .fx-card:hover{box-shadow:0 14px 32px -16px rgba(0,0,0,.
 .lightbox-close{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center}
 .lightbox-close svg{width:18px;height:18px}
 .marquee-section.touching .animate-marquee{animation-play-state:paused}
-@media (pointer:coarse){select,.theme-toggle,.copy-btn,.news-share,.consent-actions button,.news-more{min-height:44px}.theme-toggle{min-width:44px}button[aria-label="Close"]{min-width:44px;min-height:44px}}
+@media (pointer:coarse){select,.theme-toggle,.copy-btn,.news-share,.consent-actions button,.news-more{min-height:44px}.theme-toggle{min-width:44px;min-height:44px}button[aria-label="關閉圖片預覽"]{min-width:48px;min-height:48px}}
+/* 全站鍵盤焦點：清晰但不影響滑鼠使用 */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #188799!important;outline-offset:3px!important}
+.bottom-tab:focus-visible,.theme-toggle:focus-visible,.back-top:focus-visible{outline-offset:-3px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 html[data-theme="dark"] .news-tools input{background:#172329;border-color:#2a3b43;color:#e6eef2}
 html[data-theme="dark"] .news-more{color:#e6eef2;border-color:#8fb3bd}
 html[data-theme="dark"] .news-more:hover{background:#e6eef2;color:#0f1a1f}
@@ -947,8 +955,8 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     </div>
   </div>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden><button type="button" class="lightbox-close" aria-label="Close"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button><img alt=""></div>
-  <nav class="bottom-tabs" aria-label="Primary"><a href="#home" class="bottom-tab active" data-tab="home"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg><span data-i18n="nav_home">首頁</span></a><a href="#words" class="bottom-tab" data-tab="words"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg><span data-i18n="nav_words">鍵鋒的話</span></a><a href="#news" class="bottom-tab" data-tab="news"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M96 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H80c-44.2 0-80-35.8-80-80V128c0-17.7 14.3-32 32-32s32 14.3 32 32V400c0 8.8 7.2 16 16 16s16-7.2 16-16V96zm64 24v80c0 13.3 10.7 24 24 24H296c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24H184c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16z"/></svg><span data-i18n="nav_news">最新消息</span></a><a href="#shop" class="bottom-tab" data-tab="shop"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160V112zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg><span data-i18n="nav_shop">商城</span></a></nav>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大預覽" tabindex="-1" hidden><button type="button" class="lightbox-close" aria-label="關閉圖片預覽" title="關閉"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button><img alt=""></div>
+  <nav class="bottom-tabs" aria-label="主要頁面導覽"><a href="#home" class="bottom-tab active" data-tab="home"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg><span data-i18n="nav_home">首頁</span></a><a href="#words" class="bottom-tab" data-tab="words"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg><span data-i18n="nav_words">鍵鋒的話</span></a><a href="#news" class="bottom-tab" data-tab="news"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M96 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H80c-44.2 0-80-35.8-80-80V128c0-17.7 14.3-32 32-32s32 14.3 32 32V400c0 8.8 7.2 16 16 16s16-7.2 16-16V96zm64 24v80c0 13.3 10.7 24 24 24H296c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24H184c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16z"/></svg><span data-i18n="nav_news">最新消息</span></a><a href="#shop" class="bottom-tab" data-tab="shop"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160V112zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg><span data-i18n="nav_shop">商城</span></a></nav>
   <button type="button" id="back-top" class="back-top" aria-label="回到頂部 / Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
 
   <!-- 歐盟／GDPR Cookie 同意橫額（只對歐盟等地區 IP 顯示） -->
@@ -1726,7 +1734,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       document.querySelectorAll('.pay-option').forEach(o => { const k = payKey(o); if (!k) return; o.dataset.pay = k; o.addEventListener('click', () => lsSet('last_pay', k)); });
       // 圖片：淡入 + 放大檢視
       const lb = $('lightbox'), im = lb.querySelector('img'), cb = lb.querySelector('button'); let prev = null, sy = null;
-      const close = () => { lb.hidden = true; document.body.classList.remove('modal-open'); if (prev && prev.focus) prev.focus(); };
+      const close = () => { if (lb.hidden) return; lb.hidden = true; document.body.classList.remove('modal-open'); im.removeAttribute('src'); if (prev && prev.focus) prev.focus(); };
       const open = src => { prev = document.activeElement; im.src = src.currentSrc || src.src; im.alt = src.alt || ''; lb.hidden = false; document.body.classList.add('modal-open'); cb.focus(); };
       document.querySelectorAll('.fx-img img').forEach(i => {
         i.style.cursor = 'zoom-in'; i.tabIndex = 0; i.setAttribute('role', 'button');
@@ -1737,7 +1745,14 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       });
       cb.addEventListener('click', close);
       lb.addEventListener('click', e => { if (e.target === lb) close(); });
-      document.addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') close(); });
+      document.addEventListener('keydown', e => {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          cb.focus();
+        }
+      });
       lb.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
       lb.addEventListener('touchend', e => { if (sy !== null && e.changedTouches[0].clientY - sy > 90) close(); sy = null; });
       // 手機導覽：Escape 關閉、點擊選單以外位置關閉
