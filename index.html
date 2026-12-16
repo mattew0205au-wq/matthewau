@@ -396,8 +396,7 @@ html[data-theme="dark"] body .text-red-400,html[data-theme="dark"] body .text-re
 html[data-theme="dark"] body .border-gray-800,html[data-theme="dark"] body .border-gray-700,html[data-theme="dark"] body .border-gray-600{border-color:#2a3b43!important}
 html[data-theme="dark"] body .bg-amber-700,html[data-theme="dark"] body .bg-amber-600,html[data-theme="dark"] body .btn-buy{background:#188799!important;color:#fff!important}
 html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] body .hover\:bg-amber-500:hover,html[data-theme="dark"] body .btn-buy:hover{background:#1d9db1!important}
-html[data-theme="dark"] body .modal-bg{background:rgba(0,0,0,.74)!important}
-html[data-theme="dark"] body .pay-info-box{background-color:#1d2c33!important;border-color:#2a3b43!important}
+html[data-theme="dark"] body .modal-bg{background:rgba(0,0,0,.74)!important}html[data-theme="dark"] body .pay-info-box{background-color:#1d2c33!important;border-color:#2a3b43!important}
 html[data-theme="dark"] body .pay-info-label{color:#e6eef2!important}
 html[data-theme="dark"] body .pay-info-amount{color:#5ccbdd!important}
 html[data-theme="dark"] body .pay-currency-select{background-color:#1d2c33!important;color:#e6eef2!important;border-color:#3a4f58!important}
@@ -796,8 +795,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
         <h3 id="payment-modal-title" class="text-xl font-bold text-amber-500 flex items-center gap-2 ico ico-card" data-i18n="pay_title">請選擇您的付款方式</h3>
-        <button type="button" onclick="closePaymentModal()" aria-label="Close" class="text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>
-      </div>
+        <button type="button" onclick="closePaymentModal()" aria-label="Close" class="text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>      </div>
 
       <div class="mb-4 flex items-center justify-between pay-info-box">
         <label for="modal-currency-selector" class="pay-info-label ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</label>
@@ -998,3 +996,864 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       messagingSenderId: "574728253725",
       appId: "1:574728253725:web:99d03808b44ba300e171f4",
       measurementId: "G-0WX0EN7C7K"
+    };
+    let db = null;
+    try {
+      if (typeof firebase !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+      }
+    } catch (e) { console.warn('Firebase 初始化失敗', e); }
+
+    // Auth 只在需要時才載入（一般訪客不下載）
+    // 僅作介面判斷；真正權限由 Firebase 規則在伺服器端強制執行
+    const ADMIN_HASHES = ["8hr9yzph27","r2qguarqme"];
+    const cyrb53 = (str, seed = 0) => { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
+    let auth = null, authLoading = null, isAdmin = false, loginPending = false;
+
+    function loadScriptOnce(src) {
+      return new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = res;
+        s.onerror = () => rej(new Error('載入失敗：' + src));
+        document.head.appendChild(s);
+      });
+    }
+    function ensureAuth() {
+      if (auth) return Promise.resolve(auth);
+      if (typeof firebase === 'undefined' || !firebase.apps.length) return Promise.reject(new Error('Firebase 未初始化'));
+      if (!authLoading) {
+        authLoading = (firebase.auth ? Promise.resolve() : loadScriptOnce('https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js'))
+          .then(() => { auth = firebase.auth(); auth.onAuthStateChanged(handleAuthState); return auth; })
+          .catch(e => { authLoading = null; throw e; });
+      }
+      return authLoading;
+    }
+    function isAdminUser(user) {
+      return !!(user && user.email && user.emailVerified !== false && ADMIN_HASHES.includes(cyrb53(user.email.toLowerCase())));
+    }
+    function handleAuthState(user) {
+      if (user && isAdminUser(user)) {
+        loginPending = false;
+        lsSet('admin_hint', '1');
+        unlockDashboard(user);
+      } else {
+        if (user) {
+          if (loginPending) alert('此帳號沒有管理員權限：' + user.email);
+          auth.signOut();
+        }
+        loginPending = false;
+        lockDashboard();
+      }
+    }
+    async function loginWithGoogle() {
+      try { await ensureAuth(); } catch (e) { alert('登入元件載入失敗：' + e.message); return; }
+      loginPending = true;
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        await auth.signInWithPopup(provider);
+      } catch (error) {
+        if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error.code)) {
+          auth.signInWithRedirect(provider);
+          return;
+        }
+        loginPending = false;
+        if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error.code)) alert('登入失敗：' + error.message);
+      }
+    }
+    function logoutAdmin() {
+      lsSet('admin_hint', '0');
+      if (auth) auth.signOut().catch(() => { }); else lockDashboard();
+    }
+
+    // ===== 彈窗（無障礙：Esc、點背景、鎖捲動、焦點） =====
+    let lastFocus = null;
+    function openModal(id) {
+      const m = $(id);
+      lastFocus = document.activeElement;
+      m.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+      const f = m.querySelector('button, a[href], input, select');
+      if (f) f.focus();
+    }
+    function closeModal(id) {
+      $(id).classList.add('hidden');
+      if (!document.querySelector('[role="dialog"]:not(.hidden)')) document.body.classList.remove('modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[role="dialog"]:not(.hidden)').forEach(m => closeModal(m.id));
+      } else if (e.key === 'Tab') {
+        const m = document.querySelector('[role="dialog"]:not(.hidden)');
+        if (!m) return;
+        const f = [...m.querySelectorAll('a[href],button,input,select,textarea')].filter(el => !el.disabled && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    ['payment-modal', 'admin-modal'].forEach(id => {
+      $(id).addEventListener('mousedown', e => { if (e.target === $(id)) closeModal(id); });
+    });
+
+    // ===== 黑白模式 =====
+    let isGrayscaleMode = false;
+    function applyGrayscaleState(on) {
+      isGrayscaleMode = !!on;
+      document.documentElement.classList.toggle('grayscale-mode', isGrayscaleMode);
+      lsSet('site_grayscale_mode', isGrayscaleMode ? '1' : '0');
+      const btn = $('grayscale-toggle-btn'), st = $('grayscale-status-text');
+      if (btn) btn.textContent = isGrayscaleMode ? '關閉全站黑白模式' : '開啟全站黑白模式';
+      if (st) st.textContent = isGrayscaleMode ? '目前狀態：黑白模式' : '目前狀態：彩色正常模式';
+    }
+    function initGrayscaleSync() {
+      applyGrayscaleState(lsGet('site_grayscale_mode') === '1');
+      if (db) db.ref('site_settings/grayscale_mode').on('value', s => applyGrayscaleState(s.val() === true), () => { });
+    }
+
+    // ===== 多國語言 =====
+    let i18nData = {
+      'zh-HK': {
+        nav_home: "首頁", nav_words: "鍵鋒的話", nav_news: "最新消息", nav_shop: "商城",
+        marquee_text: "歡迎 welcome",
+        quote_churchill_zh: "“要提升價值就要改變；要達到完美就得經常改變。”",
+        quote_churchill_author: "—— 溫斯頓·邱吉爾 Winston Churchill",
+        about_me: "關於我", hobby_title_1: "我的興趣：足球", hobby_football_desc: "足球對我而言不只是一項運動，更是考驗團隊合作、戰術戰略與堅持不懈意志的舞台。在綠茵場上的每一次奔跑與傳球，都鍛鍊著我的專注力與大局觀。",
+        hobby_title_2: "我的興趣：電腦與資訊科技", hobby_computer_desc: "熱衷於探索數位科技、電腦軟硬體與網路技術。透過電腦這個無限廣闊的工具，不僅能激發邏輯思維與創作靈感，更讓我得以自主學習最新的資訊技術。",
+        political_view_title: "政治理念", political_view_desc: "促進民主、自由社會發展，拒絕專制政權。",
+        reviews_title: "評論", anon_user: "匿",
+        review1_text: '"佢樣樣都好呀"', review1_author: "匿名 - 11/2/2023",
+        review2_text: '"佢係我見過踢波最好嘅人！"', review2_author: "匿名 - 7/6/2023",
+        quote_napoleon_zh: "有著必勝信念的人，從不說「不可能」。",
+        contact_title: "與我聯絡", contact_sub: "歡迎來信！",
+        ph_name: "名稱", ph_email: "電子郵件*", ph_msg: "訊息", btn_send: "傳送",
+        words_p1: "歡迎來到我的官方網站！作為一個堅定維護獨立思考、追求自由與民主社會發展的人，我希望能透過這個平台，與所有志同道合的朋友分享我的核心理念、生活點滴以及對社會時事的深度觀察。",
+        words_p2: "無論是在現實的足球場上揮灑汗水、追求團隊協作與卓越表現，還是在數位電腦世界中進行無限的科技探索與創作挑戰，我始終保持著高度的熱情與不屈不撓的毅力。人生正如同一場長跑，唯有不斷自我革新、適應環境並堅持信念，才能在瞬息萬變的時代中站穩腳步。",
+        words_p3: "感謝每一位一路走來給予我關心、支持與鼓勵的朋友。未來我也會繼續透過此平台發布最新動態與公報，願我們攜手並進，共創更美好的未來！",
+        signature_name: "Matthew Au",
+        news_1: "本人熱烈歡迎美國總統訪華，與中方共同合作。",
+        news_2_body: "27日2時多，本人官方社交媒體（@mattew0205_au）受到黑客攻擊，黑客兩小時會發送一次圖片，圖片內容涉及金融詐騙，不排除採取法律行動或報警。",
+        news_2_sub: "最後，本人強烈譴責盜用他人帳號、金融詐騙等行為，要求立即停止攻擊並給予賠償。",
+        shop_title: "官方商城", prod1_title: "Matthew Au 大師級一對一足球訓練", btn_buy_now: "條款與付費",
+        prod2_title: "得到我心靈上的支持",
+        prod2_desc: "感謝您的贊助與支持，您的心靈鼓勵是我持續創作與前進的最大動力！",
+        prod2_input_label: "請輸入自由贊助金額：",
+        btn_support: "給予心靈支持",
+        label_select_currency: "選擇結帳幣別：",
+        opt_hkd: "HKD (港幣)", opt_usd: "USD (美元)", opt_cny: "CNY (人民幣)", opt_eur: "EUR (歐元)", opt_twd: "TWD (新台幣)",
+        privacy_policy: "隱私權政策", cookie_text: "本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見", cookie_accept: "接受", cookie_reject: "拒絕", cookie_settings: "Cookie 設定", terms_of_use: "網站使用條款及免責聲明",
+        pay_title: "請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
+        alipay_name: "AlipayHK 支付寶", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", pay_show: "顯示 ➔", fps_name: "FPS 轉數快", fps_sub: "以 FPS ID 轉帳", fps_title: "使用 FPS 轉數快付款", fps_id_label: "FPS ID：", fps_note: "轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。", btc_sub: "僅限 Bitcoin 主網", eth_sub: "僅限 Ethereum 主網", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。", copy: "複製", copied: "已複製", share: "分享", ph_news_search: "搜尋消息", news_more: "載入更多", news_none: "沒有符合的消息", guide_title: "付款後怎樣做？", guide_1: "保留付款截圖（加密貨幣請保留交易哈希 TxID）。", guide_2: "以電郵連同訂單編號發送至 mattew0205au@gmail.com。", guide_3: "核對後會以電郵回覆確認。", last_used: "上次使用", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
+        footer_rights: "保留所有權利", admin_login: "管理員登入", ph_amount: "自定義金額", quote_napoleon_author: "—— Napoléon Bonaparte 拿破崙",
+        contact_ok: "訊息已成功傳送！", contact_fail: "傳送失敗，請稍後再試或直接以電郵聯絡。", contact_wait: "請稍候片刻再傳送。", contact_invalid: "請填寫有效的名稱、電子郵件及訊息。", amount_invalid: "請輸入有效的金額（1 至 1,000,000）！"
+      },
+      'en': {
+        nav_home: "Home", nav_words: "Articles", nav_news: "News", nav_shop: "Shop",
+        marquee_text: "Welcome 歡迎",
+        quote_churchill_zh: "“To improve is to change; to be perfect is to change often.”",
+        quote_churchill_author: "—— Winston Churchill",
+        about_me: "About Me", hobby_title_1: "My Hobby: Football", hobby_football_desc: "Football is more than just a sport to me; it is a test of teamwork, tactics, and perseverance. Every run on the pitch sharpens my vision and determination.",
+        hobby_title_2: "My Hobby: Computer & IT", hobby_computer_desc: "Passionate about computer technology, hardware, and software development. Computers allow me to explore infinite creativity and cultivate logical thinking.",
+        political_view_title: "Political Views", political_view_desc: "Promote democracy, free society, and resist authoritarian regimes.",
+        reviews_title: "Reviews", anon_user: "A",
+        review1_text: '"He is great at everything!"', review1_author: "Anonymous - 11/2/2023",
+        review2_text: '"Best football player I have ever seen!"', review2_author: "Anonymous - 7/6/2023",
+        quote_napoleon_zh: "Those who believe in victory never say “impossible.”",
+        contact_title: "Contact Me", contact_sub: "Feel free to get in touch!",
+        ph_name: "Name", ph_email: "Email*", ph_msg: "Message", btn_send: "Send",
+        words_p1: "Welcome to my official website! As someone who upholds independent thinking and advocates for freedom and democracy, I hope to share my vision, reflections, and insights here.",
+        words_p2: "Whether playing football on the pitch or exploring infinite tech possibilities through computers, I approach everything with passion and persistence. Life is a marathon where continuous adaptation is key.",
+        words_p3: "Thank you for your support. I will continue to post updates here. Let's move forward together!",
+        signature_name: "Matthew Au",
+        news_1: "Warmly welcome the President of the United States on visiting China for cooperation.",
+        news_2_body: "On the 27th around 2 AM, my official social media (@mattew0205_au) was hacked. The hacker posts financial scam images every 2 hours. Legal action or police reports may follow.",
+        news_2_sub: "Finally, I strongly condemn account theft and financial fraud, demanding an immediate stop and compensation.",
+        shop_title: "Official Shop", prod1_title: "Matthew Au Master 1-on-1 Football Coaching", btn_buy_now: "Buy Now",
+        prod2_title: "Get My Moral Support",
+        prod2_desc: "Thank you for your sponsorship and support. Your moral encouragement is my biggest motivation to keep creating and moving forward!",
+        prod2_input_label: "Enter custom sponsorship amount:",
+        btn_support: "Give Moral Support",
+        label_select_currency: "Select Payment Currency:",
+        opt_hkd: "HKD (Hong Kong Dollar)", opt_usd: "USD (US Dollar)", opt_cny: "CNY (Chinese Yuan)", opt_eur: "EUR (Euro)", opt_twd: "TWD (New Taiwan Dollar)",
+        privacy_policy: "Privacy Policy", cookie_text: "This site uses cookies and similar technologies (e.g. analytics and advertising). Click “Accept” to consent; you can change your choice at any time via “Cookie settings” in the footer. See our", cookie_accept: "Accept", cookie_reject: "Reject", cookie_settings: "Cookie settings", terms_of_use: "Terms of Use",
+        pay_title: "Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
+        alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", pay_show: "Show ➔", fps_name: "FPS (Hong Kong)", fps_sub: "Transfer via FPS ID", fps_title: "Pay with FPS", fps_id_label: "FPS ID:", fps_note: "Put your order number in the transfer remark; afterwards keep the screenshot and notify us by email.", btc_sub: "Bitcoin mainnet only", eth_sub: "Ethereum mainnet only", btc_title: "Pay with Bitcoin", eth_title: "Pay with Ethereum", addr_label: "Receiving address:", crypto_note: "The amount follows the exchange rate on the day of transfer; please email us to confirm first. Use the matching network only — funds sent on the wrong network cannot be recovered. Afterwards send the transaction hash (TxID) and your order number.", copy: "Copy", copied: "Copied", share: "Share", ph_news_search: "Search news", news_more: "Load more", news_none: "No matching news", guide_title: "What to do after paying?", guide_1: "Keep your payment screenshot (for crypto, keep the transaction hash / TxID).", guide_2: "Email it together with your order number to mattew0205au@gmail.com.", guide_3: "We will reply by email once it is verified.", last_used: "Last used", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
+        footer_rights: "All rights reserved", admin_login: "Admin login", ph_amount: "Custom amount", quote_napoleon_author: "—— Napoléon Bonaparte",
+        contact_ok: "Your message has been sent!", contact_fail: "Failed to send. Please try again later or email us directly.", contact_wait: "Please wait a moment before sending again.", contact_invalid: "Please enter a valid name, email and message.", amount_invalid: "Please enter a valid amount (1 to 1,000,000)!"
+      },
+      'zh-CN': {
+        nav_home: "首页", nav_words: "键锋的话", nav_news: "最新消息", nav_shop: "商城",
+        marquee_text: "欢迎 welcome",
+        quote_churchill_zh: "“要提升价值就要改变；要达到完美就得经常改变。”",
+        quote_churchill_author: "—— 温斯顿·邱吉尔 Winston Churchill",
+        about_me: "关于我", hobby_title_1: "我的兴趣：足球", hobby_football_desc: "足球对我而言不只是一项运动，更是考验团队合作、战术战略与坚持不懈意志的舞台。在绿茵场上的每一次奔跑与传球，都锻炼着我的专注力与大局观。",
+        hobby_title_2: "我的兴趣：电脑与资讯科技", hobby_computer_desc: "热衷于探索数字科技、电脑软硬件与网络技术。透过电脑这个无限广阔的工具，不仅能激发逻辑思维与创作灵感，更让我得以自主学习最新的资讯技术。",
+        political_view_title: "政治理念", political_view_desc: "促进民主、自由社会发展，拒绝专制政权。",
+        reviews_title: "评论", anon_user: "匿",
+        review1_text: '"他样样都好啊"', review1_author: "匿名 - 11/2/2023",
+        review2_text: '"他是我见过踢球最好的人！"', review2_author: "匿名 - 7/6/2023",        quote_napoleon_zh: "有着必胜信念的人，从不说“不可能”。",
+        contact_title: "与我联络", contact_sub: "欢迎来信！",
+        ph_name: "名称", ph_email: "电子邮件*", ph_msg: "讯息", btn_send: "传送",
+        words_p1: "欢迎来到我的官方网站！作为一个坚定维护独立思考、追求自由与民主社会发展的人，我希望能透过这个平台，与所有志同道合的朋友分享我的核心理念、生活点滴以及对社会时事的深度观察。",
+        words_p2: "无论是在现实的足球场上挥洒汗水、追求团队协作与卓越表现，还是在数字电脑世界中进行无限的科技探索与创作挑战，我始终保持着高度的热情与不屈不挠的毅力。人生正如同一场长跑，唯有不断自我革新、适应环境并坚持信念，才能在瞬息万变的时代中站稳脚步。",
+        words_p3: "感谢每一位一路走来给予我关心、支持与鼓励的朋友。未来我也会继续透过此平台发布最新动态与公报，愿我们携手并进，共创更美好的未来！",
+        signature_name: "Matthew Au",
+        news_1: "本人热烈欢迎美国总统访华，与中方共同合作。",
+        news_2_body: "27日2时多，本人官方社交媒体（@mattew0205_au）受到黑客攻击，黑客两小时会发送一次图片，图片内容涉及金融诈骗，不排除采取法律行动或报警。",
+        news_2_sub: "最后，本人强烈谴责盗用他人账号、金融诈骗等行为，要求立即停止攻击并给予赔偿。",
+        shop_title: "官方商城", prod1_title: "Matthew Au 大师级一对一足球训练", btn_buy_now: "立即购买",
+        prod2_title: "获得我心灵上的支持",
+        prod2_desc: "感谢您的赞助与支持，您的心灵鼓励是我持续创作与前进的最大动力！",
+        prod2_input_label: "请输入自由赞助金额：",
+        btn_support: "给予心灵支持",
+        label_select_currency: "选择结算币别：",
+        opt_hkd: "HKD (港币)", opt_usd: "USD (美元)", opt_cny: "CNY (人民币)", opt_eur: "EUR (欧元)", opt_twd: "TWD (新台币)",
+        privacy_policy: "隐私权政策", cookie_text: "本网站会使用 Cookie 及类似技术（如浏览统计、广告）。点击“接受”即表示你同意；你可随时通过页脚“Cookie 设置”更改。详见", cookie_accept: "接受", cookie_reject: "拒绝", cookie_settings: "Cookie 设置", terms_of_use: "网站使用条款及免责声明",
+        pay_title: "请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
+        alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", pay_show: "显示 ➔", fps_name: "FPS 转数快", fps_sub: "通过 FPS ID 转账", fps_title: "使用 FPS 转数快付款", fps_id_label: "FPS ID：", fps_note: "转账时请在备注填写订单编号；完成后请保留截图并通过电邮通知。", btc_sub: "仅限 Bitcoin 主网", eth_sub: "仅限 Ethereum 主网", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金额以转账当日汇率为准，请先通过电邮联系确认。仅限对应网络，转错网络资金将无法找回。完成后请附上交易哈希（TxID）及订单编号。", copy: "复制", copied: "已复制", share: "分享", ph_news_search: "搜索消息", news_more: "加载更多", news_none: "没有符合的消息", guide_title: "付款后怎么做？", guide_1: "保留付款截图（加密货币请保留交易哈希 TxID）。", guide_2: "通过电邮连同订单编号发送至 mattew0205au@gmail.com。", guide_3: "核对后会通过电邮回复确认。", last_used: "上次使用", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
+        footer_rights: "保留所有权利", admin_login: "管理员登录", ph_amount: "自定义金额", quote_napoleon_author: "—— Napoléon Bonaparte 拿破仑",
+        contact_ok: "消息已成功发送！", contact_fail: "发送失败，请稍后再试或直接以电邮联系。", contact_wait: "请稍候片刻再发送。", contact_invalid: "请填写有效的名称、电子邮件及消息。", amount_invalid: "请输入有效的金额（1 至 1,000,000）！"
+      }
+    };
+
+
+    let currentLang = 'zh-HK';
+    let isEditMode = false;
+    const originalTexts = {};
+    let customTexts = {};
+
+    function captureOriginalTexts() {
+      document.querySelectorAll('.editable-element[id]').forEach(el => { originalTexts[el.id] = el.textContent; });
+    }
+    function changeLanguage(lang) {
+      if (isEditMode) {
+        alert('請先儲存並關閉編輯模式，再切換語言。');
+        ['lang-select-desktop', 'lang-select-mobile'].forEach(id => { if ($(id)) $(id).value = currentLang; });
+        return;
+      }
+      if (!i18nData[lang]) lang = 'zh-HK';
+      currentLang = lang;
+      lsSet('user_preferred_lang', lang);
+      document.documentElement.lang = lang;
+      const t = i18nData[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k] !== undefined) el.textContent = t[k];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (t[k] !== undefined) { el.placeholder = t[k]; el.setAttribute('aria-label', t[k]); }
+      });
+      ['lang-select-desktop', 'lang-select-mobile'].forEach(id => { if ($(id)) $(id).value = lang; });
+      applyCustomTexts(lang);
+      applyMarqueeCfg();
+      document.documentElement.lang = lang;
+    }
+
+    // 自訂文字：依語言分開儲存，只存「與預設不同」的部分
+    function applyCustomTexts(lang) {
+      const m = customTexts[lang] || {};
+      Object.keys(m).forEach(id => {
+        const el = $(id);
+        if (el && el.classList.contains('editable-element')) el.innerText = m[id];
+      });
+    }
+    function loadCustomTexts() {
+      if (!db) return Promise.resolve();
+      return db.ref('global_custom_texts').once('value').then(snap => {
+        const v = snap.val() || {};
+        customTexts = {};
+        Object.keys(v).forEach(k => {
+          if (typeof v[k] === 'string') { (customTexts['zh-HK'] = customTexts['zh-HK'] || {})[k] = v[k]; } // 舊格式
+          else if (v[k] && typeof v[k] === 'object') customTexts[k] = Object.assign(customTexts[k] || {}, v[k]);
+        });
+        applyCustomTexts(currentLang);
+        applyMarqueeCfg();
+      }).catch(e => console.warn('讀取自訂文字失敗', e));
+    }
+    document.addEventListener('click', e => {
+      if (isEditMode && e.target.closest && e.target.closest('a.editable-element')) e.preventDefault();
+    }, true);
+
+    // ===== 分頁（hash 路由，支援返回鍵與分享連結） =====
+    const TABS = ['home', 'words', 'news', 'shop'];
+    let currentTab = 'home', tabTimer = null;
+
+    function switchTab(tab) {
+      if (!TABS.includes(tab)) return;
+      if (location.hash === '#' + tab) showTab(tab); else location.hash = tab;
+    }
+    window.addEventListener('hashchange', () => {
+      const t = location.hash.slice(1) || 'home';
+      if (TABS.includes(t)) showTab(t);
+    });
+    function showTab(tab, instant) {
+      if (tab === currentTab && !instant) return;
+      const target = $('page-' + tab);
+      if (!target) return;
+      clearTimeout(tabTimer);
+      currentTab = tab;
+      document.querySelectorAll('.nav-link').forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+      const btn = $('tab-btn-' + tab);
+      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-current', 'page'); }
+      document.querySelectorAll('.bottom-tab').forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      const reveal = () => {
+        document.querySelectorAll('.tab-page').forEach(p => { if (p !== target) { p.classList.add('hidden'); p.classList.remove('fade-out'); } });
+        target.classList.remove('hidden');
+        target.classList.add('fade-out');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          target.classList.remove('fade-out');
+          initScrollObserver();
+          if (tab === 'home') buildMarquee();
+          { const lb = $('tab-btn-' + tab); document.title = (tab === 'home' || !lb) ? BASE_TITLE : lb.textContent.trim() + ' | Matthew Au'; }
+          if (!instant) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+        }));
+      };
+      if (instant) { reveal(); }
+      else {
+        document.querySelectorAll('.tab-page:not(.hidden)').forEach(p => p.classList.add('fade-out'));
+        tabTimer = setTimeout(reveal, 300);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        trackUserAnalytics(tab);
+      }
+    }
+    function toggleMobileMenu() {
+      const menu = $('mobile-menu');
+      menu.classList.toggle('hidden');
+      const b = document.querySelector('[aria-controls="mobile-menu"]');
+      if (b) b.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+    }
+
+    // ===== 捲動淡入 =====
+    let scrollObserver = null;
+    function initScrollObserver() {
+      const els = document.querySelectorAll('.scroll-fade:not(.visible)');
+      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); return; }
+      if (!scrollObserver) {
+        scrollObserver = new IntersectionObserver(entries => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); scrollObserver.unobserve(en.target); } });
+        }, { threshold: 0.08 });
+      }
+      els.forEach(e => scrollObserver.observe(e));
+    }
+
+    // ===== 跑馬燈：依螢幕寬度自動補足內容，無縫循環 =====
+    function buildMarquee() {
+      const track = $('marquee-track'), base = $('marquee-base');
+      if (!track || !base) return;
+      track.querySelectorAll('.marquee-clone').forEach(n => n.remove());
+      const w = base.getBoundingClientRect().width;
+      if (!w) return;
+      const vw = document.documentElement.clientWidth;
+      const copies = Math.max(2, Math.ceil(vw / w) * 2);
+      for (let i = 1; i < copies; i++) {
+        const c = base.cloneNode(true);
+        c.removeAttribute('id');
+        c.classList.add('marquee-clone');
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+        c.querySelectorAll('.editable-element').forEach(n => n.classList.remove('editable-element'));
+        track.appendChild(c);
+      }
+      track.style.animationDuration = Math.max(8, (w * copies / 2) / marqueeSpeed) + 's';
+    }
+    let marqueeResizeTimer = null;
+    window.addEventListener('resize', () => { clearTimeout(marqueeResizeTimer); marqueeResizeTimer = setTimeout(buildMarquee, 200); });
+
+    // ===== 新聞 =====
+    function formatDate(d) { return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
+    function renderNewsItem(n) {
+      if (!n || !n.id || $(n.id)) return;
+      const container = $('news-container');
+      const wrap = mkEl('div', 'bg-gray-900 border-l-4 border-amber-600 p-6 rounded-r-lg shadow-lg scroll-fade');
+      wrap.id = n.id;
+      const head = mkEl('div', 'flex justify-between items-center mb-2');
+      head.appendChild(mkEl('span', 'text-amber-500 text-xs font-bold tracking-wider', '<' + String(n.date || '') + '>'));
+      const del = mkEl('button', 'admin-only text-red-500 text-xs hover:underline cursor-pointer' + (isAdmin ? '' : ' hidden'), '[刪除]');
+      del.type = 'button';
+      del.addEventListener('click', () => deleteNews(n.id));
+      head.appendChild(del);
+      wrap.appendChild(head);
+      wrap.appendChild(mkEl('p', 'text-gray-300 text-sm leading-relaxed', String(n.content || '')));
+      const sh = document.createElement('div'), sb = document.createElement('button');
+      sb.type = 'button'; sb.className = 'news-share'; sb.innerHTML = '<svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share"></span>';
+      sb.querySelector('span').textContent = (i18nData[currentLang] && i18nData[currentLang].share) || '分享';
+      sb.addEventListener('click', () => shareNews(n.id, sb)); sh.appendChild(sb); wrap.appendChild(sh);
+      container.prepend(wrap);
+    }
+    function newsOrder(n) { return parseInt(String(n.id).replace(/\D/g, ''), 10) || 0; }
+    function showNewsSkeleton() { const c = $('news-container'); if (!c || c.querySelector('.news-skel')) return; for (let i = 0; i < 2; i++) { const d = document.createElement('div'); d.className = 'news-skel'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>'; c.appendChild(d); } }
+    function hideNewsSkeleton() { document.querySelectorAll('.news-skel').forEach(e => e.remove()); }
+    function loadNews() {
+      if (!db) return;
+      showNewsSkeleton();
+      Promise.all([db.ref('news').once('value'), db.ref('news_deleted').once('value')]).then(([ns, ds]) => {
+        const deleted = ds.val() || {};
+        Object.keys(deleted).forEach(id => { const el = $(id); if (el) el.remove(); });
+        const data = ns.val() || {};
+        Object.values(data).sort((a, b) => newsOrder(a) - newsOrder(b)).forEach(renderNewsItem);
+        initScrollObserver();
+      }).catch(e => console.warn('讀取新聞失敗', e)).finally(hideNewsSkeleton);
+    }
+
+    // ===== 後台鎖定 / 解鎖 =====
+    let adminPayload = null, adminScriptLoaded = false;
+    async function loadAdminModule(user) {
+      const box = $('admin-dashboard');
+      try {
+        if (!adminPayload) {
+          const snap = await db.ref('admin_ui').once('value');
+          adminPayload = snap.val();
+        }
+        if (!isAdmin) return;
+        if (!adminPayload || !adminPayload.html || !adminPayload.js) { box.textContent = '後台模組尚未安裝（請在 Firebase 匯入 admin_ui.json 到 admin_ui 節點）。'; return; }
+        box.innerHTML = adminPayload.html;
+        if (!adminScriptLoaded) {
+          const sc = document.createElement('script');
+          sc.textContent = adminPayload.js;
+          document.head.appendChild(sc); sc.remove();
+          adminScriptLoaded = true;
+        }
+        if ($('admin-user-label') && user) $('admin-user-label').textContent = user.email;
+        adminOnUnlock();
+      } catch (e) { box.textContent = '載入後台模組失敗：' + e.message; }
+    }
+    function unlockDashboard(user) {
+      isAdmin = true;
+      $('admin-login-sec').classList.add('hidden');
+      $('admin-dashboard').classList.remove('hidden');
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+      loadAdminModule(user);
+    }
+    function lockDashboard() {
+      isAdmin = false;
+      adminPayload = null;
+      $('admin-login-sec').classList.remove('hidden');
+      $('admin-dashboard').classList.add('hidden');
+      $('admin-dashboard').replaceChildren();
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+    }
+    function openAdminModal() { openModal('admin-modal'); ensureAuth().catch(() => { }); }
+    function closeAdminModal() { closeModal('admin-modal'); }
+
+    function contactStatus(msg, ok) { const el = $('contact-status'); if (!el) return; el.textContent = msg; el.className = 'contact-status ' + (ok ? 'ok' : 'err'); }
+  async function handleContact(e) {
+      e.preventDefault();
+      const t = i18nData[currentLang];
+      if ($('contact-website').value) { e.target.reset(); return contactStatus(t.contact_ok, true); } // honeypot
+      const name = $('contact-name').value.trim(), email = $('contact-email').value.trim(), message = $('contact-msg').value.trim();
+      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return contactStatus(t.contact_invalid, false);
+      const last = Number(lsGet('last_contact_ts')) || 0;
+      if (Date.now() - last < 30000) return contactStatus(t.contact_wait, false);
+      if (!db) return contactStatus(t.contact_fail, false);
+      const btn = $('contact-submit');
+      btn.disabled = true; btn.classList.add('is-loading'); contactStatus('', true);
+      try {
+        await db.ref('contact_messages').push({ name: name.slice(0, 100), email: email.slice(0, 200), message: message.slice(0, 5000), timestamp: Date.now(), lang: currentLang });
+        lsSet('last_contact_ts', String(Date.now()));
+        e.target.reset();
+        contactStatus(t.contact_ok, true);
+      } catch (err) {
+        contactStatus(t.contact_fail, false);
+      } finally { btn.disabled = false; btn.classList.remove('is-loading'); }
+    }
+
+    // ===== 訪客統計（行為維持原樣，僅修正寫入方式與裝置判斷） =====
+    let ipInfoPromise = null;
+    function getIpInfo() {
+      if (!ipInfoPromise) {
+        ipInfoPromise = (async () => {
+          try {
+            const c = new AbortController();
+            const timer = setTimeout(() => c.abort(), 4000);
+            const r = await fetch('https://ipwho.is/', { signal: c.signal });
+            clearTimeout(timer);
+            const j = await r.json();
+            if (j && j.success) return j;
+            throw new Error('primary failed');
+          } catch (e) {
+            try { // 備援：ipapi.co
+              const c2 = new AbortController(); const t2 = setTimeout(() => c2.abort(), 4000);
+              const r2 = await fetch('https://ipapi.co/json/', { signal: c2.signal }); clearTimeout(t2);
+              const k = await r2.json();
+              if (!k || !k.country_code) return null;
+              return { success: true, ip: k.ip, country_code: k.country_code, country: k.country_name, region: k.region, city: k.city, is_eu: k.in_eu === true };
+            } catch (e2) { return null; }
+          }
+        })();
+      }
+      return ipInfoPromise;
+    }
+    function detectDeviceType() {
+      const ua = navigator.userAgent;
+      const touchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+      if (/iPad/i.test(ua) || touchMac || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'Tablet 平板';
+      if (/Mobi|iPhone|Android/i.test(ua)) return 'Mobile 手機';
+      return 'Desktop 電腦';
+    }
+    function parseDeviceName() {
+      const ua = navigator.userAgent;
+      if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad';
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/Samsung|SM-/i.test(ua)) return 'Samsung 手機';
+      if (/HUAWEI|HONOR/i.test(ua)) return 'Huawei / Honor';
+      if (/Xiaomi|Redmi|MI /i.test(ua)) return 'Xiaomi';
+      if (/Android/i.test(ua)) return 'Android 裝置';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Macintosh/i.test(ua)) return 'Mac';
+      if (/Linux/i.test(ua)) return 'Linux';
+      return '未知裝置';
+    }
+    function saveLogToFirebase(data) {
+      if (db) db.ref('visitor_logs').push(data).catch(() => { });
+    }
+    async function trackUserAnalytics(pageName) {
+      await consentReady;
+      if (consentRequired && getConsent() !== 'granted') return; // 歐盟訪客未同意：不記錄
+      const ipRes = await getIpInfo();
+      const base = {
+        ip: (ipRes && ipRes.ip) || '未知',
+        device: detectDeviceType(),
+        device_name: parseDeviceName(),
+        language: lsGet('user_preferred_lang') || navigator.language,
+        local_time: new Date().toLocaleString(),
+        visited_page: pageName,
+        timestamp: Date.now()
+      };
+      const ipLoc = ipRes ? [ipRes.city, ipRes.region, ipRes.country].filter(Boolean).join(', ') : '定位解析中...';
+      base.location = ipLoc;
+      base.coords = null;
+      saveLogToFirebase(base);
+    }
+
+    // ===== 歐盟 / EEA / 英國 / 瑞士：Cookie 同意橫額（其他地區不顯示、照常運作） =====
+    const CONSENT_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+    let consentRequired = null, consentResolve, adsLoaded = false;
+    const consentReady = new Promise(r => { consentResolve = r; });
+    function getConsent() { return lsGet('cookie_consent'); } // 'granted' | 'denied' | null
+    function loadAds() {
+      if (adsLoaded) return; adsLoaded = true;
+      const s = document.createElement('script');
+      s.async = true; s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5676302736000722';
+      document.head.appendChild(s);
+    }
+    function showConsentBanner() { const b = $('consent-banner'); if (b) b.hidden = false; }
+    function setConsent(v) {
+      lsSet('cookie_consent', v);
+      $('consent-banner').hidden = true;
+      if (v === 'granted') { loadAds(); trackUserAnalytics(currentTab); }
+      else if (adsLoaded) location.reload(); // 撤回同意：重新載入以停止廣告腳本
+    }
+    async function initConsent() {
+      const j = await getIpInfo();
+      // 查唔到 IP 地區時，保守處理：當作需要同意
+      consentRequired = j ? (j.is_eu === true || CONSENT_REGIONS.includes(j.country_code)) : true;
+      if (!consentRequired) { loadAds(); }
+      else {
+        const btn = $('cookie-settings-btn'); if (btn) btn.classList.remove('hidden');
+        const c = getConsent();
+        if (c === 'granted') loadAds();
+        else if (!c) showConsentBanner();
+      }
+      consentResolve();
+    }
+
+    // ===== 動態效果：捲動進度條、開場動畫、減少動態效果 =====
+    function initMotion() {
+      const bar = $('scroll-progress'), svg = document.querySelector('.ma-wave-hero svg');
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce && svg && svg.pauseAnimations) svg.pauseAnimations();
+      let ticking = false;
+      function update() {
+        const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+        if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        const bt = $('back-top'); if (bt) bt.classList.toggle('show', h.scrollTop > 600);
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+      const intro = $('intro');
+      if (intro) {
+        const root = document.documentElement;
+        const done = () => { root.classList.remove('has-intro'); intro.remove(); };
+        if (reduce) return done();
+        intro.addEventListener('animationend', e => { if (e.animationName === 'introCurtain' || e.animationName === 'introSkip') done(); });
+        intro.addEventListener('click', () => { intro.classList.add('intro-skip'); });
+        setTimeout(done, 4000); // 保底：一定會移除
+      }
+    }
+
+    // ===== 跑馬燈設定（雲端同步，後台可改） =====
+    let marqueeSpeed = 60, marqueeCfg = null;
+    try { marqueeCfg = JSON.parse(lsGet('marquee_cfg') || 'null'); } catch (e) { marqueeCfg = null; }
+    function applyMarqueeCfg() {
+      const sec = document.querySelector('.marquee-section');
+      if (!sec) return;
+      const c = marqueeCfg || {};      sec.style.display = c.enabled === false ? 'none' : '';
+      marqueeSpeed = Math.min(200, Math.max(15, Number(c.speed) || 60));
+      const txt = c.texts && c.texts[currentLang];
+      if (txt && !isEditMode) ['editable-marquee-1', 'editable-marquee-2', 'editable-marquee-3', 'editable-marquee-4'].forEach(id => { const e = $(id); if (e) e.textContent = txt; });
+      buildMarquee();
+    }
+    function initMarqueeSync() {
+      if (!db) return;
+      db.ref('site_settings/marquee').on('value', snap => {
+        marqueeCfg = snap.val();
+        lsSet('marquee_cfg', JSON.stringify(marqueeCfg));
+        applyMarqueeCfg();
+        if (typeof fillMarqueeAdminForm === 'function') fillMarqueeAdminForm();
+      }, () => { });
+    }
+
+
+    // ===== 深色模式、分享、無障礙 =====
+    const BASE_TITLE = document.title;
+    function applyThemeUI() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.querySelectorAll('.theme-toggle').forEach(b => b.setAttribute('aria-pressed', String(dark)));
+      const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#0f1a1f' : '#062447');
+    }
+    function toggleTheme() {
+      const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+      applyThemeUI();
+    }
+    async function shareNews(id, btn) {
+      const el = $(id); if (!el) return;
+      const c = el.cloneNode(true); c.querySelectorAll('button').forEach(b => b.remove());
+      const text = (c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+      const url = location.origin + location.pathname + '#news';
+      if (navigator.share) {
+        try { await navigator.share({ title: BASE_TITLE, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      copyText(text + ' ' + url, btn.querySelector('span') || btn);
+    }
+    function initA11y() {
+      const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+      const isOpen = m => !m.classList.contains('hidden') && getComputedStyle(m).display !== 'none';
+      document.querySelectorAll('.modal-bg').forEach(m => {
+        m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+        const h = m.querySelector('h1,h2,h3'); if (h) { if (!h.id) h.id = (m.id || 'modal') + '-title'; m.setAttribute('aria-labelledby', h.id); }
+        let prev = null, was = isOpen(m);
+        new MutationObserver(() => {
+          const now = isOpen(m);
+          if (now && !was) { prev = document.activeElement; setTimeout(() => { const f = m.querySelector(FOCUSABLE); if (f) f.focus(); }, 60); }
+          else if (!now && was && prev && prev.focus) prev.focus();
+          was = now;
+        }).observe(m, { attributes: true, attributeFilter: ['class', 'style'] });
+      });
+      document.addEventListener('keydown', e => {
+        const m = [...document.querySelectorAll('.modal-bg')].find(isOpen); if (!m) return;
+        if (e.key === 'Escape') { const c = m.querySelector('button[onclick*="lose"]'); if (c) c.click(); return; }
+        if (e.key !== 'Tab') return;
+        const f = [...m.querySelectorAll(FOCUSABLE)].filter(x => x.offsetParent !== null); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+      document.querySelectorAll('input,textarea,select').forEach(el => {
+        if (el.type === 'hidden' || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || (el.id && document.querySelector('label[for="' + el.id + '"]'))) return;
+        const t = el.getAttribute('placeholder'); if (t) el.setAttribute('aria-label', t);
+      });
+      applyThemeUI();
+    }
+
+
+    // ===== UX 第三輪：語言偵測、最新消息、圖片、付款記憶、草稿、PWA =====
+    function detectLang() {
+      const n = (navigator.language || '').toLowerCase();
+      if (/^zh-(cn|sg|hans)/.test(n)) return 'zh-CN';
+      if (n.startsWith('zh')) return 'zh-HK';
+      if (n.startsWith('en')) return 'en';
+      return 'zh-HK';
+    }
+    let newsLimit = 5;
+    function paginateNews() {
+      const c = $('news-container'); if (!c) return;
+      const q = (($('news-search') || {}).value || '').trim().toLowerCase();
+      let shown = 0, matched = 0;
+      [...c.children].filter(e => e.id && !e.classList.contains('news-skel')).forEach(it => {
+        const ok = !q || it.textContent.toLowerCase().includes(q);
+        if (ok) { matched++; const vis = shown < newsLimit; it.classList.toggle('hidden', !vis); if (vis) shown++; }
+        else it.classList.add('hidden');
+      });
+      $('news-more').classList.toggle('hidden', matched <= shown);
+      $('news-empty').classList.toggle('hidden', matched > 0);
+    }
+    function newsShowMore() { newsLimit += 5; paginateNews(); }
+    function payKey(el) {
+      if (el.id === 'paypal-link-btn') return 'paypal';
+      const m = (el.getAttribute('onclick') || '').match(/togglePayPanel\('([\w-]+)'\)/); return m ? m[1] : null;
+    }
+    function markLastPay() {
+      const k = lsGet('last_pay');
+      document.querySelectorAll('.pay-option').forEach(o => {
+        const on = !!k && o.dataset.pay === k; o.classList.toggle('last-used', on);
+        let b = o.querySelector('.last-badge');
+        if (on && !b) { b = document.createElement('span'); b.className = 'last-badge'; b.setAttribute('data-i18n', 'last_used'); b.textContent = (i18nData[currentLang] || {}).last_used || '上次使用'; const t = o.querySelector('.text-left'); if (t) t.appendChild(b); }
+        else if (!on && b) b.remove();
+      });
+    }
+    function initUX3() {
+      // 最新消息：搜尋 + 載入更多
+      const nc = $('news-container'), ns = $('news-search');
+      if (nc) { let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(paginateNews, 60); }).observe(nc, { childList: true }); paginateNews(); }
+      if (ns) ns.addEventListener('input', () => { newsLimit = 5; paginateNews(); });
+      // 付款方式記憶
+      document.querySelectorAll('.pay-option').forEach(o => { const k = payKey(o); if (!k) return; o.dataset.pay = k; o.addEventListener('click', () => lsSet('last_pay', k)); });
+      // 圖片：淡入 + 放大檢視
+      const lb = $('lightbox'), im = lb.querySelector('img'), cb = lb.querySelector('button'); let prev = null, sy = null;
+      const close = () => { lb.hidden = true; document.body.classList.remove('modal-open'); if (prev && prev.focus) prev.focus(); };
+      const open = src => { prev = document.activeElement; im.src = src.currentSrc || src.src; im.alt = src.alt || ''; lb.hidden = false; document.body.classList.add('modal-open'); cb.focus(); };
+      document.querySelectorAll('.fx-img img').forEach(i => {
+        i.style.cursor = 'zoom-in'; i.tabIndex = 0; i.setAttribute('role', 'button');
+        i.addEventListener('click', () => open(i));
+        i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+        if (!i.complete) { i.classList.add('img-fade'); const ok = () => i.classList.add('loaded'); i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); }
+      });
+      cb.addEventListener('click', close);
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') close(); });
+      lb.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
+      lb.addEventListener('touchend', e => { if (sy !== null && e.changedTouches[0].clientY - sy > 90) close(); sy = null; });
+      // 跑馬燈：觸控暫停
+      const mq = document.querySelector('.marquee-section');
+      if (mq) { mq.addEventListener('touchstart', () => mq.classList.add('touching'), { passive: true }); ['touchend', 'touchcancel'].forEach(ev => mq.addEventListener(ev, () => mq.classList.remove('touching'), { passive: true })); }
+      // 跟隨系統深色模式（未手動揀主題時）
+      if (window.matchMedia) {
+        const mql = matchMedia('(prefers-color-scheme: dark)');
+        const onChg = e => { let saved = null; try { saved = localStorage.getItem('theme'); } catch (_) { } if (saved) return; if (e.matches) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme'); applyThemeUI(); };
+        if (mql.addEventListener) mql.addEventListener('change', onChg); else if (mql.addListener) mql.addListener(onChg);
+      }
+      // 聯絡表單：字數 + 草稿
+      const ids = ['contact-name', 'contact-email', 'contact-msg'], KEY = 'contact_draft', msg = $('contact-msg');
+      const upd = () => { const c = $('contact-count'); if (c && msg) c.textContent = msg.value.length + ' / 5000'; };
+      try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); ids.forEach(id => { const e = $(id); if (e && d[id] && !e.value) e.value = d[id]; }); } catch (_) { }
+      upd();
+      let st; ids.forEach(id => { const e = $(id); if (!e) return; e.addEventListener('input', () => { upd(); clearTimeout(st); st = setTimeout(() => { try { const o = {}; ids.forEach(k => { if ($(k) && $(k).value) o[k] = $(k).value; }); if (Object.keys(o).length) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (_) { } }, 400); }); });
+      if (msg && msg.form) msg.form.addEventListener('reset', () => { setTimeout(() => { try { localStorage.removeItem(KEY); } catch (_) { } upd(); }); });
+      // PWA
+      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => { });
+    }
+
+    // ===== 抖音 / TikTok：內地、香港、澳門用抖音，其餘地區用 TikTok =====
+    const DOUYIN_URL = 'https://v.douyin.com/u-TTADd83nE/';
+    const TIKTOK_URL = 'https://www.tiktok.com/@matthew0205_';
+    async function setupDouyinLink() {
+      const a = $('social-douyin');
+      if (!a) return;
+      const j = await getIpInfo();
+      if (!j) return; // 查不到 IP 時維持抖音連結
+      const cn = ['CN', 'HK', 'MO'].includes(j.country_code);
+      a.href = cn ? DOUYIN_URL : TIKTOK_URL;
+      const label = cn ? '抖音 Douyin' : 'TikTok';
+      a.title = label; a.setAttribute('aria-label', label);
+    }
+
+    // ===== 商城：幣別與付款 =====
+    const RATES = { HKD: 1, USD: 1 / 7.82 * 1.15, CNY: 0.936 * 1.15, EUR: 0.118 * 1.15, GBP: 0.1 * 1.15, TWD: 4.139 * 1.15 };
+    const PRODUCT1_HKD = 5000;
+    let selectedCurrency = 'HKD', currencyChosenByUser = false;
+    let currentGlobalAmountHKD = PRODUCT1_HKD, currentItemName = '', currentOrderRef = '';
+
+    function fmtMoney(cur, amt) {
+      return (cur === 'HKD' ? 'HK$ ' : cur + ' ') + amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function userSelectCurrency(c) { currencyChosenByUser = true; lsSet('last_currency', c); updateShopCurrencySetting(c, true); }
+    function updateShopCurrencySetting(currency, convertInput) {
+      if (!RATES[currency]) currency = 'HKD';
+      const prev = selectedCurrency;
+      selectedCurrency = currency;
+      ['shop-top-currency-selector', 'modal-currency-selector'].forEach(id => { if ($(id)) $(id).value = currency; });
+      const inp = $('custom-amount-input');
+      if (convertInput && inp && prev !== currency) {
+        const v = parseFloat(inp.value);
+        if (isFinite(v) && v > 0) inp.value = String(Math.round(v / RATES[prev] * RATES[currency] * 100) / 100);
+      }
+      if ($('currency-symbol-label')) $('currency-symbol-label').textContent = currency;
+      const price = $('editable-prod1-price');
+      if (price) price.textContent = fmtMoney(currency, Math.round(PRODUCT1_HKD * RATES[currency] * 100) / 100);
+      if (!$('payment-modal').classList.contains('hidden')) updatePaymentDisplay();
+    }
+    async function detectUserCurrencyByIP() {
+      const j = await getIpInfo();
+      if (!j || currencyChosenByUser) return;
+      const map = { HK: 'HKD', CN: 'CNY', TW: 'TWD', GB: 'GBP', US: 'USD' };
+      const eu = ['DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'AT', 'PT', 'IE', 'FI', 'GR'];
+      const cc = j.country_code;
+      const cur = map[cc] || (eu.includes(cc) ? 'EUR' : 'USD');
+      updateShopCurrencySetting(cur, false);
+    }
+    function newOrderRef() { return 'MA' + Date.now().toString(36).toUpperCase(); }
+    function openPaymentModal(amountHKD, titleKey) {
+      currentGlobalAmountHKD = amountHKD;
+      currentItemName = (i18nData[currentLang][titleKey] || i18nData['zh-HK'][titleKey] || 'Matthew Au');
+      currentOrderRef = newOrderRef();
+      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (e) e.classList.add('hidden'); });
+      markLastPay();
+      updatePaymentDisplay();
+      openModal('payment-modal');
+    }
+    function closePaymentModal() { closeModal('payment-modal'); }
+    function openCustomPaymentModal() {
+      const v = Math.round(parseFloat($('custom-amount-input').value) * 100) / 100;
+      if (!isFinite(v) || v < 1 || v > 1000000) return alert(i18nData[currentLang].amount_invalid);
+      const hkd = v / RATES[selectedCurrency];
+      openPaymentModal(hkd, 'prod2_title');
+    }
+    function updatePaymentDisplay() {
+      const converted = Math.round(currentGlobalAmountHKD * RATES[selectedCurrency] * 100) / 100;
+      $('payment-amount-display').textContent = fmtMoney(selectedCurrency, converted);
+      $('order-ref').textContent = currentOrderRef;
+      $('alipay-amount').textContent = fmtMoney('HKD', Math.round(currentGlobalAmountHKD * 100) / 100);
+      if ($('fps-amount')) $('fps-amount').textContent = $('alipay-amount').textContent;
+      const p = new URLSearchParams({
+        cmd: '_xclick', business: 'mattew0205au@gmail.com', currency_code: selectedCurrency,
+        amount: converted.toFixed(2), item_name: currentItemName, invoice: currentOrderRef, no_shipping: '1'
+      });
+      $('paypal-link-btn').href = 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
+    }
+    function togglePayPanel(id) {
+      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (!e) return; if (x === id) e.classList.toggle('hidden'); else e.classList.add('hidden'); });
+      const t = $(id); if (t && !t.classList.contains('hidden')) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function toggleAlipay() { togglePayPanel('alipay-sec'); }
+    function copyText(text, btn) {
+      const label = btn.textContent;
+      const done = () => { btn.textContent = (i18nData[currentLang] && i18nData[currentLang].copied) || '✓'; setTimeout(() => { btn.textContent = label; }, 1500); };
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    }
+
+    // ===== 啟動 =====
+    document.addEventListener('DOMContentLoaded', () => {
+      captureOriginalTexts();
+      initGrayscaleSync();
+      initMarqueeSync();
+      changeLanguage(lsGet('user_preferred_lang') || detectLang());
+      const h = location.hash.slice(1);
+      const startTab = TABS.includes(h) ? h : 'home';
+      showTab(startTab, true);
+      { const sc = lsGet('last_currency'); if (sc && RATES[sc]) { currencyChosenByUser = true; selectedCurrency = sc; } }
+      updateShopCurrencySetting(selectedCurrency, false);
+      initScrollObserver();
+      buildMarquee();
+      loadCustomTexts();
+      loadNews();
+      detectUserCurrencyByIP();
+      setupDouyinLink();
+      initConsent();
+      trackUserAnalytics(startTab);
+      initMotion();
+      initA11y();
+      initUX3();
+      if (lsGet('admin_hint') === '1') ensureAuth().catch(() => { });
+    });
+  </script>
+</body>
+</html>
