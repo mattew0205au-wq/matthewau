@@ -173,6 +173,8 @@
     .modal-bg{background:rgba(15,31,42,.62)!important}
     .tab-page{min-height:65vh}
     .editable-mode .editable-element{outline-color:var(--ma-teal)!important;background:rgba(24,135,153,.08)!important}
+    .fx-img img[role="button"]:focus-visible{outline:3px solid var(--ma-teal);outline-offset:4px;border-radius:6px}
+    #mobile-menu a:focus-visible{outline:2px solid var(--ma-teal);outline-offset:3px;border-radius:4px}
 
     /* 頁首品牌標誌 */
     .ma-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ma-navy)}
@@ -522,12 +524,12 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     </div>
 
     <!-- 手機版下拉選單 -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-3">
+    <nav id="mobile-menu" aria-label="手機版主導覽" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-3">
       <a href="#home" onclick="toggleMobileMenu()" class="block text-slate-800 font-semibold py-1.5 text-base cursor-pointer editable-element" data-i18n="nav_home">首頁</a>
       <a href="#words" onclick="toggleMobileMenu()" class="block text-slate-800 font-semibold py-1.5 text-base cursor-pointer editable-element" data-i18n="nav_words">鍵鋒的話</a>
       <a href="#news" onclick="toggleMobileMenu()" class="block text-slate-800 font-semibold py-1.5 text-base cursor-pointer editable-element" data-i18n="nav_news">最新消息</a>
       <a href="#shop" onclick="toggleMobileMenu()" class="block text-slate-800 font-semibold py-1.5 text-base cursor-pointer editable-element" data-i18n="nav_shop">商城</a>
-    </div>
+    </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -1320,11 +1322,27 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
         trackUserAnalytics(tab);
       }
     }
-    function toggleMobileMenu() {
+    function toggleMobileMenu(forceOpen) {
       const menu = $('mobile-menu');
-      menu.classList.toggle('hidden');
+      if (!menu) return;
+      const opening = typeof forceOpen === 'boolean' ? forceOpen : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !opening);
       const b = document.querySelector('[aria-controls="mobile-menu"]');
-      if (b) b.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+      if (b) b.setAttribute('aria-expanded', String(opening));
+      if (opening) {
+        const firstLink = menu.querySelector('a[href]');
+        if (firstLink) firstLink.focus();
+      }
+    }
+    function closeMobileMenu(returnFocus) {
+      const menu = $('mobile-menu');
+      if (!menu || menu.classList.contains('hidden')) return;
+      menu.classList.add('hidden');
+      const b = document.querySelector('[aria-controls="mobile-menu"]');
+      if (b) {
+        b.setAttribute('aria-expanded', 'false');
+        if (returnFocus) b.focus();
+      }
     }
 
     // ===== 捲動淡入 =====
@@ -1712,6 +1730,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       const open = src => { prev = document.activeElement; im.src = src.currentSrc || src.src; im.alt = src.alt || ''; lb.hidden = false; document.body.classList.add('modal-open'); cb.focus(); };
       document.querySelectorAll('.fx-img img').forEach(i => {
         i.style.cursor = 'zoom-in'; i.tabIndex = 0; i.setAttribute('role', 'button');
+        i.setAttribute('aria-label', i.alt ? '放大圖片：' + i.alt : '放大圖片');
         i.addEventListener('click', () => open(i));
         i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
         if (!i.complete) { i.classList.add('img-fade'); const ok = () => i.classList.add('loaded'); i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); }
@@ -1721,6 +1740,16 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       document.addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') close(); });
       lb.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
       lb.addEventListener('touchend', e => { if (sy !== null && e.changedTouches[0].clientY - sy > 90) close(); sy = null; });
+      // 手機導覽：Escape 關閉、點擊選單以外位置關閉
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeMobileMenu(true);
+      });
+      document.addEventListener('pointerdown', e => {
+        const menu = $('mobile-menu'), trigger = document.querySelector('[aria-controls="mobile-menu"]');
+        if (!menu || menu.classList.contains('hidden')) return;
+        if (!menu.contains(e.target) && !(trigger && trigger.contains(e.target))) closeMobileMenu(false);
+      });
+
       // 跑馬燈：觸控暫停
       const mq = document.querySelector('.marquee-section');
       if (mq) { mq.addEventListener('touchstart', () => mq.classList.add('touching'), { passive: true }); ['touchend', 'touchcancel'].forEach(ev => mq.addEventListener(ev, () => mq.classList.remove('touching'), { passive: true })); }
