@@ -286,21 +286,21 @@
 @keyframes heroRule{to{width:64px}}
 
 /* 開場動畫（每個瀏覽階段只播一次；點擊可略過） */
-#intro{display:none;position:fixed;inset:0;z-index:100;background:#062447;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 #188799;animation:introCurtain .75s cubic-bezier(.77,0,.18,1) 1.45s forwards}
+#intro{display:none;position:fixed;inset:0;z-index:100;background:#062447;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 #188799;animation:introCurtain .5s cubic-bezier(.77,0,.18,1) .8s forwards}
 html.has-intro #intro{display:flex}
 .intro-word{display:flex;overflow:hidden;padding:.12em 0}
-.intro-word span{display:inline-block;color:#fff;font-weight:800;font-size:clamp(1.7rem,6.4vw,3.2rem);letter-spacing:.14em;transform:translateY(112%);animation:introRise .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--i) * .04s)}
-.intro-line{height:2px;width:0;margin-top:16px;background:#188799;animation:introLine .7s cubic-bezier(.77,0,.18,1) .6s forwards}
-.intro-sub{margin-top:14px;font-size:.7rem;letter-spacing:.44em;text-transform:uppercase;color:#9fb6cd;opacity:0;animation:introFade .6s ease .8s forwards}
+.intro-word span{display:inline-block;color:#fff;font-weight:800;font-size:clamp(1.7rem,6.4vw,3.2rem);letter-spacing:.14em;transform:translateY(112%);animation:introRise .45s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.08s + var(--i) * .025s)}
+.intro-line{height:2px;width:0;margin-top:16px;background:#188799;animation:introLine .45s cubic-bezier(.77,0,.18,1) .35s forwards}
+.intro-sub{margin-top:14px;font-size:.7rem;letter-spacing:.44em;text-transform:uppercase;color:#9fb6cd;opacity:0;animation:introFade .4s ease .45s forwards}
 #intro.intro-skip{animation:introSkip .45s ease forwards!important}
 @keyframes introRise{to{transform:none}}
 @keyframes introLine{to{width:min(220px,52vw)}}
 @keyframes introFade{to{opacity:1}}
 @keyframes introCurtain{to{transform:translateY(-100%);visibility:hidden}}
 @keyframes introSkip{to{opacity:0;visibility:hidden}}
-html.has-intro .ma-wave-hero-title{animation-delay:1.6s}
-html.has-intro .ma-wave-hero::after{animation-delay:2.5s}
-html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.4s cubic-bezier(.22,1,.36,1) 1.45s both}
+html.has-intro .ma-wave-hero-title{animation-delay:.95s}
+html.has-intro .ma-wave-hero::after{animation-delay:1.8s}
+html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.1s cubic-bezier(.22,1,.36,1) .8s both}
 @keyframes heroSvgIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 
 /* 卡片、圖片：只做輕微回應 */
@@ -456,6 +456,25 @@ html[data-theme="dark"] .news-more{color:#e6eef2;border-color:#8fb3bd}
 html[data-theme="dark"] .news-more:hover{background:#e6eef2;color:#0f1a1f}
 html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color:#c9d6db}
 @media print{.nav-bar,.bottom-tabs,.back-top,#intro,#scroll-progress,.consent-banner,.marquee-section,.theme-toggle,.ma-wave-hero,.modal-bg,.skip-link,.news-tools,.news-more,.lightbox{display:none!important}body{background:#fff!important;color:#000!important;padding:0!important}*{box-shadow:none!important}main a[href^="http"]:not(.social-ico)::after{content:" (" attr(href) ")";font-size:.8em;color:#444}.tab-page.hidden{display:none!important}.scroll-fade{opacity:1!important;transform:none!important}}
+
+/* 嚴在心事：彈窗 + 消息連結 */
+.news-listen{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:7px 16px;border-radius:999px;background:#1db954;color:#06210f;font-weight:800;font-size:.8rem;text-decoration:none;transition:background .2s}
+.news-listen:hover{background:#1ed760}
+.news-listen svg{width:16px;height:16px}
+.promo-card{position:relative;width:100%;max-width:420px;padding:46px 32px 26px;border-radius:20px;background:linear-gradient(160deg,#0b315a 0%,#062447 62%,#0a3a4a 130%);color:#fff;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden;animation:promoIn .6s cubic-bezier(.22,1,.36,1) both}
+.promo-card::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-40%;height:70%;background:radial-gradient(closest-side,rgba(24,135,153,.45),transparent);pointer-events:none}
+.promo-card>*{position:relative}
+.promo-kicker{font-size:.7rem;letter-spacing:.4em;color:#9fb6cd;text-transform:uppercase}
+.promo-title{margin:14px 0 0;font-size:clamp(2.4rem,11vw,3.4rem);font-weight:800;letter-spacing:.14em;line-height:1.15;color:#fff}
+.promo-line{width:56px;height:2px;background:#188799;margin:18px auto}
+.promo-text{margin:0 0 22px;color:#d4e0ea;line-height:1.8;font-size:.95rem}
+.promo-cta{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:999px;background:#1db954;color:#06210f;font-weight:800;font-size:.95rem;text-decoration:none;transition:background .2s,transform .2s}
+.promo-cta:hover{background:#1ed760;transform:translateY(-1px)}
+.promo-cta svg{width:20px;height:20px}
+.promo-later{display:block;margin:16px auto 0;padding:8px 12px;background:none;border:0;color:#9fb6cd;font-size:.8rem;text-decoration:underline;cursor:pointer}
+.promo-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.promo-close svg{width:15px;height:15px}
+@keyframes promoIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 
 /* 同意橫額 */
 .consent-banner{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 20px;background:#fff;color:#26383d;border:1px solid #d9e2e2;border-radius:14px;box-shadow:0 18px 50px -12px rgba(9,40,71,.35);font-size:.85rem;line-height:1.6;animation:bannerIn .5s cubic-bezier(.22,1,.36,1) both}
@@ -717,6 +736,16 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     <h2 id="editable-news-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_news">最新消息</h2>
     <div class="news-tools"><input type="search" id="news-search" autocomplete="off" placeholder="搜尋消息" data-i18n-ph="ph_news_search" aria-label="搜尋消息 / Search news"></div>
       <div id="news-container" class="space-y-8">
+      <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-3">
+        <div>
+          <span id="editable-news-date-3" class="text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;17/12/2026&gt;</span>
+          <p id="editable-news-body-3" class="text-white text-lg mb-3 editable-element" data-i18n="news_3">本人原創歌曲「嚴在心事」現已推出，歡迎到各大平台收聽。</p>
+          <a class="news-listen" href="https://open.spotify.com/artist/1qrayyXmVlI0mttAJrSP1Z" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 26.2 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/></svg><span data-i18n="listen_spotify">在 Spotify 收聽</span></a>
+          <div><button type="button" class="news-share" onclick="shareNews('news-item-3',this)"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share">分享</span></button></div>
+        </div>
+        <button type="button" onclick="deleteNews('news-item-3')" class="admin-only hidden text-red-500 hover:text-red-400 text-xs px-2 py-1 border border-red-500/30 rounded cursor-pointer">刪除</button>
+      </div>
+
       <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-1">
         <div>
           <span id="editable-news-date-1" class="text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;13/5/2026&gt;</span>
@@ -955,6 +984,17 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     </div>
   </div>
 
+  <div id="promo-modal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="promo-title" onclick="if(event.target===this)closePromo()">
+    <div class="promo-card">
+      <button type="button" class="promo-close" aria-label="關閉" onclick="closePromo()"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button>
+      <div class="promo-kicker" data-i18n="promo_kicker">原創歌曲</div>
+      <h2 id="promo-title" class="promo-title">嚴在心事</h2>
+      <div class="promo-line"></div>
+      <p class="promo-text" data-i18n="promo_text">原創歌曲「嚴在心事」現已推出，歡迎到各大音樂平台收聽。</p>
+      <a class="promo-cta" href="https://open.spotify.com/artist/1qrayyXmVlI0mttAJrSP1Z" target="_blank" rel="noopener noreferrer" onclick="closePromo()"><svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 26.2 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/></svg><span data-i18n="listen_spotify">在 Spotify 收聽</span></a>
+      <button type="button" class="promo-later" onclick="closePromo()" data-i18n="promo_later">稍後再說</button>
+    </div>
+  </div>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大預覽" tabindex="-1" hidden><button type="button" class="lightbox-close" aria-label="關閉圖片預覽" title="關閉"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button><img alt=""></div>
   <nav class="bottom-tabs" aria-label="主要頁面導覽"><a href="#home" class="bottom-tab active" data-tab="home"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg><span data-i18n="nav_home">首頁</span></a><a href="#words" class="bottom-tab" data-tab="words"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg><span data-i18n="nav_words">鍵鋒的話</span></a><a href="#news" class="bottom-tab" data-tab="news"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M96 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H80c-44.2 0-80-35.8-80-80V128c0-17.7 14.3-32 32-32s32 14.3 32 32V400c0 8.8 7.2 16 16 16s16-7.2 16-16V96zm64 24v80c0 13.3 10.7 24 24 24H296c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24H184c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16H384c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16H432c8.8 0 16-7.2 16-16s-7.2-16-16-16H176c-8.8 0-16 7.2-16 16z"/></svg><span data-i18n="nav_news">最新消息</span></a><a href="#shop" class="bottom-tab" data-tab="shop"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160V112zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg><span data-i18n="nav_shop">商城</span></a></nav>
   <button type="button" id="back-top" class="back-top" aria-label="回到頂部 / Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
@@ -1144,7 +1184,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
         words_p2: "無論是在現實的足球場上揮灑汗水、追求團隊協作與卓越表現，還是在數位電腦世界中進行無限的科技探索與創作挑戰，我始終保持著高度的熱情與不屈不撓的毅力。人生正如同一場長跑，唯有不斷自我革新、適應環境並堅持信念，才能在瞬息萬變的時代中站穩腳步。",
         words_p3: "感謝每一位一路走來給予我關心、支持與鼓勵的朋友。未來我也會繼續透過此平台發布最新動態與公報，願我們攜手並進，共創更美好的未來！",
         signature_name: "Matthew Au",
-        news_1: "本人熱烈歡迎美國總統訪華，與中方共同合作。",
+        news_1: "本人熱烈歡迎美國總統訪華，與中方共同合作。", news_3: "本人原創歌曲「嚴在心事」現已推出，歡迎到各大平台收聽。", listen_spotify: "在 Spotify 收聽", promo_kicker: "原創歌曲", promo_text: "原創歌曲「嚴在心事」現已推出，歡迎到各大音樂平台收聽。", promo_later: "稍後再說",
         news_2_body: "27日2時多，本人官方社交媒體（@mattew0205_au）受到黑客攻擊，黑客兩小時會發送一次圖片，圖片內容涉及金融詐騙，不排除採取法律行動或報警。",
         news_2_sub: "最後，本人強烈譴責盜用他人帳號、金融詐騙等行為，要求立即停止攻擊並給予賠償。",
         shop_title: "官方商城", prod1_title: "Matthew Au 大師級一對一足球訓練", btn_buy_now: "條款與付費",
@@ -1178,7 +1218,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
         words_p2: "Whether playing football on the pitch or exploring infinite tech possibilities through computers, I approach everything with passion and persistence. Life is a marathon where continuous adaptation is key.",
         words_p3: "Thank you for your support. I will continue to post updates here. Let's move forward together!",
         signature_name: "Matthew Au",
-        news_1: "Warmly welcome the President of the United States on visiting China for cooperation.",
+        news_1: "Warmly welcome the President of the United States on visiting China for cooperation.", news_3: "My original song “嚴在心事” is out now. Listen on all major platforms.", listen_spotify: "Listen on Spotify", promo_kicker: "Original Song", promo_text: "My original song “嚴在心事” is out now. Listen on all major music platforms.", promo_later: "Maybe later",
         news_2_body: "On the 27th around 2 AM, my official social media (@mattew0205_au) was hacked. The hacker posts financial scam images every 2 hours. Legal action or police reports may follow.",
         news_2_sub: "Finally, I strongly condemn account theft and financial fraud, demanding an immediate stop and compensation.",
         shop_title: "Official Shop", prod1_title: "Matthew Au Master 1-on-1 Football Coaching", btn_buy_now: "Buy Now",
@@ -1211,7 +1251,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
         words_p2: "无论是在现实的足球场上挥洒汗水、追求团队协作与卓越表现，还是在数字电脑世界中进行无限的科技探索与创作挑战，我始终保持着高度的热情与不屈不挠的毅力。人生正如同一场长跑，唯有不断自我革新、适应环境并坚持信念，才能在瞬息万变的时代中站稳脚步。",
         words_p3: "感谢每一位一路走来给予我关心、支持与鼓励的朋友。未来我也会继续透过此平台发布最新动态与公报，愿我们携手并进，共创更美好的未来！",
         signature_name: "Matthew Au",
-        news_1: "本人热烈欢迎美国总统访华，与中方共同合作。",
+        news_1: "本人热烈欢迎美国总统访华，与中方共同合作。", news_3: "本人原创歌曲「嚴在心事」现已推出，欢迎到各大平台收听。", listen_spotify: "在 Spotify 收听", promo_kicker: "原创歌曲", promo_text: "原创歌曲「嚴在心事」现已推出，欢迎到各大音乐平台收听。", promo_later: "稍后再说",
         news_2_body: "27日2时多，本人官方社交媒体（@mattew0205_au）受到黑客攻击，黑客两小时会发送一次图片，图片内容涉及金融诈骗，不排除采取法律行动或报警。",
         news_2_sub: "最后，本人强烈谴责盗用他人账号、金融诈骗等行为，要求立即停止攻击并给予赔偿。",
         shop_title: "官方商城", prod1_title: "Matthew Au 大师级一对一足球训练", btn_buy_now: "立即购买",
@@ -1571,6 +1611,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     function setConsent(v) {
       lsSet('cookie_consent', v);
       $('consent-banner').hidden = true;
+      setTimeout(maybeShowPromo, 500);
       if (v === 'granted') { loadAds(); trackUserAnalytics(currentTab); }
       else if (adsLoaded) location.reload(); // 撤回同意：重新載入以停止廣告腳本
     }
@@ -1609,7 +1650,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
         if (reduce) return done();
         intro.addEventListener('animationend', e => { if (e.animationName === 'introCurtain' || e.animationName === 'introSkip') done(); });
         intro.addEventListener('click', () => { intro.classList.add('intro-skip'); });
-        setTimeout(done, 4000); // 保底：一定會移除
+        setTimeout(done, 2600); // 保底：一定會移除
       }
     }
 
@@ -1785,6 +1826,16 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => { });
     }
 
+    // ===== 嚴在心事 彈窗（每個瀏覽階段只彈一次；未處理 Cookie 橫額時先不彈） =====
+    function maybeShowPromo() {
+      try { if (sessionStorage.getItem('promo_seen')) return; } catch (e) { }
+      const cb = $('consent-banner'); if (cb && !cb.hidden) return;
+      if (document.querySelector('.modal-bg:not(.hidden)')) return;
+      try { sessionStorage.setItem('promo_seen', '1'); } catch (e) { }
+      openModal('promo-modal');
+    }
+    function closePromo() { closeModal('promo-modal'); }
+
     // ===== 抖音 / TikTok：內地、香港、澳門用抖音，其餘地區用 TikTok =====
     const DOUYIN_URL = 'https://v.douyin.com/u-TTADd83nE/';
     const TIKTOK_URL = 'https://www.tiktok.com/@matthew0205_';
@@ -1896,6 +1947,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       initMotion();
       initA11y();
       initUX3();
+      { const hadIntro = document.documentElement.classList.contains('has-intro'); consentReady.then(() => setTimeout(maybeShowPromo, hadIntro ? 1900 : 900)); }
       if (lsGet('admin_hint') === '1') ensureAuth().catch(() => { });
     });
   </script>
