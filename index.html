@@ -1169,17 +1169,26 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 
     // ===== 彈窗（無障礙：Esc、點背景、鎖捲動、焦點） =====
     let lastFocus = null;
+    // Keep the background locked only while a dialog is genuinely visible.
+    // Some dialogs use the HTML [hidden] attribute instead of the .hidden class.
+    function syncModalScrollLock() {
+      const hasOpenDialog = Array.from(document.querySelectorAll('[role="dialog"]'))
+        .some(dialog => !dialog.classList.contains('hidden') && !dialog.hidden);
+      document.body.classList.toggle('modal-open', hasOpenDialog);
+    }
     function openModal(id) {
       const m = $(id);
+      if (!m) return;
       lastFocus = document.activeElement;
       m.classList.remove('hidden');
-      document.body.classList.add('modal-open');
+      syncModalScrollLock();
       const f = m.querySelector('button, a[href], input, select');
       if (f) f.focus();
     }
     function closeModal(id) {
-      $(id).classList.add('hidden');
-      if (!document.querySelector('[role="dialog"]:not(.hidden)')) document.body.classList.remove('modal-open');
+      const m = $(id);
+      if (m) m.classList.add('hidden');
+      syncModalScrollLock();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     document.addEventListener('keydown', e => {
@@ -1848,8 +1857,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       document.querySelectorAll('.pay-option').forEach(o => { const k = payKey(o); if (!k) return; o.dataset.pay = k; o.addEventListener('click', () => lsSet('last_pay', k)); });
       // 圖片：淡入 + 放大檢視
       const lb = $('lightbox'), im = lb.querySelector('img'), cb = lb.querySelector('button'); let prev = null, sy = null;
-      const close = () => { if (lb.hidden) return; lb.hidden = true; document.body.classList.remove('modal-open'); im.removeAttribute('src'); if (prev && prev.focus) prev.focus(); };
-      const open = src => { prev = document.activeElement; im.src = src.currentSrc || src.src; im.alt = src.alt || ''; lb.hidden = false; document.body.classList.add('modal-open'); cb.focus(); };
+      const close = () => { if (lb.hidden) return; lb.hidden = true; syncModalScrollLock(); im.removeAttribute('src'); if (prev && prev.focus) prev.focus(); };
+      const open = src => { prev = document.activeElement; im.src = src.currentSrc || src.src; im.alt = src.alt || ''; lb.hidden = false; syncModalScrollLock(); cb.focus(); };
       document.querySelectorAll('.fx-img img').forEach(i => {
         i.style.cursor = 'zoom-in'; i.tabIndex = 0; i.setAttribute('role', 'button');
         i.setAttribute('aria-label', i.alt ? '放大圖片：' + i.alt : '放大圖片');
