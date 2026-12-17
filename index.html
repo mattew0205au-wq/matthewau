@@ -7,8 +7,6 @@
   <meta name="description" content="Matthew Au（鍵鋒）官方網站：發佈最新消息與「鍵鋒的話」，並提供一對一足球訓練服務。Official website of Matthew Au.">
   <meta name="theme-color" content="#092847">
   <meta name="color-scheme" content="light dark">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="canonical" href="https://matthewau.cc.cd/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Matthew Au">
@@ -17,19 +15,21 @@
   <meta property="og:url" content="https://matthewau.cc.cd/">
   <meta property="og:title" content="Matthew Au（鍵鋒）| Official Website">
   <meta property="og:description" content="Matthew Au 官方網站：最新消息、鍵鋒的話與足球訓練服務。">
-  <meta property="og:image" content="https://matthewau.cc.cd/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://matthewau.cc.cd/Logo.jpg">
+  <meta property="og:image:width" content="150">
+  <meta property="og:image:height" content="150">
   <meta property="og:image:alt" content="Matthew Au 官方網站">
   <meta property="og:locale" content="zh_HK">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Matthew Au（鍵鋒）| Official Website">
   <meta name="twitter:description" content="Matthew Au 官方網站：最新消息、鍵鋒的話與足球訓練服務。">
-  <meta name="twitter:image" content="https://matthewau.cc.cd/og-image.png">
+  <meta name="twitter:image" content="https://matthewau.cc.cd/Logo.jpg">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://matthew-web-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
+  <link rel="dns-prefetch" href="https://ipwho.is">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <script type="application/ld+json">
   {
@@ -82,8 +82,7 @@
 
   <!-- 網站圖標 (Favicon) -->
   <link rel="icon" href="./favicon.ico?v=2" type="image/x-icon">
-  <link rel="icon" href="./favicon.png?v=2" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./favicon.png?v=2">
+  <link rel="apple-touch-icon" href="./Logo.jpg">
 
   <style>
     /* 全站黑白模式（由管理員後台控制） */
@@ -392,7 +391,7 @@ html[data-theme="dark"] body #mobile-menu>a,html[data-theme="dark"] body .ma-bra
 html[data-theme="dark"] body .ma-brand img{background:#fff;border-radius:8px;padding:2px 5px}
 html[data-theme="dark"] body .bg-gray-900,html[data-theme="dark"] body .bg-stone-900,html[data-theme="dark"] body .bg-neutral-900,html[data-theme="dark"] body .bg-black,html[data-theme="dark"] body .bg-white{background-color:#172329!important}
 html[data-theme="dark"] body .bg-gray-800,html[data-theme="dark"] body .bg-stone-800{background-color:#1d2c33!important}
-html[data-theme="dark"] body .text-white,html[data-theme="dark"] body #page-words h2,html[data-theme="dark"] body #page-news h2,html[data-theme="dark"] body #page-shop h2{color:#eef4f6!important}
+html[data-theme="dark"] body .text-white,html[data-theme="dark"] body #page-words h2,html[data-theme="dark"] body #page-news h2,html[data-theme="dark"] body #page-shop h2,html[data-theme="dark"] body #page-words h1,html[data-theme="dark"] body #page-news h1,html[data-theme="dark"] body #page-shop h1{color:#eef4f6!important}
 html[data-theme="dark"] body .text-gray-900,html[data-theme="dark"] body .text-gray-800,html[data-theme="dark"] body .text-gray-700,html[data-theme="dark"] body .text-gray-600,html[data-theme="dark"] body .text-gray-100,html[data-theme="dark"] body .text-gray-200,html[data-theme="dark"] body .text-gray-300{color:#c9d6db!important}
 html[data-theme="dark"] body .text-gray-400,html[data-theme="dark"] body .text-gray-500{color:#93a4ab!important}
 html[data-theme="dark"] body .text-amber-500,html[data-theme="dark"] body .text-amber-600,html[data-theme="dark"] body .text-amber-700,html[data-theme="dark"] body .text-amber-400,html[data-theme="dark"] body .news-share{color:#5ccbdd!important}
@@ -475,6 +474,24 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
 .promo-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 .promo-close svg{width:15px;height:15px}
 @keyframes promoIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+/* 觸控流暢度：移除高成本效果 */
+@media (hover:none),(max-width:767px){
+  .bottom-tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+  html[data-theme="dark"] .bottom-tabs{background:#111c21!important}
+}
+@media (hover:none){
+  html{scroll-behavior:auto!important}
+  .fx-card:hover{transform:none!important;box-shadow:none!important}
+  .fx-img:hover img{transform:none!important}
+  a,button,[role="button"],input,select,textarea,label{touch-action:manipulation}
+}
+
+/* 對比度修正 */
+body #shop-top-currency-selector{color:#092847!important}
+html[data-theme="dark"] body #shop-top-currency-selector{color:#5ccbdd!important}
+html[data-theme="dark"] body .bg-amber-700,html[data-theme="dark"] body .bg-amber-600,html[data-theme="dark"] body .btn-buy{background:#0e6f80!important;color:#fff!important}
+html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] body .hover\:bg-amber-500:hover,html[data-theme="dark"] body .btn-buy:hover{background:#0b5f6e!important}
 
 /* 同意橫額 */
 .consent-banner{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 20px;background:#fff;color:#26383d;border:1px solid #d9e2e2;border-radius:14px;box-shadow:0 18px 50px -12px rgba(9,40,71,.35);font-size:.85rem;line-height:1.6;animation:bannerIn .5s cubic-bezier(.22,1,.36,1) both}
@@ -714,7 +731,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
 
   <!-- ==================== 2. 鍵鋒的話 TAB ==================== -->
   <div id="page-words" class="tab-page hidden max-w-4xl mx-auto px-6 py-16">
-    <h2 id="editable-words-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_words">鍵鋒的話</h2>
+    <h1 id="editable-words-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_words">鍵鋒的話</h1>
     <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 space-y-6 text-gray-300 leading-relaxed scroll-fade fx-card">
       <p id="editable-words-1" class="text-lg editable-element" data-i18n="words_p1">歡迎來到我的官方網站！作為一個堅定維護獨立思考、追求自由與民主社會發展的人，我希望能透過這個平台，與所有志同道合的朋友分享我的核心理念、生活點滴以及對社會時事的深度觀察。</p>
       <blockquote id="editable-words-quote" class="border-l-4 border-amber-600 pl-4 text-white italic editable-element" data-i18n="quote_churchill_zh">“要提升價值就要改變；要達到完美就得經常改變。”</blockquote>
@@ -733,7 +750,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
 
   <!-- ==================== 3. 最新消息 TAB ==================== -->
   <div id="page-news" class="tab-page hidden max-w-4xl mx-auto px-6 py-16">
-    <h2 id="editable-news-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_news">最新消息</h2>
+    <h1 id="editable-news-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_news">最新消息</h1>
     <div class="news-tools"><input type="search" id="news-search" autocomplete="off" placeholder="搜尋消息" data-i18n-ph="ph_news_search" aria-label="搜尋消息 / Search news"></div>
       <div id="news-container" class="space-y-8">
       <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-3">
@@ -774,7 +791,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     
     <!-- 商城頁面頂部：標題與左上角全域貨幣選擇器 -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12 border-b border-gray-800 pb-6 scroll-fade">
-      <h2 id="editable-main-shop-title" class="text-3xl font-bold text-amber-500 editable-element" data-i18n="shop_title">官方商城</h2>
+      <h1 id="editable-main-shop-title" class="text-3xl font-bold text-amber-500 editable-element" data-i18n="shop_title">官方商城</h1>
       
       <!-- 商城左上角直接設定幣別 -->
       <div class="flex items-center gap-3 bg-gray-900 p-3 rounded-lg border border-gray-800 shadow">
@@ -1633,16 +1650,28 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     function initMotion() {
       const bar = $('scroll-progress'), svg = document.querySelector('.ma-wave-hero svg');
       const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce && svg && svg.pauseAnimations) svg.pauseAnimations();
-      let ticking = false;
+      const coarse = window.matchMedia && matchMedia('(hover: none)').matches;
+      let heroVisible = true, scrolling = false, resumeT = null;
+      const morph = () => { if (!svg || !svg.pauseAnimations) return; if (reduce || coarse || !heroVisible || scrolling) svg.pauseAnimations(); else svg.unpauseAnimations(); };
+      if (svg && 'IntersectionObserver' in window) new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; morph(); }).observe(svg.parentElement);
+      morph();
+      let ticking = false, maxScroll = 0;
+      const measure = () => { const h = document.documentElement; maxScroll = h.scrollHeight - h.clientHeight; };
       function update() {
-        const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-        if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
-        const bt = $('back-top'); if (bt) bt.classList.toggle('show', h.scrollTop > 600);
+        const y = window.scrollY || document.documentElement.scrollTop;
+        if (bar) bar.style.transform = 'scaleX(' + (maxScroll > 0 ? Math.min(1, y / maxScroll) : 0) + ')';
+        const bt = $('back-top'); if (bt) bt.classList.toggle('show', y > 600);
         ticking = false;
       }
-      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-      update();
+      window.addEventListener('scroll', () => {
+        if (!scrolling) { scrolling = true; morph(); }
+        clearTimeout(resumeT); resumeT = setTimeout(() => { scrolling = false; morph(); }, 180);
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('resize', () => { measure(); update(); }, { passive: true });
+      window.addEventListener('load', () => { measure(); update(); });
+      if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); }).observe(document.body);
+      measure(); update();
       const intro = $('intro');
       if (intro) {
         const root = document.documentElement;
@@ -1740,9 +1769,20 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       return 'zh-HK';
     }
     let newsLimit = 5;
+    let newsSorting = false;
+    function newsDateKey(it) {
+      const el = it.querySelector('.font-mono'), t = (el ? el.textContent : it.textContent) || '';
+      let m = t.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
+      m = t.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/); if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      return 0;
+    }
+    function newsIdNum(it) { const m = (it.id || '').match(/(\d+)$/); return m ? parseInt(m[1], 10) : 0; }
     function paginateNews() {
       const c = $('news-container'); if (!c) return;
       const q = (($('news-search') || {}).value || '').trim().toLowerCase();
+      const items0 = [...c.children].filter(e => e.id && !e.classList.contains('news-skel'));
+      const sorted = items0.slice().sort((a, b) => newsDateKey(b) - newsDateKey(a) || newsIdNum(b) - newsIdNum(a));
+      if (sorted.some((e, i) => e !== items0[i])) { newsSorting = true; sorted.forEach(e => c.appendChild(e)); setTimeout(() => { newsSorting = false; }, 0); }
       let shown = 0, matched = 0;
       [...c.children].filter(e => e.id && !e.classList.contains('news-skel')).forEach(it => {
         const ok = !q || it.textContent.toLowerCase().includes(q);
@@ -1769,7 +1809,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
     function initUX3() {
       // 最新消息：搜尋 + 載入更多
       const nc = $('news-container'), ns = $('news-search');
-      if (nc) { let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(paginateNews, 60); }).observe(nc, { childList: true }); paginateNews(); }
+      if (nc) { let t; new MutationObserver(() => { if (newsSorting) return; clearTimeout(t); t = setTimeout(paginateNews, 60); }).observe(nc, { childList: true }); paginateNews(); }
       if (ns) ns.addEventListener('input', () => { newsLimit = 5; paginateNews(); });
       // 付款方式記憶
       document.querySelectorAll('.pay-option').forEach(o => { const k = payKey(o); if (!k) return; o.dataset.pay = k; o.addEventListener('click', () => lsSet('last_pay', k)); });
@@ -1823,7 +1863,7 @@ html[data-theme="dark"] .pay-guide{background:#1d2c33;border-color:#2a3b43;color
       let st; ids.forEach(id => { const e = $(id); if (!e) return; e.addEventListener('input', () => { upd(); clearTimeout(st); st = setTimeout(() => { try { const o = {}; ids.forEach(k => { if ($(k) && $(k).value) o[k] = $(k).value; }); if (Object.keys(o).length) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (_) { } }, 400); }); });
       if (msg && msg.form) msg.form.addEventListener('reset', () => { setTimeout(() => { try { localStorage.removeItem(KEY); } catch (_) { } upd(); }); });
       // PWA
-      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => { });
+      if ('serviceWorker' in navigator && location.protocol === 'https:') fetch('/sw.js', { method: 'HEAD' }).then(r => { if (r.ok) navigator.serviceWorker.register('/sw.js').catch(() => { }); }).catch(() => { });
     }
 
     // ===== 嚴在心事 彈窗（每個瀏覽階段只彈一次；未處理 Cookie 橫額時先不彈） =====
