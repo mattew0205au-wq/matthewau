@@ -937,26 +937,16 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
           </div>
           <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_show">顯示 ➔</span>
         </button>
-        <button type="button" onclick="togglePayPanel('btc-sec')" class="pay-option items-center justify-between group">
+        <a id="crypto-link-btn" href="https://nowpayments.io/payment/?iid=5507712274&source=button" target="_blank" rel="noreferrer noopener" class="pay-option items-center justify-between group">
           <div class="flex items-center gap-4">
-            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#F7931A"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></svg></span>
+            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#188799" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.500m0-8v8m2-10v2m0 8v2"/></svg></span>
             <div class="text-left">
-              <div class="font-bold text-white text-base">Bitcoin (BTC)</div>
-              <div class="text-xs text-gray-400" data-i18n="btc_sub">僅限 Bitcoin 主網</div>
+              <div class="font-bold text-white text-base" data-i18n="crypto_name">加密貨幣</div>
+              <div class="text-xs text-gray-400" data-i18n="crypto_sub">支援多種加密貨幣</div>
             </div>
           </div>
-          <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_show">顯示 ➔</span>
-        </button>
-        <button type="button" onclick="togglePayPanel('eth-sec')" class="pay-option items-center justify-between group">
-          <div class="flex items-center gap-4">
-            <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#3C3C3D"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></svg></span>
-            <div class="text-left">
-              <div class="font-bold text-white text-base">Ethereum (ETH)</div>
-              <div class="text-xs text-gray-400" data-i18n="eth_sub">僅限 Ethereum 主網</div>
-            </div>
-          </div>
-          <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_show">顯示 ➔</span>
-        </button>
+          <span class="text-amber-500 font-bold text-sm group-hover:translate-x-1 transition" data-i18n="pay_go">前往付款 ➔</span>
+        </a>
       </div>
 
       <div id="alipay-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
@@ -977,24 +967,6 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
           <button type="button" onclick="copyText('69993645',this)" class="copy-btn" data-i18n="copy">複製</button>
         </div>
         <p class="text-xs text-gray-400" data-i18n="fps_note">轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。</p>
-      </div>
-      <div id="btc-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
-        <h4 class="font-bold text-white" data-i18n="btc_title">使用 Bitcoin 付款</h4>
-        <div class="bg-white p-3 rounded-xl inline-block shadow-lg"><img src="btc.png" alt="Bitcoin address QR code" width="176" height="176" class="w-44 h-44 mx-auto object-contain" loading="lazy"></div>
-        <div class="pay-info-box text-left">
-          <div class="pay-info-label text-xs mb-1" data-i18n="addr_label">收款地址：</div>
-          <div class="flex items-center gap-2"><code class="text-xs text-white break-all select-all flex-1">bc1qnn6gjs67755v5zeu8mhgn5pphlrw37kvejlrfp</code><button type="button" onclick="copyText('bc1qnn6gjs67755v5zeu8mhgn5pphlrw37kvejlrfp',this)" class="copy-btn" data-i18n="copy">複製</button></div>
-        </div>
-        <p class="text-xs text-gray-400" data-i18n="crypto_note">金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。</p>
-      </div>
-      <div id="eth-sec" class="hidden mt-6 pt-6 border-t border-gray-800 text-center space-y-3">
-        <h4 class="font-bold text-white" data-i18n="eth_title">使用 Ethereum 付款</h4>
-        <div class="bg-white p-3 rounded-xl inline-block shadow-lg"><img src="eth.png" alt="Ethereum address QR code" width="176" height="176" class="w-44 h-44 mx-auto object-contain" loading="lazy"></div>
-        <div class="pay-info-box text-left">
-          <div class="pay-info-label text-xs mb-1" data-i18n="addr_label">收款地址：</div>
-          <div class="flex items-center gap-2"><code class="text-xs text-white break-all select-all flex-1">0x02386a2d9475cC2e035C6cF3502A3e7b882C00c5</code><button type="button" onclick="copyText('0x02386a2d9475cC2e035C6cF3502A3e7b882C00c5',this)" class="copy-btn" data-i18n="copy">複製</button></div>
-        </div>
-        <p class="text-xs text-gray-400" data-i18n="crypto_note">金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。</p>
       </div>
       <div class="pay-guide">
         <div class="font-bold text-sm mb-2" data-i18n="guide_title">付款後怎樣做？</div>
@@ -1338,6 +1310,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       return [locale, pack];
     }));
     Object.entries(extraLanguagePacks).forEach(([lang, pack]) => { i18nData[lang] = pack; });
+    Object.entries({'zh-HK':'加密貨幣',en:'Cryptocurrency','zh-CN':'加密货币',ja:'暗号資産',ko:'암호화폐',fr:'Cryptomonnaie',es:'Criptomoneda',pt:'Criptomoeda',ar:'العملات الرقمية'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_name = v; });
+    Object.entries({'zh-HK':'支援多種加密貨幣',en:'Many cryptocurrencies supported','zh-CN':'支持多种加密货币',ja:'複数の暗号資産に対応',ko:'다양한 암호화폐 지원',fr:'Plusieurs cryptomonnaies acceptées',es:'Varias criptomonedas admitidas',pt:'Várias criptomoedas aceitas',ar:'ندعم عدة عملات رقمية'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_sub = v; });
     // Localized PayPal payment label (including card payments).
     const paypalLabels = {
       'zh-HK': 'PayPal／信用卡',
@@ -1964,6 +1938,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     function newsShowMore() { newsLimit += 5; paginateNews(); }
     function payKey(el) {
       if (el.id === 'paypal-link-btn') return 'paypal';
+      if (el.id === 'crypto-link-btn') return 'crypto';
       const m = (el.getAttribute('onclick') || '').match(/togglePayPanel\('([\w-]+)'\)/); return m ? m[1] : null;
     }
     function markLastPay() {
@@ -2222,7 +2197,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       currentGlobalAmountHKD = amountHKD;
       currentItemName = (i18nData[currentLang][titleKey] || i18nData['zh-HK'][titleKey] || 'Matthew Au');
       currentOrderRef = newOrderRef();
-      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (e) e.classList.add('hidden'); });
+      ['alipay-sec', 'fps-sec'].forEach(x => { const e = $(x); if (e) e.classList.add('hidden'); });
       markLastPay();
       updatePaymentDisplay();
       openModal('payment-modal');
@@ -2247,7 +2222,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       $('paypal-link-btn').href = 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
     }
     function togglePayPanel(id) {
-      ['alipay-sec', 'fps-sec', 'btc-sec', 'eth-sec'].forEach(x => { const e = $(x); if (!e) return; if (x === id) e.classList.toggle('hidden'); else e.classList.add('hidden'); });
+      ['alipay-sec', 'fps-sec'].forEach(x => { const e = $(x); if (!e) return; if (x === id) e.classList.toggle('hidden'); else e.classList.add('hidden'); });
       const t = $(id); if (t && !t.classList.contains('hidden')) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function toggleAlipay() { togglePayPanel('alipay-sec'); }
