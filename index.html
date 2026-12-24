@@ -2122,7 +2122,14 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     async function detectUserCurrencyByIP() {
       const j = await getIpInfo();
       if (!j || currencyChosenByUser) return;
-      const map = { HK: 'HKD', CN: 'CNY', TW: 'TWD', GB: 'GBP', US: 'USD', JP: 'JPY', KR: 'KRW', SG: 'SGD', AU: 'AUD', NZ: 'AUD', CA: 'CAD', CH: 'CHF', TH: 'THB', MY: 'MYR', PH: 'PHP', IN: 'INR', FR: 'EUR', DE: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', IE: 'EUR', FI: 'EUR', GR: 'EUR' };
+      const map = {
+        HK:'HKD',MO:'HKD',CN:'CNY',TW:'TWD',GB:'GBP',US:'USD',JP:'JPY',KR:'KRW',SG:'SGD',AU:'AUD',NZ:'NZD',CA:'CAD',CH:'CHF',
+        TH:'THB',MY:'MYR',PH:'PHP',IN:'INR',ID:'IDR',VN:'VND',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',
+        AE:'AED',SA:'SAR',QA:'QAR',KW:'KWD',BH:'BHD',OM:'OMR',JO:'JOD',EG:'EGP',IL:'ILS',TR:'TRY',
+        BR:'BRL',MX:'MXN',AR:'ARS',CL:'CLP',CO:'COP',PE:'PEN',ZA:'ZAR',NG:'NGN',KE:'KES',GH:'GHS',
+        PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',BG:'BGN',SE:'SEK',NO:'NOK',DK:'DKK',IS:'ISK',
+        FR:'EUR',DE:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',PT:'EUR',IE:'EUR',FI:'EUR',GR:'EUR'
+      };
       const cc = j.country_code;
       const cur = map[cc] || 'USD';
       updateShopCurrencySetting(cur, false);
