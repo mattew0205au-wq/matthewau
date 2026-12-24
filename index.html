@@ -835,7 +835,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       <div class="flex items-center gap-3 bg-gray-900 p-3 rounded-lg border border-gray-800 shadow">
         <span class="text-xs text-gray-400 font-medium editable-element ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</span>
         <div class="currency-picker" id="shop-top-currency-selector" data-currency-picker>
-          <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('shop-top-currency-selector')"><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
+          <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('shop-top-currency-selector')"><span data-currency-flag></span><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
           <div class="currency-picker-menu hidden" role="listbox" aria-label="Select currency" data-currency-options></div>
         </div>
       </div>
@@ -1407,7 +1407,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     function renderLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p.querySelector('[data-language-options]');if(!m||m.dataset.ready)return;m.innerHTML=LANGUAGE_OPTIONS.map(([c,n,f])=>'<button type="button" class="currency-picker-option" role="option" data-lang="'+c+'" onclick="selectSiteLanguage(\''+c+'\')">'+langFlag(f)+'<span>'+n+'</span></button>').join('');m.dataset.ready='1';});syncLanguagePickers();}
     function syncLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const o=LANGUAGE_OPTIONS.find(x=>x[0]===currentLang)||LANGUAGE_OPTIONS[0],f=p.querySelector('[data-language-flag]'),n=p.querySelector('[data-language-label]');if(f)f.innerHTML=langFlag(o[2]);if(n)n.textContent=o[1];const m=p._languageMenu||p.querySelector('[data-language-options]');if(m)m.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===currentLang)));});}
     function toggleLanguagePicker(id){const p=$(id),m=p&&p.querySelector('[data-language-options]'),b=p&&p.querySelector('button[aria-haspopup="listbox"]');if(!p||!m||!b)return;document.querySelectorAll('[data-language-picker]').forEach(q=>{const x=q._languageMenu||q.querySelector('[data-language-options]');if(x){x.classList.add('hidden');if(x.parentElement!==q)q.appendChild(x);}const t=q.querySelector('button[aria-haspopup="listbox"]');if(t)t.setAttribute('aria-expanded','false');});if(!m.classList.contains('hidden'))return;p._languageMenu=m;document.body.appendChild(m);m.classList.remove('hidden');m.style.cssText='position:fixed!important;z-index:2147483647!important;background:#fff!important;opacity:1!important;pointer-events:auto!important;';const r=b.getBoundingClientRect(),w=Math.max(170,r.width),h=Math.min(300,innerHeight-24);m.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';m.style.width=w+'px';m.style.maxHeight=h+'px';m.style.top=Math.min(innerHeight-h-12,r.bottom+6)+'px';b.setAttribute('aria-expanded','true');}
-    function selectSiteLanguage(c){changeLanguage(c);}
+    document.addEventListener('click',e=>{if(e.target.closest('[data-language-picker]')||e.target.closest('[data-language-options]'))return;document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p._languageMenu||p.querySelector('[data-language-options]');if(m){m.classList.add('hidden');if(m.parentElement!==p)p.appendChild(m);m.removeAttribute('style');}const b=p.querySelector('button[aria-haspopup="listbox"]');if(b)b.setAttribute('aria-expanded','false');});});
+    function selectSiteLanguage(c){document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p._languageMenu||p.querySelector('[data-language-options]');if(m){m.classList.add('hidden');if(m.parentElement!==p)p.appendChild(m);m.removeAttribute('style');}const b=p.querySelector('button[aria-haspopup="listbox"]');if(b)b.setAttribute('aria-expanded','false');});changeLanguage(c);}
     function changeLanguage(lang, persist = true) {
       if (isEditMode) {
         alert('請先儲存並關閉編輯模式，再切換語言。');
@@ -2093,6 +2094,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       document.querySelectorAll('[data-currency-picker]').forEach(picker => {
         const code = picker.querySelector('[data-currency-code]');
         if (code) code.textContent = selectedCurrency;
+        const flag=picker.querySelector('[data-currency-flag]');
+        if(flag) flag.innerHTML=currencyFlagMarkup(CURRENCY_FLAG_COUNTRIES[selectedCurrency] ? selectedCurrency : 'HKD');
         const menu = picker._currencyMenu || picker.querySelector('[data-currency-options]');
         if (menu) menu.querySelectorAll('[data-code]').forEach(option => option.setAttribute('aria-selected', String(option.dataset.code === selectedCurrency)));
       });
