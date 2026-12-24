@@ -302,7 +302,9 @@
  
     .currency-picker{position:relative;display:inline-block;min-width:88px;font-size:12px;z-index:30}
     .currency-picker-trigger{display:flex;align-items:center;gap:7px;width:100%;min-height:34px;padding:6px 9px;background:#fff!important;color:#172b3a!important;border:1px solid #cbd5e1!important;border-radius:7px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.06)}
-    .currency-flag{font-size:15px;line-height:1}
+    html[dir="rtl"] body{direction:rtl}
+    html[dir="rtl"] .currency-picker-menu{right:auto;left:0}
+    html[dir="rtl"] .currency-picker-option{text-align:right}
     .currency-chevron{margin-left:auto;color:#64748b}
     .currency-picker-menu{position:absolute;top:calc(100% + 5px);right:0;min-width:150px;max-height:260px;overflow-y:auto;background:#fff;color:#172b3a;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.16);padding:4px;z-index:100}
     .currency-picker-option{display:flex;align-items:center;gap:9px;width:100%;padding:8px 9px;border:0;border-radius:5px;background:#fff;color:#172b3a;text-align:left;font-size:12px;font-weight:700;cursor:pointer}
@@ -595,6 +597,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
           <option value="fr">Français</option>
           <option value="es">Español</option>
           <option value="pt">Português</option>
+          <option value="ar">العربية</option>
         </select>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="深色模式 / Dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg><svg class="ic-sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></button>
       </div>
@@ -610,6 +613,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
           <option value="fr">FR</option>
           <option value="es">ES</option>
           <option value="pt">PT</option>
+          <option value="ar">AR</option>
         </select>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="深色模式 / Dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg><svg class="ic-sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></button>
         <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-800 text-xl p-2 rounded cursor-pointer">
@@ -849,7 +853,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       <div class="flex items-center gap-3 bg-gray-900 p-3 rounded-lg border border-gray-800 shadow">
         <span class="text-xs text-gray-400 font-medium editable-element ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</span>
         <div class="currency-picker" id="shop-top-currency-selector" data-currency-picker>
-          <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('shop-top-currency-selector')"><span class="currency-flag" data-currency-flag>🇭🇰</span><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
+          <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('shop-top-currency-selector')"><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
           <div class="currency-picker-menu hidden" role="listbox" aria-label="Select currency" data-currency-options></div>
         </div>
       </div>
@@ -905,7 +909,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       <div class="mb-4 flex items-center justify-between pay-info-box">
         <label for="modal-currency-selector" class="pay-info-label ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</label>
         <div class="currency-picker" id="modal-currency-selector" data-currency-picker>
-          <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('modal-currency-selector')"><span class="currency-flag" data-currency-flag>🇭🇰</span><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
+          <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('modal-currency-selector')"><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
           <div class="currency-picker-menu hidden" role="listbox" aria-label="Select currency" data-currency-options></div>
         </div>
       </div>
@@ -1352,6 +1356,62 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     }));
     Object.entries(extraLanguagePacks).forEach(([lang, pack]) => { i18nData[lang] = pack; });
 
+    // Arabic interface pack. Unlisted legacy strings retain their English source text.
+    i18nData.ar = {
+      ...i18nData.en,
+      nav_home:"الرئيسية",nav_words:"المقالات",nav_news:"الأخبار",nav_shop:"المتجر",
+      marquee_text:"مرحباً بكم",
+      quote_churchill_zh:"«التحسن يعني التغيير، والوصول إلى الكمال يتطلب التغيير باستمرار.»",
+      quote_churchill_author:"—— ونستون تشرشل",
+      about_me:"نبذة عني",hobby_title_1:"هوايتي: كرة القدم",
+      hobby_football_desc:"كرة القدم أكثر من مجرد رياضة؛ فهي تختبر العمل الجماعي والخطط والمثابرة. وتساعدني كل مشاركة في الملعب على تطوير الرؤية والإصرار.",
+      hobby_title_2:"هوايتي: الحاسوب وتقنية المعلومات",
+      hobby_computer_desc:"أهتم بتقنيات الحاسوب والأجهزة وتطوير البرمجيات. تتيح لي التكنولوجيا توسيع آفاق الإبداع وتنمية التفكير المنطقي.",
+      political_view_title:"آرائي السياسية",political_view_desc:"أؤيد الديمقراطية والمجتمع الحر وأعارض الأنظمة الاستبدادية.",
+      reviews_title:"آراء الآخرين",anon_user:"مجهول",
+      review1_text:"«إنه رائع في كل شيء!»",review1_author:"مجهول - 2 نوفمبر 2023",
+      review2_text:"«أفضل لاعب كرة قدم شاهدته!»",review2_author:"مجهول - 6 يوليو 2023",
+      quote_napoleon_zh:"من يؤمن بالنصر لا يقول أبداً «مستحيل».",
+      contact_title:"اتصل بي",contact_sub:"يسعدني تواصلكم معي.",
+      ph_name:"الاسم",ph_email:"البريد الإلكتروني*",ph_msg:"الرسالة",btn_send:"إرسال",
+      words_p1:"مرحباً بكم في موقعي الرسمي. أؤمن بالتفكير المستقل والحرية والديمقراطية، وأشارك هنا أفكاري وتجربتي ووجهات نظري حول المجتمع.",
+      words_p2:"سواء كنت ألعب كرة القدم أو أستكشف إمكانات التكنولوجيا والحاسوب، أتعامل مع كل شيء بشغف ومثابرة. وأؤمن بأهمية التطور المستمر والتكيف مع التغيير.",
+      words_p3:"شكراً لكل من قدّم لي الدعم والتشجيع. سأواصل نشر آخر المستجدات عبر هذا الموقع.",
+      signature_name:"Matthew Au",
+      news_1:"أرحب بزيارة رئيس الولايات المتحدة إلى الصين وبالتعاون مع الجانب الصيني.",
+      news_3:"أغنيتي الأصلية «嚴在心事» متاحة الآن. استمعوا إليها عبر منصات الموسيقى.",
+      listen_spotify:"استمع عبر Spotify",promo_kicker:"أغنية أصلية",
+      promo_text:"أغنيتي الأصلية «嚴在心事» متاحة الآن عبر منصات الموسيقى.",promo_later:"لاحقاً",
+      news_2_body:"في نحو الساعة الثانية صباحاً يوم 27، تعرّض حسابي الرسمي على وسائل التواصل الاجتماعي (@mattew0205_au) للاختراق. ونُشرت صور مرتبطة بالاحتيال المالي. وقد أدرس اتخاذ الإجراءات القانونية أو إبلاغ الشرطة.",
+      news_2_sub:"أدين بشدة الاستيلاء على حسابات الآخرين والاحتيال المالي، وأطالب بوقف هذه التصرفات فوراً وتقديم التعويض.",
+      shop_title:"المتجر الرسمي",prod1_title:"تدريب كرة قدم فردي مع Matthew Au",btn_buy_now:"الشروط والدفع",
+      prod2_title:"قدّم لي الدعم المعنوي",prod2_desc:"شكراً لكم على الرعاية والدعم. تشجيعكم يمنحني الدافع لمواصلة الإبداع والتقدم.",
+      prod2_input_label:"أدخل مبلغ الدعم:",btn_support:"تقديم الدعم",
+      label_select_currency:"عملة الدفع:",opt_hkd:"HKD (دولار هونغ كونغ)",opt_usd:"USD (دولار أمريكي)",
+      opt_cny:"CNY (يوان صيني)",opt_eur:"EUR (يورو)",opt_twd:"TWD (دولار تايواني)",
+      privacy_policy:"سياسة الخصوصية",
+      cookie_text:"يستخدم هذا الموقع ملفات تعريف الارتباط وتقنيات مشابهة للتحليلات والإعلانات. اختر «قبول» للموافقة، ويمكنك تغيير اختيارك من إعدادات ملفات تعريف الارتباط في أسفل الصفحة. التفاصيل:",
+      cookie_accept:"قبول",cookie_reject:"رفض",cookie_settings:"إعدادات ملفات تعريف الارتباط",terms_of_use:"شروط الاستخدام",
+      pay_title:"اختر طريقة الدفع",pay_amount:"المبلغ المستحق:",pay_order_ref:"رقم الطلب:",pay_terms_prefix:"يعني الدفع موافقتك على",pay_receiver:"المستفيد:",pay_go:"المتابعة إلى الدفع",
+      alipay_name:"AlipayHK",alipay_sub:"امسح رمز QR للتحويل",alipay_show:"إظهار رمز QR",alipay_scan_title:"امسح الرمز باستخدام تطبيق AlipayHK",
+      alipay_amount_label:"مبلغ التحويل (HKD):",alipay_note:"بعد التحويل، احتفظ بصورة إثبات الدفع وأرسلها إلينا بالبريد الإلكتروني مع رقم الطلب.",
+      pay_show:"إظهار",fps_name:"FPS (هونغ كونغ)",fps_sub:"التحويل باستخدام FPS ID",fps_title:"الدفع عبر FPS",fps_id_label:"معرّف FPS:",
+      fps_note:"أضف رقم الطلب في ملاحظات التحويل، واحتفظ بإثبات الدفع ثم أرسل إلينا إشعاراً بالبريد الإلكتروني.",
+      btc_sub:"شبكة Bitcoin الرئيسية فقط",eth_sub:"شبكة Ethereum الرئيسية فقط",btc_title:"الدفع باستخدام Bitcoin",eth_title:"الدفع باستخدام Ethereum",
+      addr_label:"عنوان الاستلام:",crypto_note:"يُحدد المبلغ وفق سعر الصرف يوم التحويل. يرجى التأكيد عبر البريد الإلكتروني مسبقاً. استخدم الشبكة المطابقة فقط؛ فالتحويل عبر شبكة خاطئة لا يمكن استرداده. بعد التحويل، أرسل رقم المعاملة (TxID) ورقم الطلب.",
+      copy:"نسخ",copied:"تم النسخ",share:"مشاركة",ph_news_search:"ابحث في الأخبار",news_more:"عرض المزيد",news_none:"لا توجد أخبار مطابقة",
+      guide_title:"ماذا تفعل بعد الدفع؟",guide_1:"احتفظ بإثبات الدفع (وبالنسبة للعملات الرقمية احتفظ برقم المعاملة TxID).",
+      guide_2:"أرسل الإثبات مع رقم الطلب إلى info@matthewau.cc.cd عبر البريد الإلكتروني.",
+      guide_3:"سنرد عبر البريد الإلكتروني بعد التحقق.",last_used:"المستخدم مؤخراً",
+      alipay_qr_missing:"تعذر تحميل رمز QR. يرجى استخدام PayPal أو التواصل معنا عبر البريد الإلكتروني.",
+      footer_rights:"جميع الحقوق محفوظة",admin_login:"دخول المسؤول",ph_amount:"المبلغ المخصص",
+      quote_napoleon_author:"—— نابليون بونابرت",contact_ok:"تم إرسال رسالتك بنجاح!",
+      contact_fail:"تعذر الإرسال. يرجى المحاولة لاحقاً أو التواصل معنا مباشرة عبر البريد الإلكتروني.",
+      contact_wait:"يرجى الانتظار قليلاً قبل إعادة الإرسال.",
+      contact_invalid:"يرجى إدخال اسم وبريد إلكتروني ورسالة صحيحة.",
+      amount_invalid:"يرجى إدخال مبلغ صحيح (من 1 إلى 1,000,000)."
+    };
+
     let currentLang = 'zh-HK';
     let isEditMode = false;
     const originalTexts = {};
@@ -1370,6 +1430,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       currentLang = lang;
       if (persist) lsSet('user_preferred_lang', lang);
       document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       const t = i18nData[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
@@ -1835,6 +1896,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       if (n.startsWith('fr')) return 'fr';
       if (n.startsWith('es')) return 'es';
       if (n.startsWith('pt')) return 'pt';
+      if (n.startsWith('ar')) return 'ar';
       if (n.startsWith('en')) return 'en';
       return 'en';
     }
@@ -1842,6 +1904,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const cc = (countryCode || '').toUpperCase();
       if (['AR','BO','CL','CO','CR','CU','DO','EC','SV','GQ','GT','HN','MX','NI','PA','PY','PE','PR','ES','UY','VE'].includes(cc)) return 'es';
       if (['BR','PT','AO','MZ','CV','GW','ST','TL'].includes(cc)) return 'pt';
+      if (['SA','AE','QA','KW','BH','OM','JO','EG','IQ','LB','SY','YE','PS','MA','DZ','TN','LY','SD'].includes(cc)) return 'ar';
       if (cc === 'JP') return 'ja';
       if (cc === 'KR') return 'ko';
       if (['FR','BE','CH','LU','MC','SN','CI','CM','CD','MG','ML','NE','BF','TG','BJ','GA','GN','DJ','CF','CG','HT'].includes(cc)) return 'fr';
@@ -1861,7 +1924,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
         if (/^zh-(cn|sg|hans)/.test(tag)) { chosen = 'zh-CN'; break; }
         if (tag.startsWith('zh')) { chosen = 'zh-HK'; break; }
         const base = tag.split('-')[0];
-        if (['en','ja','ko','fr','es','pt'].includes(base)) { chosen = base; break; }
+        if (['en','ja','ko','fr','es','pt','ar'].includes(base)) { chosen = base; break; }
       }
       if (chosen) { changeLanguage(chosen); return; }
       changeLanguage('en', false);
@@ -1993,7 +2056,14 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 
     // ===== 商城：幣別與付款 =====
     // Indicative conversion rates based on HKD, including the existing service margin.
-    const RATES = { HKD: 1, USD: 1 / 7.82 * 1.15, CNY: 0.936 * 1.15, EUR: 0.118 * 1.15, GBP: 0.1 * 1.15, TWD: 4.139 * 1.15, JPY: 19.1 * 1.15, KRW: 181 * 1.15, SGD: 0.173 * 1.15, AUD: 0.191 * 1.15, CAD: 0.176 * 1.15, CHF: 0.112 * 1.15, THB: 4.45 * 1.15, MYR: 0.59 * 1.15, PHP: 7.3 * 1.15, INR: 10.7 * 1.15, NZD: 0.211 * 1.15 };
+    const RATES = {
+      // Indicative HKD conversion factors; all non-HKD rates include the existing 15% service margin.
+      HKD:1, USD:1/7.82*1.15, CNY:0.936*1.15, EUR:0.118*1.15, GBP:0.1*1.15, TWD:4.139*1.15, JPY:19.1*1.15, KRW:181*1.15, SGD:0.173*1.15, AUD:0.191*1.15, CAD:0.176*1.15, CHF:0.112*1.15, THB:4.45*1.15, MYR:0.59*1.15, PHP:7.3*1.15, INR:10.7*1.15, NZD:0.211*1.15,
+      AED:0.471*1.15, SAR:0.481*1.15, QAR:0.466*1.15, KWD:0.0253*1.15, BHD:0.0483*1.15, OMR:0.0492*1.15, JOD:0.091*1.15, EGP:6.45*1.15, TRY:4.49*1.15, ILS:0.468*1.15, RUB:11.7*1.15, UAH:4.98*1.15,
+      PLN:0.459*1.15, CZK:2.91*1.15, HUF:45.5*1.15, RON:0.59*1.15, BGN:0.23*1.15, SEK:1.46*1.15, NOK:1.49*1.15, DKK:0.88*1.15, ISK:17.1*1.15,
+      BRL:0.70*1.15, MXN:2.58*1.15, ARS:145*1.15, CLP:117*1.15, COP:520*1.15, PEN:0.48*1.15, ZAR:2.36*1.15, NGN:205*1.15, KES:16.6*1.15, GHS:1.9*1.15,
+      IDR:2070*1.15, VND:3200*1.15, PKR:35.5*1.15, BDT:15.5*1.15, LKR:38*1.15, NPR:16.5*1.15, MMK:450*1.15, KHR:510*1.15, LAK:2800*1.15, MNT:450*1.15
+    };
     const PRODUCT1_HKD = 5000;
     let selectedCurrency = 'HKD', currencyChosenByUser = false;
     let currentGlobalAmountHKD = PRODUCT1_HKD, currentItemName = '', currentOrderRef = '';
@@ -2002,21 +2072,19 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const wholeAmount = Math.round(Number(amt) || 0);
       return (cur === 'HKD' ? 'HK$ ' : cur + ' ') + wholeAmount.toLocaleString('en-US', { maximumFractionDigits: 0 });
     }
-    const CURRENCY_FLAGS = { HKD:'🇭🇰', USD:'🇺🇸', CNY:'🇨🇳', EUR:'🇪🇺', TWD:'🇹🇼', GBP:'🇬🇧', JPY:'🇯🇵', KRW:'🇰🇷', SGD:'🇸🇬', AUD:'🇦🇺', CAD:'🇨🇦', CHF:'🇨🇭', THB:'🇹🇭', MYR:'🇲🇾', PHP:'🇵🇭', INR:'🇮🇳', NZD:'🇳🇿' };
+    // Currency selectors intentionally show ISO codes only: no flag or emoji symbols.
     function renderCurrencyPickers() {
       document.querySelectorAll('[data-currency-picker]').forEach(picker => {
         const menu = picker.querySelector('[data-currency-options]');
         if (!menu || menu.dataset.ready) return;
-        menu.innerHTML = Object.keys(RATES).map(code => `<button type="button" class="currency-picker-option" role="option" data-code="${code}" aria-selected="${code===selectedCurrency}" onclick="userSelectCurrency('${code}')"><span class="currency-flag">${CURRENCY_FLAGS[code] || '🌐'}</span><span>${code}</span></button>`).join('');
+        menu.innerHTML = Object.keys(RATES).sort().map(code => `<button type="button" class="currency-picker-option" role="option" data-code="${code}" aria-selected="${code===selectedCurrency}" onclick="userSelectCurrency('${code}')"><span>${code}</span></button>`).join('');
         menu.dataset.ready = '1';
       });
       syncCurrencyPickers();
     }
     function syncCurrencyPickers() {
       document.querySelectorAll('[data-currency-picker]').forEach(picker => {
-        const flag = picker.querySelector('[data-currency-flag]');
         const code = picker.querySelector('[data-currency-code]');
-        if (flag) flag.textContent = CURRENCY_FLAGS[selectedCurrency] || '🌐';
         if (code) code.textContent = selectedCurrency;
         picker.querySelectorAll('[data-code]').forEach(option => option.setAttribute('aria-selected', String(option.dataset.code === selectedCurrency)));
       });
