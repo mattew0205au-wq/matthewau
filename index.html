@@ -2218,7 +2218,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       closeCurrencyPickers();
     }
     function updateShopCurrencySetting(currency, convertInput) {
-      if (!RATES[currency]) currency = 'HKD';
+      if (!RATES[currency] || NON_STANDARD_CURRENCIES.has(currency)) currency = 'HKD';
       const prev = selectedCurrency;
       selectedCurrency = currency;
       syncCurrencyPickers();
@@ -2296,7 +2296,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const h = location.hash.slice(1);
       const startTab = TABS.includes(h) ? h : 'home';
       showTab(startTab, true);
-      { const sc = lsGet('last_currency'); if (sc && RATES[sc]) { currencyChosenByUser = true; selectedCurrency = sc; } }
+      { const sc = lsGet('last_currency'); if (sc && RATES[sc] && !NON_STANDARD_CURRENCIES.has(sc)) { currencyChosenByUser = true; selectedCurrency = sc; } }
       renderCurrencyPickers();
       renderLanguagePickers();
       updateShopCurrencySetting(selectedCurrency, false);
