@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8">
@@ -561,8 +561,22 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 
 .skip-link{position:fixed;left:12px;top:-60px;z-index:200;background:#092847;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;transition:top .2s}.skip-link:focus{top:12px}
 :focus-visible{outline:2px solid #188799;outline-offset:3px}
+@media (max-width:767px){
+  .consent-banner{bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:12px 14px;font-size:.78rem}
+  .currency-picker-option small{opacity:.7}
+  .currency-picker-menu:has([data-code]){top:auto!important;left:12px!important;right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:none!important;max-height:55vh!important}
+  .currency-picker-option{min-height:44px}
+  .currency-search{font-size:16px}
+}
+@media (max-width:480px){
+  .ma-brand span{display:none}
+  .pay-option>span:last-child{font-size:0;flex:0 0 auto}
+  .pay-option>span:last-child::after{content:"➔";font-size:1rem}
+}
 </style>
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+@media (prefers-reduced-motion:no-preference){.pay-option:active,.bottom-tab:active svg,</style>
 </head>
 <body class="antialiased">
   <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -869,7 +883,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
             <label for="custom-amount-input" id="editable-prod2-label" class="block text-xs text-amber-500 font-bold mb-2 editable-element" data-i18n="prod2_input_label">請輸入自由贊助金額：</label>
             <div class="flex items-center gap-2 max-w-xs">
               <span id="currency-symbol-label" class="text-xl font-bold text-amber-500">HKD</span>
-              <input type="number" id="custom-amount-input" min="1" max="1000000" step="1" inputmode="decimal" data-i18n-ph="ph_amount" placeholder="自定義金額" value="100" class="w-full p-2.5 bg-gray-800 border border-gray-700 text-white rounded font-bold focus:border-amber-500 focus:outline-none">
+              <input type="number" id="custom-amount-input" inputmode="decimal" data-i18n-ph="ph_amount" placeholder="自定義金額" value="100" class="w-full p-2.5 bg-gray-800 border border-gray-700 text-white rounded font-bold focus:border-amber-500 focus:outline-none" step="any" min="0">
             </div>
           </div>
 
@@ -906,6 +920,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
+        <div id="paypal-cur-note" class="text-xs text-gray-400" hidden></div>
         <a id="paypal-link-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=jxpan4841@gmail.com&currency_code=HKD&amount=5000" target="_blank" rel="noopener noreferrer" class="pay-option items-center justify-between group">
           <div class="flex items-center gap-4">
             <span class="pay-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#003087"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/></svg></span>
@@ -968,6 +983,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
         </div>
         <p class="text-xs text-gray-400" data-i18n="fps_note">轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。</p>
       </div>
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400" style="display:block;text-align:center;margin-top:12px">Rates By Exchange Rate API</a>
       <div class="pay-guide">
         <div class="font-bold text-sm mb-2" data-i18n="guide_title">付款後怎樣做？</div>
         <ol class="text-xs space-y-1 list-decimal pl-5">
@@ -1310,10 +1326,12 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       return [locale, pack];
     }));
     Object.entries(extraLanguagePacks).forEach(([lang, pack]) => { i18nData[lang] = pack; });
-    Object.entries({'zh-HK':'加密貨幣',en:'Cryptocurrency','zh-CN':'加密货币',ja:'暗号資産',ko:'암호화폐',fr:'Cryptomonnaie',es:'Criptomoneda',pt:'Criptomoeda',ar:'العملات الرقمية'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_name = v; });
-    Object.entries({'zh-HK':'支援多種加密貨幣',en:'Many cryptocurrencies supported','zh-CN':'支持多种加密货币',ja:'複数の暗号資産に対応',ko:'다양한 암호화폐 지원',fr:'Plusieurs cryptomonnaies acceptées',es:'Varias criptomonedas admitidas',pt:'Várias criptomoedas aceitas',ar:'ندعم عدة عملات رقمية'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_sub = v; });
+    i18nData.de = Object.assign({}, i18nData.en, {"nav_home":"Startseite","nav_words":"Artikel","nav_news":"Neuigkeiten","nav_shop":"Shop","marquee_text":"Willkommen","quote_churchill_zh":"„Sich verbessern heißt sich verändern; perfekt sein heißt sich oft verändern.“","about_me":"Über mich","hobby_title_1":"Mein Hobby: Fußball","hobby_football_desc":"Fußball ist für mich mehr als nur ein Sport; er prüft Teamgeist, Taktik und Ausdauer. Jeder Lauf auf dem Platz schärft meinen Blick und meine Entschlossenheit.","hobby_title_2":"Mein Hobby: Computer und IT","hobby_computer_desc":"Ich begeistere mich für Computertechnik, Hardware und Softwareentwicklung. Computer lassen mich grenzenlose Kreativität entdecken und fördern logisches Denken.","political_view_title":"Politische Ansichten","political_view_desc":"Für Demokratie und eine freie Gesellschaft, gegen autoritäre Regime.","reviews_title":"Bewertungen","review1_text":"„Er ist in allem großartig!“","review1_author":"Anonym - 11.2.2023","review2_text":"„Der beste Fußballer, den ich je gesehen habe!“","review2_author":"Anonym - 7.6.2023","quote_napoleon_zh":"Wer an den Sieg glaubt, sagt niemals „unmöglich“.","contact_title":"Kontakt","contact_sub":"Schreiben Sie mir gerne!","ph_name":"Name","ph_email":"E-Mail*","ph_msg":"Nachricht","btn_send":"Senden","words_p1":"Willkommen auf meiner offiziellen Website! Als jemand, der unabhängiges Denken schätzt und für Freiheit und Demokratie eintritt, möchte ich hier meine Visionen, Gedanken und Einsichten teilen.","words_p2":"Ob beim Fußball auf dem Platz oder beim Erkunden technischer Möglichkeiten am Computer: Ich gehe alles mit Leidenschaft und Beharrlichkeit an. Das Leben ist ein Marathon, bei dem ständige Anpassung entscheidend ist.","words_p3":"Danke für Ihre Unterstützung. Ich werde hier weiterhin Neues veröffentlichen. Gehen wir gemeinsam voran!","news_1":"Herzliches Willkommen dem Präsidenten der Vereinigten Staaten zu seinem Kooperationsbesuch in China.","news_3":"Mein eigener Song „嚴在心事“ ist jetzt erschienen. Auf allen großen Plattformen hören.","listen_spotify":"Auf Spotify hören","promo_kicker":"Eigener Song","promo_text":"Mein eigener Song „嚴在心事“ ist jetzt erschienen. Auf allen großen Musikplattformen hören.","promo_later":"Vielleicht später","news_2_body":"Am 27. gegen 2 Uhr morgens wurde mein offizielles Social-Media-Konto (@mattew0205_au) gehackt. Der Hacker veröffentlicht alle 2 Stunden Bilder für Finanzbetrug. Rechtliche Schritte oder eine Anzeige können folgen.","news_2_sub":"Abschließend verurteile ich Kontodiebstahl und Finanzbetrug aufs Schärfste und fordere sofortige Unterlassung und Entschädigung.","shop_title":"Offizieller Shop","prod1_title":"Matthew Au Fußball-Einzeltraining (Master)","btn_buy_now":"Jetzt kaufen","prod2_title":"Moralische Unterstützung erhalten","prod2_desc":"Danke für Ihre Förderung und Unterstützung. Ihr Zuspruch ist mein größter Antrieb, weiter Neues zu schaffen!","prod2_input_label":"Eigenen Förderbetrag eingeben:","btn_support":"Unterstützen","label_select_currency":"Zahlungswährung wählen:","privacy_policy":"Datenschutzerklärung","cookie_text":"Diese Website verwendet Cookies und ähnliche Technologien (z. B. für Analyse und Werbung). Mit „Akzeptieren“ stimmen Sie zu; über „Cookie-Einstellungen“ in der Fußzeile können Sie Ihre Wahl jederzeit ändern. Siehe unsere","cookie_accept":"Akzeptieren","cookie_reject":"Ablehnen","cookie_settings":"Cookie-Einstellungen","terms_of_use":"Nutzungsbedingungen","pay_title":"Zahlungsart wählen","pay_amount":"Zu zahlen:","pay_order_ref":"Bestellnummer: ","pay_terms_prefix":"Mit der Zahlung akzeptieren Sie die","pay_receiver":"Empfänger: ","pay_go":"Jetzt bezahlen ➔","alipay_sub":"QR-Code scannen und überweisen","alipay_show":"QR-Code anzeigen ➔","alipay_scan_title":"Mit der AlipayHK-App scannen","alipay_amount_label":"Überweisungsbetrag (HKD): ","alipay_note":"Bitte bewahren Sie nach der Überweisung einen Screenshot auf und senden Sie ihn uns mit der Bestellnummer per E-Mail.","pay_show":"Anzeigen ➔","fps_name":"FPS (Hongkong)","fps_sub":"Überweisung per FPS-ID","fps_title":"Mit FPS bezahlen","fps_id_label":"FPS-ID:","fps_note":"Geben Sie Ihre Bestellnummer im Verwendungszweck an; bewahren Sie danach den Screenshot auf und informieren Sie uns per E-Mail.","crypto_note":"Der Betrag richtet sich nach dem Kurs am Überweisungstag; bitte vorher per E-Mail bestätigen. Nur das passende Netzwerk verwenden, sonst sind die Gelder verloren. Danach bitte TxID und Bestellnummer senden.","copy":"Kopieren","copied":"Kopiert","share":"Teilen","ph_news_search":"Neuigkeiten suchen","news_more":"Mehr laden","news_none":"Keine passenden Neuigkeiten","guide_title":"Was tun nach der Zahlung?","guide_1":"Bewahren Sie den Zahlungsnachweis auf (bei Kryptowährungen die TxID).","guide_2":"Senden Sie ihn mit Ihrer Bestellnummer an info@matthewau.cc.cd.","guide_3":"Nach der Prüfung antworten wir per E-Mail.","last_used":"Zuletzt genutzt","alipay_qr_missing":"Der QR-Code konnte nicht geladen werden. Bitte nutzen Sie PayPal oder schreiben Sie uns.","footer_rights":"Alle Rechte vorbehalten","admin_login":"Admin-Anmeldung","ph_amount":"Eigener Betrag","contact_ok":"Ihre Nachricht wurde gesendet!","contact_fail":"Senden fehlgeschlagen. Bitte später erneut versuchen oder direkt eine E-Mail schreiben.","contact_wait":"Bitte warten Sie kurz, bevor Sie erneut senden.","contact_invalid":"Bitte geben Sie gültigen Namen, E-Mail und Nachricht ein.","amount_invalid":"Bitte geben Sie einen gültigen Betrag ein!","crypto_name":"Kryptowährung","crypto_sub":"Viele Kryptowährungen werden unterstützt"});
+    i18nData.hi = Object.assign({}, i18nData.en, {"nav_home":"होम","nav_words":"लेख","nav_news":"समाचार","nav_shop":"दुकान","marquee_text":"स्वागत है","quote_churchill_zh":"“सुधरने के लिए बदलना पड़ता है; परिपूर्ण होने के लिए बार-बार बदलना पड़ता है।”","about_me":"मेरे बारे में","hobby_title_1":"मेरा शौक: फ़ुटबॉल","hobby_football_desc":"मेरे लिए फ़ुटबॉल सिर्फ़ एक खेल नहीं, बल्कि टीमवर्क, रणनीति और लगन की परीक्षा है। मैदान पर हर दौड़ मेरी दृष्टि और संकल्प को निखारती है।","hobby_title_2":"मेरा शौक: कंप्यूटर और आईटी","hobby_computer_desc":"कंप्यूटर तकनीक, हार्डवेयर और सॉफ़्टवेयर विकास में मेरी गहरी रुचि है। कंप्यूटर से मैं असीम रचनात्मकता को खोजता हूँ और तार्किक सोच विकसित करता हूँ।","political_view_title":"राजनीतिक विचार","political_view_desc":"लोकतंत्र और स्वतंत्र समाज को बढ़ावा दें, और तानाशाही शासन का विरोध करें।","reviews_title":"समीक्षाएँ","review1_text":"“वह हर काम में शानदार है!”","review1_author":"गुमनाम - 11/2/2023","review2_text":"“मैंने आज तक का सबसे अच्छा फ़ुटबॉल खिलाड़ी देखा!”","review2_author":"गुमनाम - 7/6/2023","quote_napoleon_zh":"जो जीत में विश्वास रखते हैं, वे कभी “असंभव” नहीं कहते।","contact_title":"संपर्क करें","contact_sub":"बेझिझक संपर्क करें!","ph_name":"नाम","ph_email":"ईमेल*","ph_msg":"संदेश","btn_send":"भेजें","words_p1":"मेरी आधिकारिक वेबसाइट पर आपका स्वागत है! स्वतंत्र सोच को मानने और आज़ादी व लोकतंत्र का समर्थन करने वाले व्यक्ति के रूप में, मैं यहाँ अपनी दृष्टि, विचार और अनुभव साझा करना चाहता हूँ।","words_p2":"चाहे मैदान पर फ़ुटबॉल खेलना हो या कंप्यूटर से तकनीक की असीम संभावनाएँ खोजना, मैं हर काम जोश और लगन से करता हूँ। जीवन एक मैराथन है जिसमें लगातार ढलते रहना ज़रूरी है।","words_p3":"आपके सहयोग के लिए धन्यवाद। मैं यहाँ अपडेट देता रहूँगा। आइए साथ मिलकर आगे बढ़ें!","news_1":"सहयोग के लिए चीन यात्रा पर आए संयुक्त राज्य अमेरिका के राष्ट्रपति का हार्दिक स्वागत।","news_3":"मेरा मौलिक गीत “嚴在心事” अब रिलीज़ हो गया है। सभी प्रमुख प्लेटफ़ॉर्म पर सुनें।","listen_spotify":"Spotify पर सुनें","promo_kicker":"मौलिक गीत","promo_text":"मेरा मौलिक गीत “嚴在心事” अब रिलीज़ हो गया है। सभी प्रमुख संगीत प्लेटफ़ॉर्म पर सुनें।","promo_later":"बाद में","news_2_body":"27 तारीख़ को रात लगभग 2 बजे मेरा आधिकारिक सोशल मीडिया (@mattew0205_au) हैक हो गया। हैकर हर 2 घंटे में वित्तीय धोखाधड़ी की तस्वीरें पोस्ट करता है। कानूनी कार्रवाई या पुलिस रिपोर्ट की जा सकती है।","news_2_sub":"अंत में, मैं खाता चोरी और वित्तीय धोखाधड़ी की कड़ी निंदा करता हूँ और इसे तुरंत रोकने व मुआवज़े की माँग करता हूँ।","shop_title":"आधिकारिक दुकान","prod1_title":"Matthew Au मास्टर 1-ऑन-1 फ़ुटबॉल कोचिंग","btn_buy_now":"अभी खरीदें","prod2_title":"मेरा नैतिक समर्थन पाएँ","prod2_desc":"आपके प्रायोजन और सहयोग के लिए धन्यवाद। आपका प्रोत्साहन ही आगे बढ़ते रहने की मेरी सबसे बड़ी प्रेरणा है!","prod2_input_label":"अपनी प्रायोजन राशि दर्ज करें:","btn_support":"समर्थन दें","label_select_currency":"भुगतान मुद्रा चुनें:","privacy_policy":"गोपनीयता नीति","cookie_text":"यह साइट कुकीज़ और मिलती-जुलती तकनीकों (जैसे एनालिटिक्स और विज्ञापन) का उपयोग करती है। सहमति के लिए “स्वीकार करें” दबाएँ; आप फ़ुटर में “कुकी सेटिंग” से कभी भी अपनी पसंद बदल सकते हैं। देखें हमारी","cookie_accept":"स्वीकार करें","cookie_reject":"अस्वीकार करें","cookie_settings":"कुकी सेटिंग","terms_of_use":"उपयोग की शर्तें","pay_title":"भुगतान का तरीका चुनें","pay_amount":"देय राशि:","pay_order_ref":"ऑर्डर संख्या: ","pay_terms_prefix":"भुगतान करके आप सहमत होते हैं","pay_receiver":"प्राप्तकर्ता: ","pay_go":"अभी भुगतान करें ➔","alipay_sub":"ट्रांसफ़र के लिए QR कोड स्कैन करें","alipay_show":"QR कोड दिखाएँ ➔","alipay_scan_title":"AlipayHK ऐप से स्कैन करें","alipay_amount_label":"ट्रांसफ़र राशि (HKD): ","alipay_note":"ट्रांसफ़र के बाद स्क्रीनशॉट रखें और ऑर्डर संख्या के साथ हमें ईमेल करें।","pay_show":"दिखाएँ ➔","fps_name":"FPS (हांगकांग)","fps_sub":"FPS ID से ट्रांसफ़र","fps_title":"FPS से भुगतान करें","fps_id_label":"FPS ID:","fps_note":"ट्रांसफ़र टिप्पणी में ऑर्डर संख्या लिखें; फिर स्क्रीनशॉट रखें और ईमेल से सूचित करें।","crypto_note":"राशि ट्रांसफ़र के दिन की विनिमय दर पर निर्भर है; पहले ईमेल से पुष्टि करें। केवल सही नेटवर्क उपयोग करें, वरना रकम वापस नहीं मिलेगी। बाद में TxID और ऑर्डर संख्या भेजें।","copy":"कॉपी करें","copied":"कॉपी हो गया","share":"साझा करें","ph_news_search":"समाचार खोजें","news_more":"और देखें","news_none":"कोई मिलता-जुलता समाचार नहीं","guide_title":"भुगतान के बाद क्या करें?","guide_1":"भुगतान का स्क्रीनशॉट रखें (क्रिप्टो के लिए TxID रखें)।","guide_2":"इसे ऑर्डर संख्या के साथ info@matthewau.cc.cd पर ईमेल करें।","guide_3":"सत्यापन के बाद हम ईमेल से जवाब देंगे।","last_used":"पिछली बार उपयोग किया","alipay_qr_missing":"QR कोड लोड नहीं हो सका। कृपया PayPal उपयोग करें या ईमेल करें।","footer_rights":"सर्वाधिकार सुरक्षित","admin_login":"एडमिन लॉगिन","ph_amount":"अपनी राशि","contact_ok":"आपका संदेश भेज दिया गया है!","contact_fail":"भेजा नहीं जा सका। बाद में प्रयास करें या सीधे ईमेल करें।","contact_wait":"दोबारा भेजने से पहले थोड़ा रुकें।","contact_invalid":"कृपया सही नाम, ईमेल और संदेश दर्ज करें।","amount_invalid":"कृपया सही राशि दर्ज करें!","crypto_name":"क्रिप्टोकरेंसी","crypto_sub":"कई क्रिप्टोकरेंसी समर्थित"});
+    Object.entries({'zh-HK':'加密貨幣',en:'Cryptocurrency','zh-CN':'加密货币',ja:'暗号資産',ko:'암호화폐',fr:'Cryptomonnaie',es:'Criptomoneda',pt:'Criptomoeda',ar:'العملات الرقمية',de:'Kryptowährung',hi:'क्रिप्टोकरेंसी'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_name = v; });
+    Object.entries({'zh-HK':'支援多種加密貨幣',en:'Many cryptocurrencies supported','zh-CN':'支持多种加密货币',ja:'複数の暗号資産に対応',ko:'다양한 암호화폐 지원',fr:'Plusieurs cryptomonnaies acceptées',es:'Varias criptomonedas admitidas',pt:'Várias criptomoedas aceitas',ar:'ندعم عدة عملات رقمية',de:'Viele Kryptowährungen werden unterstützt',hi:'कई क्रिप्टोकरेंसी समर्थित'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_sub = v; });
     // Localized PayPal payment label (including card payments).
-    const paypalLabels = {
+    const paypalLabels = {de:'PayPal / Kredit- oder Debitkarte',hi:'PayPal / क्रेडिट या डेबिट कार्ड',
       'zh-HK': 'PayPal／信用卡',
       'en': 'PayPal / Credit or debit card',
       'zh-CN': 'PayPal／信用卡',
@@ -1392,7 +1410,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     function captureOriginalTexts() {
       document.querySelectorAll('.editable-element[id]').forEach(el => { originalTexts[el.id] = el.textContent; });
     }
-    const LANGUAGE_OPTIONS=[['zh-HK','繁體中文','hk'],['en','English','gb'],['zh-CN','简体中文','cn'],['ja','日本語','jp'],['ko','한국어','kr'],['fr','Français','fr'],['es','Español','es'],['pt','Português','pt'],['ar','العربية','sa']];
+    const LANGUAGE_OPTIONS=[['zh-HK','繁體中文','hk'],['en','English','gb'],['zh-CN','简体中文','cn'],['ja','日本語','jp'],['ko','한국어','kr'],['fr','Français','fr'],['es','Español','es'],['pt','Português','pt'],['ar','العربية','sa'],['de','Deutsch','de'],['hi','हिन्दी','in']];
     const langFlag=c=>'<img class="currency-flag-img" src="https://flagcdn.com/'+c+'.svg" alt="" aria-hidden="true">';
     function renderLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p.querySelector('[data-language-options]');if(!m||m.dataset.ready)return;m.innerHTML=LANGUAGE_OPTIONS.map(([c,n,f])=>'<button type="button" class="currency-picker-option" role="option" data-lang="'+c+'" onclick="selectSiteLanguage(\''+c+'\')">'+langFlag(f)+'<span>'+n+'</span></button>').join('');m.dataset.ready='1';});syncLanguagePickers();}
     function syncLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const o=LANGUAGE_OPTIONS.find(x=>x[0]===currentLang)||LANGUAGE_OPTIONS[0],f=p.querySelector('[data-language-flag]'),n=p.querySelector('[data-language-label]');if(f)f.innerHTML=langFlag(o[2]);if(n)n.textContent=o[1];const m=p._languageMenu||p.querySelector('[data-language-options]');if(m)m.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===currentLang)));});}
@@ -1422,6 +1440,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       syncLanguagePickers();
       applyCustomTexts(lang);
       applyMarqueeCfg();
+      refreshCurrencyMenus();
+      updateShopCurrencySetting(selectedCurrency, false);
       document.documentElement.lang = lang;
     }
 
@@ -1881,6 +1901,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     }
     function languageForCountry(countryCode) {
       const cc = (countryCode || '').toUpperCase();
+      if (['DE','AT'].includes(cc)) return 'de';
       if (['AR','BO','CL','CO','CR','CU','DO','EC','SV','GQ','GT','HN','MX','NI','PA','PY','PE','PR','ES','UY','VE'].includes(cc)) return 'es';
       if (['BR','PT','AO','MZ','CV','GW','ST','TL'].includes(cc)) return 'pt';
       if (['SA','AE','QA','KW','BH','OM','JO','EG','IQ','LB','SY','YE','PS','MA','DZ','TN','LY','SD'].includes(cc)) return 'ar';
@@ -1903,7 +1924,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
         if (/^zh-(cn|sg|hans)/.test(tag)) { chosen = 'zh-CN'; break; }
         if (tag.startsWith('zh')) { chosen = 'zh-HK'; break; }
         const base = tag.split('-')[0];
-        if (['en','ja','ko','fr','es','pt','ar'].includes(base)) { chosen = base; break; }
+        if (['en','ja','ko','fr','es','pt','ar','de','hi'].includes(base)) { chosen = base; break; }
       }
       if (chosen) { changeLanguage(chosen); return; }
       changeLanguage('en', false);
@@ -2011,7 +2032,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     }
 
     // ===== 嚴在心事 彈窗（每個瀏覽階段只彈一次；未處理 Cookie 橫額時先不彈） =====
-    function maybeShowPromo() {
+    function maybeShowPromo() { if (document.body.classList.contains('modal-open')) return;
       try { if (sessionStorage.getItem('promo_seen')) return; } catch (e) { }
       const cb = $('consent-banner'); if (cb && !cb.hidden) return;
       if (document.querySelector('.modal-bg:not(.hidden)')) return;
@@ -2037,20 +2058,19 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     // ===== 商城：幣別與付款 =====
     // Indicative conversion rates based on HKD, including the existing service margin.
     const RATES = {
-      // Indicative HKD conversion factors; all non-HKD rates include the existing 15% service margin.
-      HKD:1, USD:1/7.82*1.15, CNY:0.936*1.15, EUR:0.118*1.15, GBP:0.1*1.15, TWD:4.139*1.15, JPY:19.1*1.15, KRW:181*1.15, SGD:0.173*1.15, AUD:0.191*1.15, CAD:0.176*1.15, CHF:0.112*1.15, THB:4.45*1.15, MYR:0.59*1.15, PHP:7.3*1.15, INR:10.7*1.15, NZD:0.211*1.15,
-      AED:0.471*1.15, SAR:0.481*1.15, QAR:0.466*1.15, KWD:0.0253*1.15, BHD:0.0483*1.15, OMR:0.0492*1.15, JOD:0.091*1.15, EGP:6.45*1.15, TRY:4.49*1.15, ILS:0.468*1.15, RUB:11.7*1.15, UAH:4.98*1.15,
-      PLN:0.459*1.15, CZK:2.91*1.15, HUF:45.5*1.15, RON:0.59*1.15, BGN:0.23*1.15, SEK:1.46*1.15, NOK:1.49*1.15, DKK:0.88*1.15, ISK:17.1*1.15,
-      BRL:0.70*1.15, MXN:2.58*1.15, ARS:145*1.15, CLP:117*1.15, COP:520*1.15, PEN:0.48*1.15, ZAR:2.36*1.15, NGN:205*1.15, KES:16.6*1.15, GHS:1.9*1.15,
-      IDR:2070*1.15, VND:3200*1.15, PKR:35.5*1.15, BDT:15.5*1.15, LKR:38*1.15, NPR:16.5*1.15, MMK:450*1.15, KHR:510*1.15, LAK:2800*1.15, MNT:450*1.15
+      // 後備匯率（2026-12-25），每 1 港幣
+      AED:0.468594, AFN:8.48164, ALL:10.6734, AMD:45.5172, ANG:0.229863, AOA:117.839, ARS:207.999, AUD:0.195793, AWG:0.228396, AZN:0.216912, BAM:0.233164, BBD:0.255191, BDT:15.9348, BGN:0.233164, BHD:0.0479758, BIF:383.82, BMD:0.127595, BND:0.165763, BOB:1.48833, BRL:0.720899, BSD:0.127595, BTN:11.854, BWP:1.84537, BYN:0.383407, BZD:0.257043, CAD:0.183042, CDF:296.051, CHF:0.110113, CLP:129.331, CNY:0.852902, COP:433.674, CRC:56.5663, CUP:3.06385, CVE:13.1458, CZK:2.91614, DJF:22.7017, DKK:0.891139, DOP:7.75004, DZD:17.8474, EGP:6.87461, ERN:1.91393, ETB:20.5998, EUR:0.119215, FJD:0.295796, FKP:0.0997913, GBP:0.0997913, GEL:0.329006, GGP:0.0997913, GHS:1.52637, GIP:0.0997913, GMD:9.50718, GNF:1144.73, GTQ:0.97687, GYD:26.7206, HNL:3.42472, HRK:0.898226, HTG:16.7497, HUF:43.6496, IDR:2350.58, ILS:0.421853, IMP:0.0997913, INR:11.854, IQD:193.49, IRR:259478.0, ISK:16.1922, JEP:0.0997913, JMD:20.2314, JOD:0.0904651, JPY:20.6629, KES:16.5876, KGS:11.1588, KHR:520.333, KMF:58.65, KRW:170.221, KWD:0.0397909, KYD:0.106057, KZT:58.4235, LAK:2889.61, LBP:11379.3, LKR:42.5605, LRD:20.5428, LSL:2.26324, LYD:0.834755, MAD:1.31352, MDL:2.38744, MGA:591.518, MKD:7.33403, MMK:267.939, MNT:462.331, MOP:1.03, MRU:5.20661, MUR:6.05296, MVR:1.97071, MWK:221.209, MXN:2.53215, MYR:0.530708, MZN:8.15211, NAD:2.26324, NGN:178.086, NIO:4.69364, NOK:1.26772, NPR:18.9752, NZD:0.236628, OMR:0.0491147, PAB:0.127595, PEN:0.445457, PGK:0.577747, PHP:8.17801, PKR:35.287, PLN:0.527905, PYG:789.164, QAR:0.464447, RON:0.637656, RSD:14.0395, RUB:10.4695, RWF:188.734, SAR:0.478482, SBD:1.04635, SCR:1.86474, SDG:76.5797, SEK:1.33869, SGD:0.165763, SHP:0.0997913, SLE:3.02337, SOS:72.7483, SRD:4.7738, SSP:771.9, STN:2.94146, SYP:1660.03, SZL:2.26324, THB:4.33639, TJS:1.17803, TMT:0.447577, TND:0.396346, TOP:0.307353, TRY:6.58641, TTD:0.866733, TVD:0.195793, TWD:4.20782, TZS:358.587, UAH:5.73118, UGX:551.833, USD:0.127595, UYU:5.29096, UZS:1547.35, VES:120.66, VND:3306.95, VUV:15.7053, WST:0.363657, XAF:78.2, XCD:0.345419, XCG:0.229863, XDR:0.0960344, XOF:78.2, XPF:14.2261, YER:30.1845, ZAR:2.26324, ZMW:2.90916, ZWG:3.38791
     };
+    Object.keys(RATES).forEach(c => RATES[c] *= 1.15); RATES.HKD = 1;
+    RATES.FOK = RATES.DKK; RATES.KID = RATES.AUD; // 與丹麥克朗／澳元等值
     const PRODUCT1_HKD = 5000;
     let selectedCurrency = 'HKD', currencyChosenByUser = false;
     let currentGlobalAmountHKD = PRODUCT1_HKD, currentItemName = '', currentOrderRef = '';
 
+    function roundMoney(cur, amt) { const n = Number(amt) || 0; return Math.round(n); }
     function fmtMoney(cur, amt) {
-      const wholeAmount = Math.round(Number(amt) || 0);
-      return (cur === 'HKD' ? 'HK$ ' : cur + ' ') + wholeAmount.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      const wholeAmount = roundMoney(cur, amt);
+      return (cur === 'HKD' ? 'HK$ ' : cur + ' ') + wholeAmount.toLocaleString('en-US', { maximumFractionDigits: 8 });
     }
     // Currency flags use real SVG image assets, never emoji glyphs.
     const CURRENCY_FLAG_COUNTRIES = {
@@ -2062,10 +2082,34 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     };
     let activeCurrencyPicker = null;
     function currencyFlagMarkup(code) {
-      const country = CURRENCY_FLAG_COUNTRIES[code];
+      const country = CURRENCY_FLAG_COUNTRIES[code] || (code[0] !== 'X' && code !== 'ANG' ? code.slice(0, 2).toLowerCase() : '');
       return country
         ? `<img class="currency-flag-img" src="https://flagcdn.com/${country}.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">`
         : '<span class="currency-flag-img" aria-hidden="true"></span>';
+    }
+    const CUR_TEXT = {'zh-HK':['＋ 更多貨幣','− 收起','搜尋貨幣…'],en:['+ More currencies','− Show less','Search currencies…'],'zh-CN':['＋ 更多货币','− 收起','搜索货币…'],ja:['＋ その他の通貨','− 閉じる','通貨を検索…'],ko:['+ 더 많은 통화','− 접기','통화 검색…'],fr:['+ Plus de devises','− Réduire','Rechercher une devise…'],es:['+ Más monedas','− Ver menos','Buscar moneda…'],pt:['+ Mais moedas','− Ver menos','Pesquisar moeda…'],de:['+ Weitere Währungen','− Weniger','Währung suchen…'],hi:['+ और मुद्राएँ','− कम दिखाएँ','मुद्रा खोजें…'],ar:['+ المزيد من العملات','− عرض أقل','ابحث عن عملة…']};
+    function curText(i) { return (CUR_TEXT[currentLang] || CUR_TEXT.en)[i]; }
+    function currencyName(c) { try { return new Intl.DisplayNames([currentLang], { type: 'currency' }).of(c); } catch (e) { return ''; } }
+    function refreshCurrencyMenus() {
+      closeCurrencyPickers();
+      document.querySelectorAll('[data-currency-picker]').forEach(p => { const m = p._currencyMenu || p.querySelector('[data-currency-options]'); if (m) delete m.dataset.ready; });
+      renderCurrencyPickers();
+    }
+    // 即時匯率（非港幣沿用 15% 服務費），失敗時用內置匯率
+    async function loadLiveRates() {
+      try {
+        let c = JSON.parse(lsGet('fx_cache') || 'null');
+        if (!c || Date.now() - c.t > 432e5) {
+          const j = await (await fetch('https://open.er-api.com/v6/latest/HKD')).json();
+          if (j.result !== 'success') return;
+          c = { t: Date.now(), r: j.rates }; lsSet('fx_cache', JSON.stringify(c));
+        }
+        Object.entries(c.r).forEach(([k, v]) => { if (k !== 'HKD' && v > 0) RATES[k] = v * 1.15; });
+        const saved = lsGet('last_currency');
+        if (saved && RATES[saved]) { currencyChosenByUser = true; selectedCurrency = saved; }
+        refreshCurrencyMenus();
+        updateShopCurrencySetting(selectedCurrency, false);
+      } catch (e) { }
     }
     function renderCurrencyPickers() {
       document.querySelectorAll('[data-currency-picker]').forEach(picker => {
@@ -2074,19 +2118,19 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
         picker._currencyMenu = menu;
         if (menu.dataset.ready) return;
         const popular=['HKD','USD','CNY','TWD','JPY','EUR','GBP','KRW','SGD','AUD','CAD','INR'];
-        const all=Object.keys(RATES).sort(), makeOption=code=>`<button type="button" class="currency-picker-option" role="option" data-code="${code}" aria-selected="${code===selectedCurrency}" onclick="userSelectCurrency('${code}')">${currencyFlagMarkup(code)}<span>${code}</span></button>`;
-        menu.innerHTML='<div>'+popular.filter(c=>RATES[c]).map(makeOption).join('')+'</div><button type="button" class="currency-picker-option" onclick="toggleMoreCurrencies(this)">＋ 更多貨幣</button><div class="currency-more-list hidden"><input class="currency-search" type="search" placeholder="搜尋貨幣代碼…" aria-label="Search currencies">'+all.filter(c=>!popular.includes(c)).map(makeOption).join('')+'</div>';
+        const all=Object.keys(RATES).sort(), makeOption=code=>`<button type="button" class="currency-picker-option" role="option" data-code="${code}" aria-selected="${code===selectedCurrency}" onclick="userSelectCurrency('${code}')">${currencyFlagMarkup(code)}<span><b>${code}</b> <small>${currencyName(code)}</small></span></button>`;
+        menu.innerHTML='<div>'+popular.filter(c=>RATES[c]).map(makeOption).join('')+'</div><button type="button" class="currency-picker-option currency-more-btn" onclick="toggleMoreCurrencies(this)">'+curText(0)+'</button><div class="currency-more-list hidden"><input class="currency-search" type="search" placeholder="'+curText(2)+'" aria-label="'+curText(2)+'">'+all.filter(c=>!popular.includes(c)).map(makeOption).join('')+'</div>';
         menu.dataset.ready = '1';
       });
       syncCurrencyPickers();
     }
-    function toggleMoreCurrencies(b){const l=b.nextElementSibling;if(!l)return;l.classList.toggle('hidden');b.textContent=l.classList.contains('hidden')?'＋ 更多貨幣':'− 收起其他貨幣';const i=l.querySelector('input');if(i&&!i.dataset.ready){i.dataset.ready='1';i.addEventListener('input',()=>{const q=i.value.trim().toUpperCase();l.querySelectorAll('[data-code]').forEach(o=>o.hidden=!o.dataset.code.includes(q));});}if(i&&!l.classList.contains('hidden'))i.focus();}
+    function toggleMoreCurrencies(b){const l=b.nextElementSibling;if(!l)return;l.classList.toggle('hidden');b.textContent=curText(l.classList.contains('hidden')?0:1);const i=l.querySelector('input');if(i&&!i.dataset.ready){i.dataset.ready='1';i.addEventListener('input',()=>{const q=i.value.trim().toUpperCase();l.querySelectorAll('[data-code]').forEach(o=>o.hidden=!o.textContent.toUpperCase().includes(q));});}if(i&&!l.classList.contains('hidden')&&matchMedia('(pointer:fine)').matches)i.focus();}
     function syncCurrencyPickers() {
       document.querySelectorAll('[data-currency-picker]').forEach(picker => {
         const code = picker.querySelector('[data-currency-code]');
         if (code) code.textContent = selectedCurrency;
         const flag=picker.querySelector('[data-currency-flag]');
-        if(flag) flag.innerHTML=currencyFlagMarkup(CURRENCY_FLAG_COUNTRIES[selectedCurrency] ? selectedCurrency : 'HKD');
+        if(flag) flag.innerHTML=currencyFlagMarkup(selectedCurrency);
         const menu = picker._currencyMenu || picker.querySelector('[data-currency-options]');
         if (menu) menu.querySelectorAll('[data-code]').forEach(option => option.setAttribute('aria-selected', String(option.dataset.code === selectedCurrency)));
       });
@@ -2170,27 +2214,21 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const inp = $('custom-amount-input');
       if (convertInput && inp && prev !== currency) {
         const v = parseFloat(inp.value);
-        if (isFinite(v) && v > 0) inp.value = String(Math.round(v / RATES[prev] * RATES[currency]));
+        if (isFinite(v) && v > 0) inp.value = String(roundMoney(currency, v / RATES[prev] * RATES[currency]));
       }
       if ($('currency-symbol-label')) $('currency-symbol-label').textContent = currency;
       const price = $('editable-prod1-price');
-      if (price) price.textContent = fmtMoney(currency, Math.round(PRODUCT1_HKD * RATES[currency]));
+      if (price) price.textContent = fmtMoney(currency, PRODUCT1_HKD * RATES[currency]);
       if (!$('payment-modal').classList.contains('hidden')) updatePaymentDisplay();
     }
     async function detectUserCurrencyByIP() {
       const j = await getIpInfo();
       if (!j || currencyChosenByUser || lsGet('last_currency')) return;
-      const map = {
-        HK:'HKD',MO:'HKD',CN:'CNY',TW:'TWD',GB:'GBP',US:'USD',JP:'JPY',KR:'KRW',SG:'SGD',AU:'AUD',NZ:'NZD',CA:'CAD',CH:'CHF',
-        TH:'THB',MY:'MYR',PH:'PHP',IN:'INR',ID:'IDR',VN:'VND',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',
-        AE:'AED',SA:'SAR',QA:'QAR',KW:'KWD',BH:'BHD',OM:'OMR',JO:'JOD',EG:'EGP',IL:'ILS',TR:'TRY',
-        BR:'BRL',MX:'MXN',AR:'ARS',CL:'CLP',CO:'COP',PE:'PEN',ZA:'ZAR',NG:'NGN',KE:'KES',GH:'GHS',
-        PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',BG:'BGN',SE:'SEK',NO:'NOK',DK:'DKK',IS:'ISK',
-        FR:'EUR',DE:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',PT:'EUR',IE:'EUR',FI:'EUR',GR:'EUR'
-      };
+      const map = {};
+      'HKD:HK,MO|CNY:CN|TWD:TW|JPY:JP|KRW:KR|USD:US,EC,SV,PA,PR,GU,TL,ZW|GBP:GB,IM,JE,GG|EUR:FR,DE,IT,ES,NL,BE,AT,PT,IE,FI,GR,LU,SK,SI,EE,LV,LT,CY,MT,HR,BG,ME,XK,AD,MC|CHF:CH,LI|AUD:AU,KI,NR,TV|NZD:NZ,CK|CAD:CA|SGD:SG|MYR:MY|THB:TH|PHP:PH|IDR:ID|VND:VN|INR:IN|PKR:PK|BDT:BD|LKR:LK|NPR:NP|MMK:MM|KHR:KH|LAK:LA|MNT:MN|BND:BN|BTN:BT|MVR:MV|AFN:AF|KZT:KZ|UZS:UZ|KGS:KG|TJS:TJ|TMT:TM|AED:AE|SAR:SA|QAR:QA|KWD:KW|BHD:BH|OMR:OM|JOD:JO|ILS:IL,PS|LBP:LB|IQD:IQ|IRR:IR|YER:YE|SYP:SY|TRY:TR|GEL:GE|AMD:AM|AZN:AZ|RUB:RU|UAH:UA|BYN:BY|MDL:MD|PLN:PL|CZK:CZ|HUF:HU|RON:RO|RSD:RS|BAM:BA|MKD:MK|ALL:AL|SEK:SE|NOK:NO|DKK:DK,GL,FO|ISK:IS|MXN:MX|BRL:BR|ARS:AR|CLP:CL|COP:CO|PEN:PE|UYU:UY|PYG:PY|BOB:BO|VES:VE|GYD:GY|SRD:SR|CRC:CR|GTQ:GT|HNL:HN|NIO:NI|BZD:BZ|DOP:DO|CUP:CU|HTG:HT|JMD:JM|TTD:TT|BBD:BB|BSD:BS|XCD:AG,DM,GD,KN,LC,VC|EGP:EG|MAD:MA|DZD:DZ|TND:TN|LYD:LY|SDG:SD|SSP:SS|ETB:ET|ERN:ER|DJF:DJ|SOS:SO|KES:KE|UGX:UG|TZS:TZ|RWF:RW|BIF:BI|CDF:CD|AOA:AO|ZMW:ZM|MWK:MW|MZN:MZ|BWP:BW|NAD:NA|SZL:SZ|LSL:LS|ZAR:ZA|MGA:MG|MUR:MU|SCR:SC|KMF:KM|NGN:NG|GHS:GH|GMD:GM|GNF:GN|LRD:LR|SLE:SL|CVE:CV|MRU:MR|STN:ST|XOF:SN,CI,ML,BF,NE,TG,BJ,GW|XAF:CM,GA,CG,TD,CF,GQ|FJD:FJ|PGK:PG|SBD:SB|TOP:TO|VUV:VU|WST:WS|XPF:PF,NC'.split('|').forEach(g => { const [c, list] = g.split(':'); list.split(',').forEach(k => map[k] = c); });
       const cc = j.country_code;
       const cur = map[cc] || 'USD';
-      updateShopCurrencySetting(cur, false);
+      updateShopCurrencySetting(RATES[cur] ? cur : 'USD', false);
     }
     function newOrderRef() { return 'MA' + Date.now().toString(36).toUpperCase(); }
     function openPaymentModal(amountHKD, titleKey) {
@@ -2204,20 +2242,25 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     }
     function closePaymentModal() { closeModal('payment-modal'); }
     function openCustomPaymentModal() {
-      const v = Math.round(parseFloat($('custom-amount-input').value));
-      if (!isFinite(v) || v < 1 || v > 1000000) return alert(i18nData[currentLang].amount_invalid);
+      const v = parseFloat($('custom-amount-input').value);
+      const inHkd = v / RATES[selectedCurrency];
+      if (!isFinite(v) || inHkd < 1 || inHkd > 1000000) return alert(i18nData[currentLang].amount_invalid);
       const hkd = v / RATES[selectedCurrency];
       openPaymentModal(hkd, 'prod2_title');
     }
     function updatePaymentDisplay() {
-      const converted = Math.round(currentGlobalAmountHKD * RATES[selectedCurrency]);
+      const converted = currentGlobalAmountHKD * RATES[selectedCurrency];
       $('payment-amount-display').textContent = fmtMoney(selectedCurrency, converted);
       $('order-ref').textContent = currentOrderRef;
       $('alipay-amount').textContent = fmtMoney('HKD', Math.round(currentGlobalAmountHKD));
       if ($('fps-amount')) $('fps-amount').textContent = $('alipay-amount').textContent;
+      const ppOk = 'AUD CAD CZK DKK EUR HKD HUF ILS JPY MXN TWD NZD NOK PHP PLN GBP SGD SEK CHF THB USD'.split(' ').includes(selectedCurrency);
+      const ppCur = ppOk ? selectedCurrency : 'USD';
+      const note = $('paypal-cur-note');
+      if (note) { note.hidden = ppOk; note.textContent = 'PayPal: USD ' + Math.round(currentGlobalAmountHKD * RATES.USD); }
       const p = new URLSearchParams({
-        cmd: '_xclick', business: 'jxpan4841@gmail.com', currency_code: selectedCurrency,
-        amount: String(converted), item_name: currentItemName, invoice: currentOrderRef, no_shipping: '1'
+        cmd: '_xclick', business: 'jxpan4841@gmail.com', currency_code: ppCur,
+        amount: String(Math.round(currentGlobalAmountHKD * RATES[ppCur])), item_name: currentItemName, invoice: currentOrderRef, no_shipping: '1'
       });
       $('paypal-link-btn').href = 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
     }
@@ -2250,7 +2293,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       buildMarquee();
       loadCustomTexts();
       loadNews();
-      detectUserCurrencyByIP();
+      loadLiveRates().then(detectUserCurrencyByIP);
       setupDouyinLink();
       initConsent();
       trackUserAnalytics(startTab);
@@ -2261,5 +2304,6 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       if (lsGet('admin_hint') === '1') ensureAuth().catch(() => { });
     });
   </script>
+
 </body>
 </html>
