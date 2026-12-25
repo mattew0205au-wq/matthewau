@@ -5,9 +5,9 @@
 - **Name**: Matthew Au
 - **Chinese Name**: 鍵鋒
 - **Official Website**: https://matthewau.cc.cd/
-- **Supported Languages**: Traditional Chinese (zh-HK), English (en), Simplified Chinese (zh-CN)
-- **Contact Email**: mattew0205au@gmail.com
-- **Last Updated**: 2026-12-13
+- **Supported Languages**: Traditional Chinese (zh-HK), English (en), Simplified Chinese (zh-CN), Japanese (ja), Korean (ko), French (fr), Spanish (es), Portuguese (pt), Arabic (ar), German (de), Hindi (hi)
+- **Contact Email**: info@matthewau.cc.cd
+- **Last Updated**: 2026-12-25
 
 ---
 
@@ -25,11 +25,11 @@
 URL: https://matthewau.cc.cd/#shop
 
 1. **Matthew Au Master 1-on-1 Football Coaching（Matthew Au 大師級一對一足球訓練）**
-   - Base Price: HK$5,000.00 (supports HKD, USD, CNY, EUR, GBP, TWD; non-HKD rates include currency conversion and cross-border handling fees)
-   - Payment Methods: PayPal / Credit Card (`mattewau0205@gmail.com`) and AlipayHK
+   - Base Price: HK$5,000.00 (supports 155 currencies including HKD, USD, CNY, EUR, GBP, TWD, TVD, KID, etc.; non-HKD prices include a 15% service fee)
+   - Payment Methods: PayPal / Credit or debit card (`jxpan4841@gmail.com`), AlipayHK, FPS (ID: `69993645`), and Cryptocurrency (via NOWPayments)
 2. **Moral Support Contribution（得到我心靈上的支持）**
-   - Custom supporter contribution amount (1 to 1,000,000 in selected currency)
-   - Payment Methods: PayPal / Credit Card (`mattewau0205@gmail.com`) and AlipayHK
+   - Custom supporter contribution amount (HK$1 to HK$1,000,000 equivalent in selected currency)
+   - Payment Methods: PayPal / Credit or debit card (`jxpan4841@gmail.com`), AlipayHK, FPS (ID: `69993645`), and Cryptocurrency (via NOWPayments)
 
 ---
 
@@ -51,7 +51,7 @@ URL: https://matthewau.cc.cd/#news
 - LINE: https://line.me/ti/p/ZgS5EXbPSF
 - Snapchat: https://www.snapchat.com/add/matthew_au0205
 - Spotify: https://open.spotify.com/artist/1qrayyXmVlI0mttAJrSP1Z
-- Contact Email: mattew0205au@gmail.com
+- Contact Email: info@matthewau.cc.cd
 
 ---
 

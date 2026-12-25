@@ -3,13 +3,13 @@
 > Official website of Matthew Au (鍵鋒). Matthew Au 官方網站：個人理念「鍵鋒的話」、最新消息，以及一對一足球訓練服務。
 
 Site: https://matthewau.cc.cd/
-Languages: 繁體中文 (zh-HK), English, 简体中文 (zh-CN)
+Languages: 繁體中文 (zh-HK), English (en), 简体中文 (zh-CN), 日本語 (ja), 한국어 (ko), Français (fr), Español (es), Português (pt), العربية (ar), Deutsch (de), हिन्दी (hi)
 
 ## Sections
 - 首頁 / Home: about Matthew Au, interests (football; computers and information technology), values (promoting a democratic and free society).
 - 鍵鋒的話 / Words from Matthew: a personal message and philosophy.
 - 最新消息 / News: official announcements from Matthew Au.
-- 商城 / Shop: one-on-one football training (HK$5,000) and an optional supporter contribution; payment via PayPal, AlipayHK, FPS, Bitcoin or Ethereum.
+- 商城 / Shop: one-on-one football training (HK$5,000) and an optional supporter contribution (HK$1–HK$1,000,000 equivalent); payment via PayPal / credit or debit card, AlipayHK, FPS or cryptocurrency (via NOWPayments). Supports 155 currencies (non-HKD prices include a 15% service fee).
 
 ## Official profiles
 - Facebook: https://www.facebook.com/kinfung.au.3
