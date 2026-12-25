@@ -586,7 +586,14 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
   .pay-option:active,.bottom-tab:active svg{transform:none!important}
 }
 </style>
-<style>.fx-fee-note{font-size:10px;line-height:1.4;opacity:.75;width:100%}</style>
+<style>
+.fx-fee-note{font-size:10px;line-height:1.4;opacity:.75;width:100%}
+.shop-heading-group{display:flex;align-items:center;gap:18px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
+.shop-heading-group h1{white-space:nowrap;flex:0 0 auto}
+.shop-heading-group .fx-fee-note{width:auto;max-width:100%;flex:0 1 auto}
+.shop-currency-control{flex:0 0 auto}
+@media(max-width:767px){.shop-heading-group{gap:8px 14px}.shop-heading-group .fx-fee-note{font-size:11px}}
+</style>
 </head>
 <body class="antialiased">
   <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -853,12 +860,13 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
   <div id="page-shop" class="tab-page hidden max-w-6xl mx-auto px-6 py-16">
     
     <!-- 商城頁面頂部：標題與左上角全域貨幣選擇器 -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12 border-b border-gray-800 pb-6 scroll-fade">
-      <h1 id="editable-main-shop-title" class="text-3xl font-bold text-amber-500 editable-element" data-i18n="shop_title">官方商城</h1>
-      
-      <div class="fx-fee-note" data-i18n="fx_fee_note" hidden>非港幣金額已包含 15% 服務費</div>
-        <!-- 商城左上角直接設定幣別 -->
-      <div class="flex items-center gap-3 bg-gray-900 p-3 rounded-lg border border-gray-800 shadow">
+    <div class="shop-header flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12 border-b border-gray-800 pb-6 scroll-fade">
+      <div class="shop-heading-group">
+        <h1 id="editable-main-shop-title" class="text-3xl font-bold text-amber-500 editable-element" data-i18n="shop_title">官方商城</h1>
+        <div class="fx-fee-note" data-i18n="fx_fee_note" hidden>非港幣金額已包含 15% 服務費</div>
+      </div>
+      <!-- 商城頂部結帳幣別設定 -->
+      <div class="shop-currency-control flex items-center gap-3 bg-gray-900 p-3 rounded-lg border border-gray-800 shadow">
         <span class="text-xs text-gray-400 font-medium editable-element ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</span>
         <div class="currency-picker" id="shop-top-currency-selector" data-currency-picker>
           <button type="button" class="currency-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCurrencyPicker('shop-top-currency-selector')"><span data-currency-flag></span><span data-currency-code>HKD</span><span class="currency-chevron" aria-hidden="true">▾</span></button>
