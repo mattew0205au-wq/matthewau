@@ -313,7 +313,7 @@
     .currency-picker-menu{position:fixed!important;min-width:180px;max-width:calc(100vw - 24px);max-height:min(320px,60vh);overflow-y:auto;overscroll-behavior:contain;background:#fff!important;color:#172b3a!important;opacity:1!important;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 12px 32px rgba(15,23,42,.28);padding:5px;z-index:2147483647!important;pointer-events:auto!important;isolation:isolate}
     .currency-picker-option{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:6px;background:#fff!important;color:#172b3a!important;text-align:left;font-size:13px;font-weight:700;cursor:pointer;pointer-events:auto}
     .currency-picker-option:hover,.currency-picker-option[aria-selected="true"]{background:#eef4f5!important}
-    .currency-flag-img{display:block;width:22px;height:15px;object-fit:cover;border:1px solid rgba(15,23,42,.12);border-radius:2px;flex:0 0 22px}
+    .currency-flag-img{display:block;width:22px;height:15px;object-fit:cover;border:1px solid rgba(15,23,42,.12);border-radius:2px;flex:0 0 22px}.currency-flag-stack{display:grid;grid-template-columns:repeat(2,10px);grid-template-rows:repeat(2,7px);gap:1px;width:22px;height:15px;flex:0 0 22px;overflow:hidden;border-radius:2px}.currency-flag-stack img{display:block;width:10px;height:7px;object-fit:cover;border:0}
     .currency-picker-menu.hidden{display:none!important}.currency-more-list{border-top:1px solid #e2e8f0;margin-top:5px;padding-top:5px}.currency-search{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#172b3a}.currency-picker-option[hidden]{display:none!important}
 #scroll-progress{display:none!important}
 </style>
@@ -2104,6 +2104,13 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     };
     let activeCurrencyPicker = null;
     function currencyFlagMarkup(code) {
+      // Shared CFA currencies show member-country flags rather than a misleading single-country flag.
+      const sharedCurrencyFlags = {
+        XAF: ['cm','cf','td','cg'],
+        XOF: ['sn','ci','ml','bf']
+      };
+      const members = sharedCurrencyFlags[code];
+      if (members) return `<span class="currency-flag-stack" role="img" aria-label="${code} member-country flags">${members.map(country => `<img src="https://flagcdn.com/${country}.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">`).join('')}</span>`;
       const country = CURRENCY_FLAG_COUNTRIES[code] || (code[0] !== 'X' && code !== 'ANG' ? code.slice(0, 2).toLowerCase() : '');
       return country
         ? `<img class="currency-flag-img" src="https://flagcdn.com/${country}.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">`
