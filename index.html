@@ -112,15 +112,15 @@
     @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
     .animate-marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
 
-    /* 滾動式彈性彈入動畫 */
+    /* 滾動式平滑淡入動畫 */
     .js .scroll-fade {
       opacity: 0;
-      transform: translateY(42px) scale(0.92);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .js .scroll-fade.visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     /* 分頁平滑淡入淡出動畫 */
@@ -152,7 +152,7 @@
     /* MATTHEW AU — 基礎視覺系統 */
     :root{--ma-navy:#092847;--ma-teal:#188799;--ma-graphite:#26383D;--ma-silver:#BFC5C7;--ma-paper:#F4F4EF;--ma-white:#FFFFFF}
     html{scroll-behavior:smooth}
-    body{background:var(--ma-paper)!important;color:var(--ma-graphite)!important;font-family:Inter,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif!important;line-height:1.7}
+    body{background:var(--ma-paper)!important;color:var(--ma-graphite)!important;font-family:system-ui,-apple-system,"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei",Inter,Arial,sans-serif!important;line-height:1.7}
     .nav-bar{background:#ffffff!important;border-bottom:1px solid #e4e8ec!important;box-shadow:0 2px 12px rgba(9,40,71,.04)}
     .nav-link{color:#163859!important;font-size:.95rem!important;font-weight:600;padding:8px 0;border-bottom:2px solid transparent}
     .nav-link:hover,.nav-link.active{color:var(--ma-navy)!important;border-color:var(--ma-teal)!important}
@@ -178,8 +178,8 @@
     #mobile-menu a:focus-visible{outline:2px solid var(--ma-teal);outline-offset:3px;border-radius:4px}
 
     /* 頁首品牌標誌 */
-    .ma-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ma-navy)}
-    .ma-brand img{height:40px;width:64px;object-fit:contain}
+    .ma-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ma-navy)}
+    .ma-brand img{height:40px;width:40px;object-fit:contain;border-radius:8px}
     .ma-brand span{font-size:1.22rem;font-weight:800;letter-spacing:.06em;white-space:nowrap;color:#092847}
 
     /* 新版流線幾何波浪主視覺橫幅 */
@@ -601,6 +601,67 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 .shop-currency-control{flex:0 0 auto}
 @media(max-width:767px){.shop-heading-group{gap:8px 14px}.shop-heading-group .fx-fee-note{font-size:11px}}
 </style>
+<style id="ux-polish">
+/* Dark mode gaps: review avatars, light borders, Google button hover, softer logo plate */
+html[data-theme="dark"] body .bg-gray-200{background-color:#24363e!important}
+html[data-theme="dark"] body .border-gray-200,html[data-theme="dark"] body .border-gray-300{border-color:#2a3b43!important}
+html[data-theme="dark"] body .hover\:bg-gray-100:hover{background-color:#22343d!important}
+html[data-theme="dark"] body .ma-brand img{background:rgba(255,255,255,.94);padding:2px}
+/* Mobile square logo */
+@media(max-width:760px){.ma-brand img{height:34px;width:34px}}
+/* Desktop alternating rhythm for About/Interests sections (mobile stays text-first) */
+@media(min-width:768px){.md\:order-1{order:1}.md\:order-2{order:2}}
+/* Modal close button: comfortable 44x44 tap target */
+.modal-close-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px;border-radius:999px;font-size:1.25rem;line-height:1;transition:background-color .2s,color .2s}
+.modal-close-btn:hover{background:rgba(9,40,71,.08)}
+html[data-theme="dark"] .modal-close-btn:hover{background:rgba(255,255,255,.1)}
+/* News search icon & date pills */
+.news-tools{position:relative}
+.news-tools .news-search-ico{position:absolute;inset-inline-start:16px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:#66757b;pointer-events:none}
+.news-tools input{padding-inline-start:42px!important}
+html[data-theme="dark"] .news-tools .news-search-ico{color:#93a4ab}
+.news-date-pill{display:inline-block!important;width:fit-content;padding:3px 11px;border-radius:999px;background:rgba(24,135,153,.11);font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.news-date-pill.is-alert{background:rgba(185,28,28,.1)}
+html[data-theme="dark"] .news-date-pill{background:rgba(92,203,221,.16)}
+html[data-theme="dark"] .news-date-pill.is-alert{background:rgba(255,139,128,.16)}
+.news-share{min-height:36px;padding:6px 12px;margin-inline-start:-12px;border-radius:999px;transition:background-color .2s}
+.news-share:hover{background:rgba(24,135,153,.1);text-decoration:none}
+html[data-theme="dark"] .news-share:hover{background:rgba(92,203,221,.14)}
+/* Product 2 quick-amount preset chips & inline validation */
+.amount-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.amount-chip{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#092847;font-size:.82rem;font-weight:700;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.amount-chip:hover{border-color:var(--ma-teal);background:#eef4f5}
+.amount-chip.active{background:var(--ma-navy);color:#fff;border-color:var(--ma-navy)}
+html[data-theme="dark"] .amount-chip{background:#1d2c33;color:#e6eef2;border-color:#3a4f58}
+html[data-theme="dark"] .amount-chip:hover{border-color:#5ccbdd;background:#24363e}
+html[data-theme="dark"] .amount-chip.active{background:#188799;color:#fff;border-color:#188799}
+#custom-amount-input.is-invalid{border-color:#b42318!important}
+html[data-theme="dark"] #custom-amount-input.is-invalid{border-color:#ff8b80!important}
+/* Payment modal item summary & pre-filled proof email button */
+.pay-item-name{font-size:.82rem;font-weight:700;color:#40525a;margin-bottom:10px;padding:0 2px}
+html[data-theme="dark"] .pay-item-name{color:#c9d6db}
+.pay-email-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin-top:12px;padding:8px 18px;border-radius:999px;border:1px solid var(--ma-navy);background:transparent;color:var(--ma-navy)!important;font-size:.82rem;font-weight:700;text-decoration:none;transition:background-color .2s,color .2s}
+.pay-email-btn:hover{background:var(--ma-navy);color:#fff!important}
+html[data-theme="dark"] .pay-email-btn{border-color:#5ccbdd;color:#5ccbdd!important}
+html[data-theme="dark"] .pay-email-btn:hover{background:#5ccbdd;color:#0f1a1f!important}
+/* Clear (PDF) indicator on legal links */
+footer a[href$=".pdf"]::after{content:" (PDF)";font-size:.78em;opacity:.68}
+/* Comfortable mobile touch targets */
+@media(max-width:767px){#mobile-menu a{display:flex;align-items:center;min-height:44px}}
+@media(pointer:coarse){footer a,footer button,.amount-chip,.modal-close-btn{min-height:44px;display:inline-flex;align-items:center;padding-inline:8px}}
+/* RTL logical-property alignment fixes */
+.currency-chevron{margin-left:0;margin-inline-start:auto}
+.ico::before{margin-right:0;margin-inline-end:.4em}
+#contact-submit.is-loading::after{margin-left:0;margin-inline-start:10px}
+html[dir="rtl"] .border-l-4{border-left-width:0;border-right-width:4px}
+html[dir="rtl"] .border-l-2{border-left-width:0;border-right-width:2px}
+html[dir="rtl"] .pl-4{padding-left:0;padding-right:1rem}
+html[dir="rtl"] .text-left{text-align:right}
+html[dir="rtl"] .text-right{text-align:left}
+html[dir="rtl"] .pay-option{text-align:right}
+html[dir="rtl"] #news-container .news-date-pill{direction:ltr}
+html[dir="rtl"] .pay-guide ol{padding-left:0;padding-right:1.25rem}
+</style>
 </head>
 <body class="antialiased">
   <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -629,13 +690,13 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
           <a href="#shop" id="tab-btn-shop" class="nav-link editable-element" data-i18n="nav_shop">商城</a>
         </nav>
 
-        <div class="language-picker" id="lang-select-desktop" data-language-picker><button type="button" class="currency-picker-trigger language-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLanguagePicker('lang-select-desktop')"><span data-language-flag></span><span data-language-label>繁體中文</span><span class="currency-chevron" aria-hidden="true">▾</span></button><div class="currency-picker-menu hidden" role="listbox" aria-label="Select language" data-language-options></div></div>
+        <div class="language-picker" id="lang-select-desktop" data-language-picker><button type="button" class="currency-picker-trigger language-picker-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language / 選擇語言" onclick="toggleLanguagePicker('lang-select-desktop')"><span data-language-flag></span><span data-language-label>繁體中文</span><span class="currency-chevron" aria-hidden="true">▾</span></button><div class="currency-picker-menu hidden" role="listbox" aria-label="Select language" data-language-options></div></div>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="深色模式 / Dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg><svg class="ic-sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></button>
       </div>
 
       <!-- 手機版選單控制 -->
       <div class="flex items-center gap-2 md:hidden">
-        <div class="language-picker" id="lang-select-mobile" data-language-picker><button type="button" class="currency-picker-trigger language-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLanguagePicker('lang-select-mobile')"><span data-language-flag></span><span data-language-label>繁體中文</span><span class="currency-chevron" aria-hidden="true">▾</span></button><div class="currency-picker-menu hidden" role="listbox" aria-label="Select language" data-language-options></div></div>
+        <div class="language-picker" id="lang-select-mobile" data-language-picker><button type="button" class="currency-picker-trigger language-picker-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language / 選擇語言" onclick="toggleLanguagePicker('lang-select-mobile')"><span data-language-flag></span><span data-language-label>繁體中文</span><span class="currency-chevron" aria-hidden="true">▾</span></button><div class="currency-picker-menu hidden" role="listbox" aria-label="Select language" data-language-options></div></div>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="深色模式 / Dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg><svg class="ic-sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg></button>
         <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-800 text-xl p-2 rounded cursor-pointer">
           <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
@@ -709,23 +770,23 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 
       <!-- 興趣二：電腦 -->
       <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
-        <div>
+        <div class="md:order-2">
           <h3 id="editable-hobby-title-2" class="text-xl text-gray-300 mb-2 editable-element" data-i18n="hobby_title_2">我的興趣：電腦與資訊科技</h3>
           <p id="editable-hobby-2" class="text-gray-400 leading-relaxed editable-element" data-i18n="hobby_computer_desc">熱衷於探索數位科技、電腦軟硬體與網路技術。透過電腦這個無限廣闊的工具，不僅能激發邏輯思維與創作靈感，更讓我得以自主學習最新的資訊技術。</p>
         </div>
-        <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
+        <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img md:order-1">
           <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="電腦" width="800" height="576" class="w-full h-72 object-cover" loading="lazy" decoding="async">
         </div>
       </div>
 
       <!-- 政治理念 -->
       <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
-        <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
-          <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80" alt="民主自由" width="800" height="576" class="w-full h-72 object-cover" loading="lazy" decoding="async">
-        </div>
         <div>
           <h2 id="editable-political-title" class="text-2xl font-bold mb-4 editable-element" data-i18n="political_view_title">政治理念</h2>
           <p id="editable-political" class="text-gray-300 leading-relaxed editable-element" data-i18n="political_view_desc">促進民主、自由社會發展，拒絕專制政權。</p>
+        </div>
+        <div class="rounded-lg overflow-hidden border border-gray-800 shadow-xl bg-gray-900 fx-img">
+          <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80" alt="民主自由" width="800" height="576" class="w-full h-72 object-cover" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -828,11 +889,11 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
   <!-- ==================== 3. 最新消息 TAB ==================== -->
   <div id="page-news" class="tab-page hidden max-w-4xl mx-auto px-6 py-16">
     <h1 id="editable-news-title" class="text-3xl font-bold mb-8 text-amber-500 editable-element scroll-fade" data-i18n="nav_news">最新消息</h1>
-    <div class="news-tools"><input type="search" id="news-search" autocomplete="off" placeholder="搜尋消息" data-i18n-ph="ph_news_search" aria-label="搜尋消息 / Search news"></div>
+    <div class="news-tools"><svg class="news-search-ico" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg><input type="search" id="news-search" autocomplete="off" placeholder="搜尋消息" data-i18n-ph="ph_news_search" aria-label="搜尋消息 / Search news"></div>
       <div id="news-container" class="space-y-8" aria-live="polite" aria-relevant="additions text">
       <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-3">
         <div>
-          <span id="editable-news-date-3" class="text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;17/12/2026&gt;</span>
+          <span id="editable-news-date-3" class="news-date-pill text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;17/12/2026&gt;</span>
           <p id="editable-news-body-3" class="text-white text-lg mb-3 editable-element" data-i18n="news_3">本人原創歌曲「嚴在心事」現已推出，歡迎到各大平台收聽。</p>
           <a class="news-listen" href="https://open.spotify.com/album/1a8ZGrAbzEJzeEWpvhmeZT" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 26.2 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/></svg><span data-i18n="listen_spotify">在 Spotify 收聽</span></a>
           <div><button type="button" class="news-share" onclick="shareNews('news-item-3',this)"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share">分享</span></button></div>
@@ -842,7 +903,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 
       <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-1">
         <div>
-          <span id="editable-news-date-1" class="text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;13/5/2026&gt;</span>
+          <span id="editable-news-date-1" class="news-date-pill text-amber-500 text-sm font-mono block mb-2 editable-element">&lt;13/5/2026&gt;</span>
           <p id="editable-news-body-1" class="text-white text-lg editable-element" data-i18n="news_1">本人熱烈歡迎美國總統訪華，與中方共同合作。</p>
           <div><button type="button" class="news-share" onclick="shareNews('news-item-1',this)"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share">分享</span></button></div>
         </div>
@@ -851,7 +912,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 
       <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 flex justify-between items-start scroll-fade fx-card" id="news-item-2">
         <div>
-          <span id="editable-news-date-2" class="text-red-400 text-sm font-mono block mb-2 editable-element">&lt;27/3/2026&gt;</span>
+          <span id="editable-news-date-2" class="news-date-pill is-alert text-red-400 text-sm font-mono block mb-2 editable-element">&lt;27/3/2026&gt;</span>
           <p id="editable-news-body-2" class="text-white text-lg mb-4 editable-element" data-i18n="news_2_body">27日2時多，本人官方社交媒體（@mattew0205_au）受到黑客攻擊，黑客兩小時會發送一次圖片，圖片內容涉及金融詐騙，不排除採取法律行動或報警。</p>
           <p id="editable-news-sub-2" class="text-gray-300 text-sm border-l-2 border-red-500 pl-4 py-1 editable-element" data-i18n="news_2_sub">最後，本人強烈譴責盜用他人帳號、金融詐騙等行為，要求立即停止攻擊並給予賠償。</p>
           <div><button type="button" class="news-share" onclick="shareNews('news-item-2',this)"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span data-i18n="share">分享</span></button></div>
@@ -908,8 +969,10 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
             <label for="custom-amount-input" id="editable-prod2-label" class="block text-xs text-amber-500 font-bold mb-2 editable-element" data-i18n="prod2_input_label">請輸入自由贊助金額：</label>
             <div class="flex items-center gap-2 max-w-xs">
               <span id="currency-symbol-label" class="text-xl font-bold text-amber-500">HKD</span>
-              <input type="number" id="custom-amount-input" inputmode="decimal" data-i18n-ph="ph_amount" placeholder="自定義金額" value="100" class="w-full p-2.5 bg-gray-800 border border-gray-700 text-white rounded font-bold focus:border-amber-500 focus:outline-none" step="any" min="0">
+              <input type="number" id="custom-amount-input" inputmode="decimal" data-i18n-ph="ph_amount" placeholder="自定義金額" value="100" aria-describedby="custom-amount-error" class="w-full p-2.5 bg-gray-800 border border-gray-700 text-white rounded font-bold focus:border-amber-500 focus:outline-none" step="any" min="0">
             </div>
+            <div id="amount-presets" class="amount-presets" role="group" aria-label="快捷金額 / Quick amounts"></div>
+            <p id="custom-amount-error" class="contact-status err" role="alert" style="text-align:start;min-height:0;margin-top:8px" hidden></p>
           </div>
 
           <button type="button" onclick="openCustomPaymentModal()" class="btn-buy px-8 py-3 rounded font-bold text-lg shadow mb-3 flex items-center gap-2 cursor-pointer"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1.1em;height:1.1em;flex:0 0 auto"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg><span data-i18n="btn_support">給予心靈支持</span></button>
@@ -926,7 +989,10 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
         <h3 id="payment-modal-title" class="text-xl font-bold text-amber-500 flex items-center gap-2 ico ico-card" data-i18n="pay_title">請選擇您的付款方式</h3>
-        <button type="button" onclick="closePaymentModal()" aria-label="Close" class="text-gray-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>      </div>
+        <button type="button" onclick="closePaymentModal()" aria-label="Close" class="modal-close-btn text-gray-400 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="payment-item-name" class="pay-item-name"></div>
 
       <div class="mb-4 flex items-center justify-between pay-info-box">
         <label for="modal-currency-trigger" class="pay-info-label ico ico-globe" data-i18n="label_select_currency">選擇結帳幣別：</label>
@@ -941,7 +1007,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
         <span id="payment-amount-display" class="pay-info-amount">HK$ 5,000.00</span>
       </div>
 
-      <p class="text-xs text-gray-400 mb-1"><span data-i18n="pay_order_ref">訂單編號：</span><strong id="order-ref" class="text-white"></strong> <button type="button" class="copy-btn" style="margin-left:8px;padding:3px 12px" onclick="copyText($('order-ref').textContent,this)" data-i18n="copy">複製</button></p>
+      <p class="text-xs text-gray-400 mb-1"><span data-i18n="pay_order_ref">訂單編號：</span><strong id="order-ref" class="text-white"></strong> <button type="button" class="copy-btn" style="margin-inline-start:8px;padding:3px 12px" onclick="copyText($('order-ref').textContent,this)" data-i18n="copy">複製</button></p>
       <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
@@ -1017,6 +1083,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
           <li data-i18n="guide_2">以電郵連同訂單編號發送至 info@matthewau.cc.cd。</li>
           <li data-i18n="guide_3">核對後會以電郵回覆確認。</li>
         </ol>
+        <a id="pay-proof-email-btn" href="mailto:info@matthewau.cc.cd" class="pay-email-btn"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;flex:0 0 auto"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg><span data-i18n="send_proof_email">發送付款憑證電郵</span></a>
       </div>
     </div>
   </div>
@@ -1025,8 +1092,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
   <div id="admin-modal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="bg-gray-900 border border-gray-700 w-full max-w-4xl rounded-xl shadow-2xl max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center p-6 border-b border-gray-800">
-        <h3 id="admin-modal-title" class="text-xl font-bold text-amber-500"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em;margin-right:.4em"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>高級管理員後台控制中心 (Cloud Admin)</h3>
-        <button type="button" onclick="closeAdminModal()" aria-label="Close" class="text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
+        <h3 id="admin-modal-title" class="text-xl font-bold text-amber-500"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em;margin-inline-end:.4em"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>高級管理員後台控制中心 (Cloud Admin)</h3>
+        <button type="button" onclick="closeAdminModal()" aria-label="Close" class="modal-close-btn text-gray-400 hover:text-white cursor-pointer">✕</button>
       </div>
       
       <!-- 🔑 Google 登入驗證區塊 -->
@@ -1358,6 +1425,8 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     Object.entries({'zh-HK':'非港幣金額已包含 15% 服務費',en:'Non-HKD prices include a 15% service fee','zh-CN':'非港币金额已包含 15% 服务费',ja:'香港ドル以外の金額には15%の手数料が含まれます',ko:'홍콩달러 외 금액에는 15% 수수료가 포함됩니다',fr:'Les montants hors HKD incluent 15 % de frais de service',es:'Los importes que no son en HKD incluyen un 15 % de comisión',pt:'Valores fora de HKD incluem 15% de taxa de serviço',de:'Beträge außerhalb HKD enthalten 15 % Servicegebühr',hi:'गैर-HKD राशि में 15% सेवा शुल्क शामिल है',ar:'المبالغ بغير دولار هونغ كونغ تشمل رسوم خدمة 15%'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].fx_fee_note = v; });
     Object.entries({'zh-HK':'加密貨幣',en:'Cryptocurrency','zh-CN':'加密货币',ja:'暗号資産',ko:'암호화폐',fr:'Cryptomonnaie',es:'Criptomoneda',pt:'Criptomoeda',ar:'العملات الرقمية',de:'Kryptowährung',hi:'क्रिप्टोकरेंसी'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_name = v; });
     Object.entries({'zh-HK':'支援多種加密貨幣',en:'Many cryptocurrencies supported','zh-CN':'支持多种加密货币',ja:'複数の暗号資産に対応',ko:'다양한 암호화폐 지원',fr:'Plusieurs cryptomonnaies acceptées',es:'Varias criptomonedas admitidas',pt:'Várias criptomoedas aceitas',ar:'ندعم عدة عملات رقمية',de:'Viele Kryptowährungen werden unterstützt',hi:'कई क्रिप्टोकरेंसी समर्थित'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_sub = v; });
+    Object.entries({'zh-HK':'PayPal 暫不支援此貨幣，將改以 USD 結帳：',en:'PayPal does not support this currency; checkout will use USD:','zh-CN':'PayPal 暂不支持此货币，将改以 USD 结账：',ja:'PayPalはこの通貨に対応していないため、USDで決済されます：',ko:'PayPal에서 지원하지 않는 통화이므로 USD로 결제됩니다:',fr:'PayPal ne prend pas en charge cette devise ; paiement en USD :',es:'PayPal no admite esta moneda; el pago se hará en USD:',pt:'O PayPal não suporta esta moeda; o pagamento será em USD:',de:'PayPal unterstützt diese Währung nicht; Abrechnung in USD:',hi:'PayPal इस मुद्रा का समर्थन नहीं करता; भुगतान USD में होगा:',ar:'لا يدعم PayPal هذه العملة؛ سيتم الدفع بالدولار الأمريكي (USD):'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].paypal_usd_note = v; });
+    Object.entries({'zh-HK':'發送付款憑證電郵',en:'Email payment proof','zh-CN':'发送付款凭证电邮',ja:'支払い証明をメールで送る',ko:'결제 증빙 이메일 보내기',fr:'Envoyer le justificatif par e-mail',es:'Enviar comprobante por correo',pt:'Enviar comprovativo por e-mail',de:'Zahlungsnachweis per E-Mail senden',hi:'भुगतान प्रमाण ईमेल करें',ar:'إرسال إثبات الدفع عبر البريد'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].send_proof_email = v; });
     // Localized PayPal payment label (including card payments).
     const paypalLabels = {de:'PayPal / Kredit- oder Debitkarte',hi:'PayPal / क्रेडिट या डेबिट कार्ड',
       'zh-HK': 'PayPal／信用卡',
@@ -1506,8 +1575,18 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       if (!TABS.includes(tab)) return;
       if (location.hash === '#' + tab) showTab(tab); else location.hash = tab;
     }
+    function focusNewsHash(h) {
+      if (!h || !h.startsWith('news-item-')) return false;
+      showTab('news', true);
+      setTimeout(() => {
+        const el = $(h);
+        if (el) { el.classList.remove('hidden'); el.classList.add('visible'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      }, 120);
+      return true;
+    }
     window.addEventListener('hashchange', () => {
       const t = location.hash.slice(1) || 'home';
+      if (focusNewsHash(t)) return;
       if (TABS.includes(t)) showTab(t);
     });
     function showTab(tab, instant) {
@@ -1607,7 +1686,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const wrap = mkEl('div', 'bg-gray-900 border-l-4 border-amber-600 p-6 rounded-r-lg shadow-lg scroll-fade');
       wrap.id = n.id;
       const head = mkEl('div', 'flex justify-between items-center mb-2');
-      head.appendChild(mkEl('span', 'text-amber-500 text-xs font-bold tracking-wider', '<' + String(n.date || '') + '>'));
+      head.appendChild(mkEl('span', 'news-date-pill text-amber-500 text-xs font-mono font-bold tracking-wider', '<' + String(n.date || '') + '>'));
       const del = mkEl('button', 'admin-only text-red-500 text-xs hover:underline cursor-pointer' + (isAdmin ? '' : ' hidden'), '[刪除]');
       del.type = 'button';
       del.addEventListener('click', () => deleteNews(n.id));
@@ -1876,7 +1955,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const el = $(id); if (!el) return;
       const c = el.cloneNode(true); c.querySelectorAll('button').forEach(b => b.remove());
       const text = (c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140);
-      const url = location.origin + location.pathname + '#news';
+      const url = location.origin + location.pathname + '#' + id;
       if (navigator.share) {
         try { await navigator.share({ title: BASE_TITLE, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
       }
@@ -2060,7 +2139,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     }
 
     // ===== 嚴在心事 彈窗（每個瀏覽階段只彈一次；未處理 Cookie 橫額時先不彈） =====
-    function maybeShowPromo() { if (document.body.classList.contains('modal-open')) return;
+    function maybeShowPromo() { if (currentTab === 'shop' || document.body.classList.contains('modal-open')) return;
       try { if (sessionStorage.getItem('promo_seen')) return; } catch (e) { }
       const cb = $('consent-banner'); if (cb && !cb.hidden) return;
       if (document.querySelector('.modal-bg:not(.hidden)')) return;
@@ -2307,7 +2386,43 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       if ($('currency-symbol-label')) $('currency-symbol-label').textContent = currency;
       const price = $('editable-prod1-price');
       if (price) price.textContent = fmtMoney(currency, PRODUCT1_HKD * RATES[currency]);
+      renderAmountPresets();
+      setCustomAmountError('');
       if (!$('payment-modal').classList.contains('hidden')) updatePaymentDisplay();
+    }
+    const PRESET_AMOUNTS_HKD = [50, 100, 500, 1000];
+    function syncPresetActiveState() {
+      const inp = $('custom-amount-input');
+      const curVal = inp ? parseFloat(inp.value) : NaN;
+      document.querySelectorAll('#amount-presets .amount-chip').forEach(btn => {
+        const match = isFinite(curVal) && Math.abs(curVal - parseFloat(btn.dataset.val)) < 1e-6;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+    }
+    function renderAmountPresets() {
+      const box = $('amount-presets');
+      if (!box) return;
+      const dec = currencyDecimals(selectedCurrency);
+      box.innerHTML = '';
+      PRESET_AMOUNTS_HKD.forEach(hkd => {
+        const amt = roundMoney(selectedCurrency, hkd * RATES[selectedCurrency]);
+        const btn = mkEl('button', 'amount-chip', fmtMoney(selectedCurrency, amt));
+        btn.type = 'button';
+        btn.dataset.val = amt.toFixed(dec);
+        btn.addEventListener('click', () => {
+          const inp = $('custom-amount-input');
+          if (inp) { inp.value = btn.dataset.val; setCustomAmountError(''); syncPresetActiveState(); }
+        });
+        box.appendChild(btn);
+      });
+      syncPresetActiveState();
+    }
+    function setCustomAmountError(msg) {
+      const err = $('custom-amount-error');
+      const inp = $('custom-amount-input');
+      if (err) { err.textContent = msg || ''; err.hidden = !msg; }
+      if (inp) { inp.classList.toggle('is-invalid', !!msg); if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
     }
     async function detectUserCurrencyByIP() {
       const j = await getIpInfo();
@@ -2330,15 +2445,22 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
     }
     function closePaymentModal() { closeModal('payment-modal'); }
     function openCustomPaymentModal() {
-      const v = parseFloat($('custom-amount-input').value);
+      const inp = $('custom-amount-input');
+      const v = parseFloat(inp ? inp.value : '');
       const inHkd = v / RATES[selectedCurrency];
-      if (!isFinite(v) || inHkd < 1 || inHkd > 1000000) return alert(i18nData[currentLang].amount_invalid);
-      const hkd = v / RATES[selectedCurrency];
-      openPaymentModal(hkd, 'prod2_title');
+      if (!isFinite(v) || inHkd < 1 || inHkd > 1000000) {
+        setCustomAmountError((i18nData[currentLang] && i18nData[currentLang].amount_invalid) || 'Invalid amount');
+        if (inp) inp.focus();
+        return;
+      }
+      setCustomAmountError('');
+      openPaymentModal(inHkd, 'prod2_title');
     }
     function updatePaymentDisplay() {
       const converted = currentGlobalAmountHKD * RATES[selectedCurrency];
-      $('payment-amount-display').textContent = fmtMoney(selectedCurrency, converted);
+      const amtText = fmtMoney(selectedCurrency, converted);
+      if ($('payment-item-name')) $('payment-item-name').textContent = currentItemName;
+      $('payment-amount-display').textContent = amtText;
       $('order-ref').textContent = currentOrderRef;
       const hkdAmt = Math.max(0.01, roundMoney('HKD', currentGlobalAmountHKD));
       $('alipay-amount').textContent = fmtMoney('HKD', hkdAmt);
@@ -2349,12 +2471,22 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       const ppMin = Math.pow(10, -ppDec);
       const ppAmt = Math.max(ppMin, roundMoney(ppCur, currentGlobalAmountHKD * RATES[ppCur]));
       const note = $('paypal-cur-note');
-      if (note) { note.hidden = ppOk; note.textContent = 'PayPal: ' + fmtMoney('USD', ppAmt); }
+      if (note) {
+        note.hidden = ppOk;
+        const prefix = (i18nData[currentLang] && i18nData[currentLang].paypal_usd_note) || 'PayPal:';
+        note.textContent = prefix + ' ' + fmtMoney('USD', ppAmt);
+      }
       const p = new URLSearchParams({
         cmd: '_xclick', business: 'jxpan4841@gmail.com', currency_code: ppCur,
         amount: ppAmt.toFixed(ppDec), item_name: currentItemName, invoice: currentOrderRef, no_shipping: '1'
       });
       $('paypal-link-btn').href = 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
+      const mailBtn = $('pay-proof-email-btn');
+      if (mailBtn) {
+        const subj = 'Order ' + currentOrderRef + ' - ' + currentItemName;
+        const body = 'Order Ref: ' + currentOrderRef + '\nItem: ' + currentItemName + '\nAmount: ' + amtText + ' (' + fmtMoney('HKD', hkdAmt) + ')\n\n';
+        mailBtn.href = 'mailto:info@matthewau.cc.cd?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+      }
     }
     function togglePayPanel(id) {
       ['alipay-sec', 'fps-sec'].forEach(x => { const e = $(x); if (!e) return; if (x === id) e.classList.toggle('hidden'); else e.classList.add('hidden'); });
@@ -2375,8 +2507,10 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
       initMarqueeSync();
       chooseFirstVisitLanguage();
       const h = location.hash.slice(1);
-      const startTab = TABS.includes(h) ? h : 'home';
-      showTab(startTab, true);
+      const isNewsItemHash = focusNewsHash(h);
+      const startTab = isNewsItemHash ? 'news' : (TABS.includes(h) ? h : 'home');
+      if (!isNewsItemHash) showTab(startTab, true);
+      { const inp = $('custom-amount-input'); if (inp) inp.addEventListener('input', () => { setCustomAmountError(''); syncPresetActiveState(); }); }
       { const sc = lsGet('last_currency'); if (sc && RATES[sc] && !NON_STANDARD_CURRENCIES.has(sc)) { currencyChosenByUser = true; selectedCurrency = sc; } }
       renderCurrencyPickers();
       renderLanguagePickers();
