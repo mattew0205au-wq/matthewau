@@ -9,10 +9,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  syntax:
+  syntax-and-browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
@@ -39,10 +42,49 @@ jobs:
           done
           cat /tmp/syntax.log >> "$GITHUB_STEP_SUMMARY"
           exit "$failed"
-      - name: Upload syntax report
+      - name: Browser smoke test
+        shell: bash
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright >/dev/null
+          npx playwright install chromium
+          python3 -m http.server 8000 >/tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          sleep 2
+          cat > /tmp/smoke.cjs <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage();
+            const errors = [];
+            page.on('pageerror', e => errors.push('PAGE ERROR: '+e.message));
+            page.on('console', m => { if(m.type()==='error') errors.push('CONSOLE ERROR: '+m.text()); });
+            page.on('requestfailed', r => errors.push('REQUEST FAILED: '+r.url()+' '+r.failure()?.errorText));
+            await page.goto('http://127.0.0.1:8000/', {waitUntil:'domcontentloaded', timeout:30000});
+            await page.waitForTimeout(5000);
+            const state = await page.evaluate(() => ({
+              title: document.title,
+              bodyTextLength: (document.body.innerText || '').trim().length,
+              visiblePages: [...document.querySelectorAll('.tab-page')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.id),
+              htmlClass: document.documentElement.className,
+              bodyHeight: document.body.scrollHeight
+            }));
+            const report = {state, errors};
+            require('fs').writeFileSync('/tmp/browser-report.json', JSON.stringify(report,null,2));
+            console.log(JSON.stringify(report,null,2));
+            await browser.close();
+            if(state.bodyTextLength < 100 || state.visiblePages.length === 0 || errors.some(x=>x.startsWith('PAGE ERROR'))) process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/smoke.cjs
+          kill $SERVER_PID || true
+      - name: Upload diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: inline-js-syntax-report
-          path: /tmp/syntax.log
+          name: site-diagnostics
+          path: |
+            /tmp/syntax.log
+            /tmp/browser-report.json
+            /tmp/http.log
           if-no-files-found: warn
