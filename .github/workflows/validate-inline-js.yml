@@ -20,7 +20,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r'<script\b([^>]*)>([\s\\S]*?)</script\s*>', html, re.I)
+          scripts = re.findall(r'<script\b([^>]*)>([\s\S]*?)</script\s*>', html, re.I)
           count = 0
           for attrs, body in scripts:
               if 'application/ld+json' in attrs.lower() or 'src=' in attrs.lower():
@@ -29,7 +29,20 @@ jobs:
               Path(f"/tmp/inline-{count}.js").write_text(body, encoding="utf-8")
           print(f"Extracted {count} inline JavaScript blocks")
           PY
+          : > /tmp/syntax.log
+          failed=0
           for file in /tmp/inline-*.js; do
-            echo "Checking $file"
-            node --check "$file"
+            echo "Checking $file" | tee -a /tmp/syntax.log
+            node --check "$file" 2>&1 | tee -a /tmp/syntax.log
+            status=${PIPESTATUS[0]}
+            if [ "$status" -ne 0 ]; then failed=1; fi
           done
+          cat /tmp/syntax.log >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - name: Upload syntax report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inline-js-syntax-report
+          path: /tmp/syntax.log
+          if-no-files-found: warn
