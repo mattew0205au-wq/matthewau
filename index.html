@@ -1507,6 +1507,20 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       btc_title:"Mit Bitcoin bezahlen", eth_title:"Mit Ethereum bezahlen", addr_label:"Empfängeradresse:",
       quote_napoleon_author:"—— Napoléon Bonaparte"
     });
+    // Complete German translations for all legacy interface keys.
+    Object.assign(i18nData.de, {
+      quote_churchill_author:"—— Winston Churchill", anon_user:"Anonym", signature_name:"Matthew Au",
+      news_1:"Ich begrüße den Besuch des US-Präsidenten in China und die Zusammenarbeit mit der chinesischen Seite.",
+      news_3:"Mein eigener Song „嚴在心事“ ist erschienen. Hören Sie ihn auf den großen Musikplattformen.",
+      news_2_body:"Am 27. gegen 2 Uhr morgens wurde mein offizielles Social-Media-Konto (@mattew0205_au) gehackt. Dabei wurden Bilder im Zusammenhang mit Finanzbetrug veröffentlicht. Ich prüfe rechtliche Schritte und eine mögliche Anzeige bei der Polizei.",
+      news_2_sub:"Ich verurteile den Diebstahl fremder Konten und Finanzbetrug aufs Schärfste und fordere die sofortige Einstellung dieser Handlungen sowie eine Entschädigung.",
+      opt_hkd:"HKD (Hongkong-Dollar)", opt_usd:"USD (US-Dollar)", opt_cny:"CNY (chinesischer Yuan)", opt_eur:"EUR (Euro)", opt_twd:"TWD (neuer Taiwan-Dollar)",
+      cookie_text:"Diese Website verwendet Cookies und ähnliche Technologien, etwa für Besucherstatistiken und Werbung. Mit „Akzeptieren“ stimmen Sie der Nutzung zu. Sie können Ihre Auswahl jederzeit über die Cookie-Einstellungen am Seitenende ändern. Weitere Informationen:",
+      pay_terms_prefix:"Mit der Zahlung bestätigen Sie, dass Sie die folgenden Bedingungen gelesen haben und akzeptieren:",
+      alipay_name:"AlipayHK", btc_sub:"Nur Bitcoin-Mainnet", eth_sub:"Nur Ethereum-Mainnet",
+      btc_title:"Mit Bitcoin bezahlen", eth_title:"Mit Ethereum bezahlen", addr_label:"Empfängeradresse:",
+      quote_napoleon_author:"—— Napoléon Bonaparte"
+    });
     i18nData.ru = Object.assign({}, i18nData.en, {
       nav_home:"Главная", nav_words:"Статьи", nav_news:"Новости", nav_shop:"Магазин",
       marquee_text:"Добро пожаловать на официальный сайт Matthew Au",
@@ -1864,6 +1878,20 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       i18nData[locale] = Object.assign({}, i18nData[locale] || i18nData.en, values);
     });
 
+    // Ensure all Russian legacy interface labels are translated rather than inherited from English.
+    Object.assign(i18nData.ru, {
+      signature_name:"Matthew Au",
+      political_view_desc:"Я выступаю за демократию и свободное общество и против авторитарного правления.",
+      review1_author:"Аноним — 02.11.2023", review2_author:"Аноним — 06.07.2023",
+      news_1:"Я приветствую визит президента США в Китай и сотрудничество с китайской стороной.",
+      news_3:"Моя авторская песня «嚴在心事» уже доступна. Слушайте её на основных музыкальных платформах.",
+      news_2_body:"27-го числа около 2 часов ночи мой официальный аккаунт в социальных сетях (@mattew0205_au) был взломан. В нём публиковались изображения, связанные с финансовым мошенничеством. Я рассматриваю возможность обращения в полицию и принятия правовых мер.",
+      news_2_sub:"Я решительно осуждаю захват чужих аккаунтов и финансовое мошенничество и требую немедленно прекратить эти действия и возместить ущерб.",
+      opt_hkd:"HKD (гонконгский доллар)", opt_usd:"USD (доллар США)", opt_cny:"CNY (китайский юань)", opt_eur:"EUR (евро)", opt_twd:"TWD (новый тайваньский доллар)",
+      cookie_text:"Этот сайт использует файлы cookie и аналогичные технологии, например для статистики посещений и рекламы. Нажимая «Принять», вы соглашаетесь с их использованием. Изменить выбор можно в настройках cookie внизу страницы. Подробнее:",
+      pay_terms_prefix:"Оплачивая заказ, вы подтверждаете, что прочитали и принимаете следующие условия:",
+      quote_churchill_author:"—— Уинстон Черчилль", quote_napoleon_author:"—— Наполеон Бонапарт"
+    });
     let currentLang = 'zh-HK';
     // Shared visitor country code is declared with the language state above.
     let isEditMode = false;
@@ -1888,7 +1916,8 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       pt:['pt','br','ao','mz','cv','gw','st','tl','mo'],
       ar:['sa','ae','qa','kw','bh','om','ye','jo','lb','iq','sy','eg','sd','ly','tn','dz','ma','mr','ps','so','km','dj','td','er'],
       de:['de','at','ch','li','lu','be'],
-      ru:['ru','by','kz','kg','tj','uz','tm','az','am','md'],\n      id:['id'],vi:['vn'],th:['th']
+      ru:['ru','by','kz','kg','tj','uz','tm','az','am','md'],
+      id:['id'],vi:['vn'],th:['th']
     };
     function syncLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const o=LANGUAGE_OPTIONS.find(x=>x[0]===currentLang)||LANGUAGE_OPTIONS[0],f=p.querySelector('[data-language-flag]'),n=p.querySelector('[data-language-label]'),matches=visitorCountryCode&&(LANGUAGE_COUNTRY_MATCH[currentLang]||[]).includes(visitorCountryCode),flagCode=matches?visitorCountryCode:o[2];if(f){f.innerHTML=langFlag(flagCode);const img=f.querySelector('img');if(img)img.onerror=()=>{img.onerror=null;img.src='https://flagcdn.com/'+o[2]+'.svg';};}if(n)n.textContent=o[1];const m=p._languageMenu||p.querySelector('[data-language-options]');if(m)m.querySelectorAll('[data-lang]').forEach(b=>{const opt=LANGUAGE_OPTIONS.find(x=>x[0]===b.dataset.lang),countryMatch=opt&&visitorCountryCode&&(LANGUAGE_COUNTRY_MATCH[opt[0]]||[]).includes(visitorCountryCode),code=countryMatch?visitorCountryCode:(opt?opt[2]:'hk');b.setAttribute('aria-selected',String(b.dataset.lang===currentLang));const flag=b.querySelector('img');if(flag){flag.src='https://flagcdn.com/'+code+'.svg';flag.alt=code.toUpperCase();}});});}
     async function refreshVisitorLanguageFlag(){const info=await getIpInfo();const cc=String(info&&info.country_code||'').toLowerCase();if(/^[a-z]{2}$/.test(cc)){visitorCountryCode=cc;syncLanguagePickers();}}
