@@ -647,8 +647,6 @@ html[data-theme="dark"] .pay-item-name{color:#c9d6db}
 .pay-email-btn:hover{background:var(--ma-navy);color:#fff!important}
 html[data-theme="dark"] .pay-email-btn{border-color:#5ccbdd;color:#5ccbdd!important}
 html[data-theme="dark"] .pay-email-btn:hover{background:#5ccbdd;color:#0f1a1f!important}
-/* Clear (PDF) indicator on legal links */
-footer a[href$=".pdf"]::after{content:" (PDF)";font-size:.78em;opacity:.68}
 /* Comfortable mobile touch targets */
 @media(max-width:767px){#mobile-menu a{display:flex;align-items:center;min-height:44px}}
 @media(pointer:coarse){footer a,footer button,.amount-chip,.modal-close-btn{min-height:44px;display:inline-flex;align-items:center;padding-inline:8px}}
@@ -899,10 +897,6 @@ html.has-intro .hero-actions{animation-delay:1.7s}
             <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.125em"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
           </a>
         </div>
-        <p class="mt-5 text-sm text-gray-400">
-          <a href="https://wa.me/447510950114" target="_blank" rel="noopener noreferrer" class="hover:underline">WhatsApp</a>
-
-        </p>
       </div>
     </section>
   </div>
@@ -1048,7 +1042,6 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       </div>
 
       <p class="text-xs text-gray-400 mb-1"><span data-i18n="pay_order_ref">訂單編號：</span><strong id="order-ref" class="text-white"></strong> <button type="button" class="copy-btn" style="margin-inline-start:8px;padding:3px 12px" onclick="copyText($('order-ref').textContent,this)" data-i18n="copy">複製</button></p>
-      <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
         <div class="fx-fee-note" data-i18n="fx_fee_note" hidden>非港幣金額已包含 15% 服務費</div>
@@ -1175,7 +1168,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
 
   <!-- 歐盟／GDPR Cookie 同意橫額（只對歐盟等地區 IP 顯示） -->
   <div id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-labelledby="consent-text" hidden>
-    <p id="consent-text"><span data-i18n="cookie_text">本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見</span> <a href="Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer" data-i18n="privacy_policy">隱私權政策</a></p>
+    <p id="consent-text"><span data-i18n="cookie_text">本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。</span></p>
     <div class="consent-actions">
       <button type="button" id="consent-reject" onclick="setConsent('denied')" data-i18n="cookie_reject">拒絕</button>
       <button type="button" id="consent-accept" onclick="setConsent('granted')" data-i18n="cookie_accept">接受</button>
@@ -1186,8 +1179,6 @@ html.has-intro .hero-actions{animation-delay:1.7s}
   <footer class="bg-black py-8 text-center text-xs text-gray-500 border-t border-gray-900 space-y-3 scroll-fade">
     <p><span>© 2026 Matthew Au</span> — <span data-i18n="footer_rights">保留所有權利</span></p>
     <div class="flex justify-center flex-wrap gap-6 text-gray-400">
-      <a href="Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer" class="hover:underline cursor-pointer" data-i18n="privacy_policy">隱私權政策</a>
-      <a href="Terms_of_Use.pdf" target="_blank" rel="noopener noreferrer" class="hover:underline cursor-pointer" data-i18n="terms_of_use">網站使用條款及免責聲明</a>
       <a href="https://kwokfenix.net" target="_blank" rel="noopener noreferrer" class="hover:underline cursor-pointer">KWOKFENIX.NET</a>
       <button type="button" id="cookie-settings-btn" onclick="showConsentBanner()" class="hidden hover:underline cursor-pointer footer-admin-btn" data-i18n="cookie_settings">Cookie 設定</button>
       <button type="button" onclick="openAdminModal()" class="hover:underline cursor-pointer footer-admin-btn" data-i18n="admin_login">管理員登入</button>
@@ -1377,7 +1368,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         btn_support: "給予心靈支持",
         label_select_currency: "選擇結帳幣別：",
         opt_hkd: "HKD (港幣)", opt_usd: "USD (美元)", opt_cny: "CNY (人民幣)", opt_eur: "EUR (歐元)", opt_twd: "TWD (新台幣)",
-        privacy_policy: "隱私權政策", cookie_text: "本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見", cookie_accept: "接受", cookie_reject: "拒絕", cookie_settings: "Cookie 設定", terms_of_use: "網站使用條款及免責聲明",
+        privacy_policy: "隱私權政策", cookie_text: "本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。", cookie_accept: "接受", cookie_reject: "拒絕", cookie_settings: "Cookie 設定", terms_of_use: "網站使用條款及免責聲明",
         pay_title: "請選擇您的付款方式", pay_amount: "應付金額：", pay_order_ref: "訂單編號：", pay_terms_prefix: "付款即表示您已閱讀並同意", pay_receiver: "收款帳號：", pay_go: "前往付款 ➔",
         alipay_name: "AlipayHK", alipay_sub: "支付寶直接掃碼轉帳", alipay_show: "顯示 QR Code ➔", alipay_scan_title: "請使用 AlipayHK App 掃碼付款", alipay_amount_label: "請轉帳金額（港幣）：", alipay_note: "完成轉帳後，請保留截圖，並於電郵註明訂單編號以便核對。", pay_show: "顯示 ➔", fps_name: "FPS 轉數快", fps_sub: "以 FPS ID 轉帳", fps_title: "使用 FPS 轉數快付款", fps_id_label: "FPS ID：", fps_note: "轉帳時請在備註填寫訂單編號；完成後請保留截圖並以電郵通知。", btc_sub: "僅限 Bitcoin 主網", eth_sub: "僅限 Ethereum 主網", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金額以轉帳當日匯率為準，請先以電郵聯絡確認。僅限對應網絡，轉錯網絡資金將無法找回。完成後請附上交易哈希（TxID）及訂單編號。", copy: "複製", copied: "已複製", share: "分享", ph_news_search: "搜尋消息", news_more: "載入更多", news_none: "沒有符合的消息", guide_title: "付款後怎樣做？", guide_1: "保留付款截圖（加密貨幣請保留交易哈希 TxID）。", guide_2: "以電郵連同訂單編號發送至 info@matthewau.cc.cd。", guide_3: "核對後會以電郵回覆確認。", last_used: "上次使用", alipay_qr_missing: "QR Code 暫時無法載入，請改用 PayPal 或以電郵聯絡。",
         footer_rights: "保留所有權利", admin_login: "管理員登入", ph_amount: "自定義金額", quote_napoleon_author: "—— Napoléon Bonaparte 拿破崙",
@@ -1411,7 +1402,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         btn_support: "Give Moral Support",
         label_select_currency: "Select Payment Currency:",
         opt_hkd: "HKD (Hong Kong Dollar)", opt_usd: "USD (US Dollar)", opt_cny: "CNY (Chinese Yuan)", opt_eur: "EUR (Euro)", opt_twd: "TWD (New Taiwan Dollar)",
-        privacy_policy: "Privacy Policy", cookie_text: "This site uses cookies and similar technologies (e.g. analytics and advertising). Click “Accept” to consent; you can change your choice at any time via “Cookie settings” in the footer. See our", cookie_accept: "Accept", cookie_reject: "Reject", cookie_settings: "Cookie settings", terms_of_use: "Terms of Use",
+        privacy_policy: "Privacy Policy", cookie_text: "This site uses cookies and similar technologies (e.g. analytics and advertising). Click “Accept” to consent; you can change your choice at any time via “Cookie settings” in the footer.", cookie_accept: "Accept", cookie_reject: "Reject", cookie_settings: "Cookie settings", terms_of_use: "Terms of Use",
         pay_title: "Choose a payment method", pay_amount: "Amount due:", pay_order_ref: "Order ref: ", pay_terms_prefix: "By paying you agree to the", pay_receiver: "Payee: ", pay_go: "Pay now ➔",
         alipay_name: "AlipayHK", alipay_sub: "Scan the QR code to transfer", alipay_show: "Show QR Code ➔", alipay_scan_title: "Scan with the AlipayHK app", alipay_amount_label: "Amount to transfer (HKD): ", alipay_note: "After transferring, please keep a screenshot and email it to us with your order ref.", pay_show: "Show ➔", fps_name: "FPS (Hong Kong)", fps_sub: "Transfer via FPS ID", fps_title: "Pay with FPS", fps_id_label: "FPS ID:", fps_note: "Put your order number in the transfer remark; afterwards keep the screenshot and notify us by email.", btc_sub: "Bitcoin mainnet only", eth_sub: "Ethereum mainnet only", btc_title: "Pay with Bitcoin", eth_title: "Pay with Ethereum", addr_label: "Receiving address:", crypto_note: "The amount follows the exchange rate on the day of transfer; please email us to confirm first. Use the matching network only — funds sent on the wrong network cannot be recovered. Afterwards send the transaction hash (TxID) and your order number.", copy: "Copy", copied: "Copied", share: "Share", ph_news_search: "Search news", news_more: "Load more", news_none: "No matching news", guide_title: "What to do after paying?", guide_1: "Keep your payment screenshot (for crypto, keep the transaction hash / TxID).", guide_2: "Email it together with your order number to info@matthewau.cc.cd.", guide_3: "We will reply by email once it is verified.", last_used: "Last used", alipay_qr_missing: "The QR code could not be loaded. Please use PayPal or contact us by email.",
         footer_rights: "All rights reserved", admin_login: "Admin login", ph_amount: "Custom amount", quote_napoleon_author: "—— Napoléon Bonaparte",
@@ -1444,7 +1435,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         btn_support: "给予心灵支持",
         label_select_currency: "选择结算币别：",
         opt_hkd: "HKD (港币)", opt_usd: "USD (美元)", opt_cny: "CNY (人民币)", opt_eur: "EUR (欧元)", opt_twd: "TWD (新台币)",
-        privacy_policy: "隐私权政策", cookie_text: "本网站会使用 Cookie 及类似技术（如浏览统计、广告）。点击“接受”即表示你同意；你可随时通过页脚“Cookie 设置”更改。详见", cookie_accept: "接受", cookie_reject: "拒绝", cookie_settings: "Cookie 设置", terms_of_use: "网站使用条款及免责声明",
+        privacy_policy: "隐私权政策", cookie_text: "本网站会使用 Cookie 及类似技术（如浏览统计、广告）。点击“接受”即表示你同意；你可随时通过页脚“Cookie 设置”更改。", cookie_accept: "接受", cookie_reject: "拒绝", cookie_settings: "Cookie 设置", terms_of_use: "网站使用条款及免责声明",
         pay_title: "请选择您的付款方式", pay_amount: "应付金额：", pay_order_ref: "订单编号：", pay_terms_prefix: "付款即表示您已阅读并同意", pay_receiver: "收款账号：", pay_go: "前往付款 ➔",
         alipay_name: "AlipayHK 支付宝", alipay_sub: "支付宝直接扫码转账", alipay_show: "显示 QR Code ➔", alipay_scan_title: "请使用 AlipayHK App 扫码付款", alipay_amount_label: "请转账金额（港币）：", alipay_note: "完成转账后，请保留截图，并于电邮注明订单编号以便核对。", pay_show: "显示 ➔", fps_name: "FPS 转数快", fps_sub: "通过 FPS ID 转账", fps_title: "使用 FPS 转数快付款", fps_id_label: "FPS ID：", fps_note: "转账时请在备注填写订单编号；完成后请保留截图并通过电邮通知。", btc_sub: "仅限 Bitcoin 主网", eth_sub: "仅限 Ethereum 主网", btc_title: "使用 Bitcoin 付款", eth_title: "使用 Ethereum 付款", addr_label: "收款地址：", crypto_note: "金额以转账当日汇率为准，请先通过电邮联系确认。仅限对应网络，转错网络资金将无法找回。完成后请附上交易哈希（TxID）及订单编号。", copy: "复制", copied: "已复制", share: "分享", ph_news_search: "搜索消息", news_more: "加载更多", news_none: "没有符合的消息", guide_title: "付款后怎么做？", guide_1: "保留付款截图（加密货币请保留交易哈希 TxID）。", guide_2: "通过电邮连同订单编号发送至 info@matthewau.cc.cd。", guide_3: "核对后会通过电邮回复确认。", last_used: "上次使用", alipay_qr_missing: "QR Code 暂时无法加载，请改用 PayPal 或以电邮联系。",
         footer_rights: "保留所有权利", admin_login: "管理员登录", ph_amount: "自定义金额", quote_napoleon_author: "—— Napoléon Bonaparte 拿破仑",
@@ -1606,7 +1597,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       label_select_currency:"عملة الدفع:",opt_hkd:"HKD (دولار هونغ كونغ)",opt_usd:"USD (دولار أمريكي)",
       opt_cny:"CNY (يوان صيني)",opt_eur:"EUR (يورو)",opt_twd:"TWD (دولار تايواني)",
       privacy_policy:"سياسة الخصوصية",
-      cookie_text:"يستخدم هذا الموقع ملفات تعريف الارتباط وتقنيات مشابهة للتحليلات والإعلانات. اختر «قبول» للموافقة، ويمكنك تغيير اختيارك من إعدادات ملفات تعريف الارتباط في أسفل الصفحة. التفاصيل:",
+      cookie_text:"يستخدم هذا الموقع ملفات تعريف الارتباط وتقنيات مشابهة للتحليلات والإعلانات. اختر «قبول» للموافقة، ويمكنك تغيير اختيارك من إعدادات ملفات تعريف الارتباط في أسفل الصفحة.",
       cookie_accept:"قبول",cookie_reject:"رفض",cookie_settings:"إعدادات ملفات تعريف الارتباط",terms_of_use:"شروط الاستخدام",
       pay_title:"اختر طريقة الدفع",pay_amount:"المبلغ المستحق:",pay_order_ref:"رقم الطلب:",pay_terms_prefix:"يعني الدفع موافقتك على",pay_receiver:"المستفيد:",pay_go:"المتابعة إلى الدفع",
       alipay_name:"AlipayHK",alipay_sub:"امسح رمز QR للتحويل",alipay_show:"إظهار رمز QR",alipay_scan_title:"امسح الرمز باستخدام تطبيق AlipayHK",
@@ -1910,14 +1901,35 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     function getIpInfo() {
       if (!ipInfoPromise) {
         ipInfoPromise = (async () => {
-          // IP databases can disagree substantially on city-level locations.
-          // Compare independent country results; only expose a city when providers agree.
           const safeJson = async (url) => {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 3500);
-            try { const response = await fetch(url, { signal: controller.signal, cache: 'no-store' }); if (!response.ok) return null; return await response.json(); }
-            catch (_) { return null; } finally { clearTimeout(timer); }
+            const timer = setTimeout(() => controller.abort(), 4000);
+            try {
+              const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+              if (!response.ok) return null;
+              return await response.json();
+            } catch (_) { return null; }
+            finally { clearTimeout(timer); }
           };
+
+          // IPinfo is the primary provider for city/region estimates.
+          // This unauthenticated legacy endpoint is limited to 1,000 requests/day per visitor IP.
+          const primary = await safeJson('https://ipinfo.io/json');
+          if (primary && primary.country) {
+            const countryCode = String(primary.country).toUpperCase();
+            return {
+              success:true,
+              country_code:countryCode,
+              country:primary.country,
+              region:primary.region || '',
+              city:primary.city || '',
+              ip:primary.ip || '',
+              location_precision:(primary.city || primary.region) ? 'ip-city-estimate' : 'country-only',
+              location_provider:'IPinfo'
+            };
+          }
+
+          // Fallback: retain the existing country consensus if IPinfo is unavailable.
           const [a,b,c] = await Promise.all([
             safeJson('https://ipwho.is/'),
             safeJson('https://ipapi.co/json/'),
@@ -1931,13 +1943,14 @@ html.has-intro .hero-actions{animation-delay:1.7s}
           if (!rows.length) return null;
           const counts = {};
           rows.forEach(x => counts[x.cc] = (counts[x.cc] || 0) + 1);
-          const sorted = Object.entries(counts).sort((x,y) => y[1]-x[1]);
-          const countryCode = sorted[0][0];
+          const countryCode = Object.entries(counts).sort((x,y) => y[1]-x[1])[0][0];
           const matching = rows.filter(x => x.cc === countryCode);
           const best = matching.find(x => x.country) || matching[0];
-          // IP databases are not reliable enough to identify a Hong Kong district or a city.
-          // Use IP only for country-level defaults; never present a guessed city as the visitor's location.
-          return { success:true, country_code:countryCode, country:best.country || '', region:'', city:'', ip:best.ip || '', location_precision:'country-only' };
+          return {
+            success:true, country_code:countryCode, country:best.country || '',
+            region:'', city:'', ip:best.ip || '', location_precision:'country-only',
+            location_provider:'fallback'
+          };
         })();
       }
       return ipInfoPromise;
@@ -1978,7 +1991,9 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         visited_page: pageName,
         timestamp: Date.now()
       };
-      const ipLoc = ipRes ? (ipRes.country || ipRes.country_code || '未知地區') + '（IP 國家級估算）' : '定位解析中...';
+      const ipLoc = ipRes
+        ? [ipRes.city, ipRes.region, ipRes.country || ipRes.country_code].filter(Boolean).join('、') + (ipRes.location_precision === 'ip-city-estimate' ? '（IP 城市估算）' : '（IP 國家級估算）')
+        : '定位解析中...';
       base.location = ipLoc;
       base.coords = null;
       saveLogToFirebase(base);
