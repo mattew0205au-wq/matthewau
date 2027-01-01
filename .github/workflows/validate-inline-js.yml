@@ -1,0 +1,35 @@
+name: Validate inline JavaScript
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '.github/workflows/validate-inline-js.yml'
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check inline JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>', html, re.I)
+          count = 0
+          for attrs, body in scripts:
+              if 'application/ld+json' in attrs.lower() or 'src=' in attrs.lower():
+                  continue
+              count += 1
+              Path(f"/tmp/inline-{count}.js").write_text(body, encoding="utf-8")
+          print(f"Extracted {count} inline JavaScript blocks")
+          PY
+          for file in /tmp/inline-*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
