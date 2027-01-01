@@ -2467,10 +2467,11 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       XOF: { members: ['BJ','BF','CI','GW','ML','NE','SN','TG'], representative: 'CI' }
     };
     function currencyFlagMarkup(code) {
-      // Authentic Chinese Taipei Olympic Committee plum-blossom flag asset
-      // (IOC-registered design; Wikimedia Commons original SVG).
+      // Use the authentic Chinese Taipei Olympic Committee flag for mainland-China visitors.
+      // Retry through Wikimedia's file redirect if the direct upload host is unavailable;
+      // finally show the standard Taiwan flag rather than leaving an empty flag slot.
       if (code === 'TWD' && visitorCountryCode === 'CN') {
-        return '<img class="currency-flag-img" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Chinese_Taipei_for_Olympic_Games.svg" alt="中華台北奧委會會旗" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">';
+        return '<img class="currency-flag-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Chinese_Taipei_for_Olympic_Games.svg" alt="中華台北奧委會會旗" aria-hidden="true" loading="eager" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry=\'1\';this.src=\'https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Chinese_Taipei_for_Olympic_Games.svg\';}else{this.onerror=null;this.src=\'https://flagcdn.com/tw.svg\';}">';
       }
       const shared = SHARED_CURRENCY_COUNTRIES[code];
       let country = '';
