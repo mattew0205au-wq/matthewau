@@ -1924,9 +1924,9 @@ html.has-intro .hero-actions{animation-delay:1.7s}
             safeJson('https://api.country.is/')
           ]);
           const rows = [
-            a && a.success && a.country_code ? { cc:String(a.country_code).toUpperCase(), city:a.city || '', region:a.region || '', country:a.country || '', ip:a.ip || '' } : null,
-            b && b.country_code ? { cc:String(b.country_code).toUpperCase(), city:b.city || '', region:b.region || '', country:b.country_name || '', ip:b.ip || '' } : null,
-            c && c.country ? { cc:String(c.country).toUpperCase(), city:'', region:'', country:'', ip:c.ip || '' } : null
+            a && a.success && a.country_code ? { cc:String(a.country_code).toUpperCase(), country:a.country || '', ip:a.ip || '' } : null,
+            b && b.country_code ? { cc:String(b.country_code).toUpperCase(), country:b.country_name || '', ip:b.ip || '' } : null,
+            c && c.country ? { cc:String(c.country).toUpperCase(), ip:c.ip || '' } : null
           ].filter(Boolean);
           if (!rows.length) return null;
           const counts = {};
@@ -1934,10 +1934,10 @@ html.has-intro .hero-actions{animation-delay:1.7s}
           const sorted = Object.entries(counts).sort((x,y) => y[1]-x[1]);
           const countryCode = sorted[0][0];
           const matching = rows.filter(x => x.cc === countryCode);
-          const cityRows = matching.filter(x => x.city);
-          const city = cityRows.length >= 2 && cityRows.every(x => x.city.toLowerCase() === cityRows[0].city.toLowerCase()) ? cityRows[0].city : '';
           const best = matching.find(x => x.country) || matching[0];
-          return { success:true, country_code:countryCode, country:best.country || '', region:city ? (best.region || '') : '', city, ip:best.ip || '', location_precision:city ? 'provider-consensus' : 'country-only' };
+          // IP databases are not reliable enough to identify a Hong Kong district or a city.
+          // Use IP only for country-level defaults; never present a guessed city as the visitor's location.
+          return { success:true, country_code:countryCode, country:best.country || '', region:'', city:'', ip:best.ip || '', location_precision:'country-only' };
         })();
       }
       return ipInfoPromise;
@@ -1978,7 +1978,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         visited_page: pageName,
         timestamp: Date.now()
       };
-      const ipLoc = ipRes ? [ipRes.city, ipRes.region, ipRes.country].filter(Boolean).join(', ') : '定位解析中...';
+      const ipLoc = ipRes ? (ipRes.country || ipRes.country_code || '未知地區') + '（IP 國家級估算）' : '定位解析中...';
       base.location = ipLoc;
       base.coords = null;
       saveLogToFirebase(base);
