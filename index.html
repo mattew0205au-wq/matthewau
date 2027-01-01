@@ -1665,6 +1665,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     };
 
     let currentLang = 'zh-HK';
+    let visitorCountryCode = null;
     let isEditMode = false;
     const originalTexts = {};
     let customTexts = {};
@@ -1675,7 +1676,8 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     const LANGUAGE_OPTIONS=[['zh-HK','繁體中文','hk'],['en','English','gb'],['zh-CN','简体中文','cn'],['ja','日本語','jp'],['ko','한국어','kr'],['fr','Français','fr'],['es','Español','es'],['pt','Português','pt'],['ar','العربية','sa'],['de','Deutsch','de'],['ru','Русский','ru']];
     const langFlag=c=>'<img class="currency-flag-img" src="https://flagcdn.com/'+c+'.svg" alt="" aria-hidden="true">';
     function renderLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p.querySelector('[data-language-options]');if(!m||m.dataset.ready)return;m.innerHTML=LANGUAGE_OPTIONS.map(([c,n,f])=>'<button type="button" class="currency-picker-option" role="option" data-lang="'+c+'" onclick="selectSiteLanguage(\''+c+'\')">'+langFlag(f)+'<span>'+n+'</span></button>').join('');m.dataset.ready='1';});syncLanguagePickers();}
-    function syncLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const o=LANGUAGE_OPTIONS.find(x=>x[0]===currentLang)||LANGUAGE_OPTIONS[0],f=p.querySelector('[data-language-flag]'),n=p.querySelector('[data-language-label]');if(f)f.innerHTML=langFlag(o[2]);if(n)n.textContent=o[1];const m=p._languageMenu||p.querySelector('[data-language-options]');if(m)m.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===currentLang)));});}
+    function syncLanguagePickers(){document.querySelectorAll('[data-language-picker]').forEach(p=>{const o=LANGUAGE_OPTIONS.find(x=>x[0]===currentLang)||LANGUAGE_OPTIONS[0],f=p.querySelector('[data-language-flag]'),n=p.querySelector('[data-language-label]');if(f){f.innerHTML=langFlag(visitorCountryCode||o[2]);const img=f.querySelector('img');if(img)img.onerror=()=>{img.onerror=null;img.src='https://flagcdn.com/'+o[2]+'.svg';};}if(n)n.textContent=o[1];const m=p._languageMenu||p.querySelector('[data-language-options]');if(m)m.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===currentLang)));});}
+    async function refreshVisitorLanguageFlag(){const info=await getIpInfo();const cc=String(info&&info.country_code||'').toLowerCase();if(/^[a-z]{2}$/.test(cc)){visitorCountryCode=cc;syncLanguagePickers();}}
     function toggleLanguagePicker(id){const p=$(id),m=p&&(p._languageMenu||p.querySelector('[data-language-options]')),b=p&&p.querySelector('button[aria-haspopup="listbox"]');if(!p||!m||!b)return;const wasOpen=!m.classList.contains('hidden');document.querySelectorAll('[data-language-picker]').forEach(q=>{const x=q._languageMenu||q.querySelector('[data-language-options]');if(x){x.classList.add('hidden');if(x.parentElement!==q)q.appendChild(x);x.removeAttribute('style');}const t=q.querySelector('button[aria-haspopup="listbox"]');if(t)t.setAttribute('aria-expanded','false');});if(wasOpen)return;p._languageMenu=m;document.body.appendChild(m);m.classList.remove('hidden');m.style.cssText='position:fixed!important;z-index:2147483647!important;opacity:1!important;pointer-events:auto!important;';const r=b.getBoundingClientRect(),w=Math.max(170,r.width),h=Math.min(300,innerHeight-24);m.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';m.style.width=w+'px';m.style.maxHeight=h+'px';m.style.top=Math.min(innerHeight-h-12,r.bottom+6)+'px';b.setAttribute('aria-expanded','true');}
     document.addEventListener('click',e=>{if(e.target.closest('[data-language-picker]')||e.target.closest('[data-language-options]'))return;document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p._languageMenu||p.querySelector('[data-language-options]');if(m){m.classList.add('hidden');if(m.parentElement!==p)p.appendChild(m);m.removeAttribute('style');}const b=p.querySelector('button[aria-haspopup="listbox"]');if(b)b.setAttribute('aria-expanded','false');});});
     function selectSiteLanguage(c){document.querySelectorAll('[data-language-picker]').forEach(p=>{const m=p._languageMenu||p.querySelector('[data-language-options]');if(m){m.classList.add('hidden');if(m.parentElement!==p)p.appendChild(m);m.removeAttribute('style');}const b=p.querySelector('button[aria-haspopup="listbox"]');if(b)b.setAttribute('aria-expanded','false');});changeLanguage(c);}
@@ -2766,6 +2768,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       initGrayscaleSync();
       initMarqueeSync();
       chooseFirstVisitLanguage();
+      refreshVisitorLanguageFlag();
       const h = location.hash.slice(1);
       const isNewsItemHash = focusNewsHash(h);
       const startTab = isNewsItemHash ? 'news' : (TABS.includes(h) ? h : 'home');
