@@ -1842,6 +1842,28 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       paypal_label:"PayPal / บัตรเครดิตหรือบัตรเดบิต"
     };
 
+
+    // Complete the newer payment, currency and contact UI labels for every locale.
+    const localeUiExtras = {
+      'zh-HK': { crypto_name:"加密貨幣",crypto_sub:"支援多種加密貨幣",fx_fee_note:"非港幣金額已包含 15% 服務費",paypal_usd_note:"PayPal 不支援此貨幣，將改以美元付款：",send_proof_email:"以電郵提交付款證明",send_proof_wa:"透過 WhatsApp 通知",paypal_label:"PayPal／信用卡" },
+      en: { crypto_name:"Cryptocurrency",crypto_sub:"Supports multiple cryptocurrencies",fx_fee_note:"Amounts in currencies other than HKD include a 15% service fee",paypal_usd_note:"PayPal does not support this currency; payment will be made in USD:",send_proof_email:"Send payment proof by email",send_proof_wa:"Notify via WhatsApp",paypal_label:"PayPal / Credit or debit card" },
+      'zh-CN': { crypto_name:"加密货币",crypto_sub:"支持多种加密货币",fx_fee_note:"非港币金额已包含 15% 服务费",paypal_usd_note:"PayPal 不支持此货币，将改用美元付款：",send_proof_email:"通过电子邮件提交付款证明",send_proof_wa:"通过 WhatsApp 通知",paypal_label:"PayPal／信用卡" },
+      ja: { crypto_name:"暗号資産",crypto_sub:"複数の暗号資産に対応",fx_fee_note:"香港ドル以外の金額には15%のサービス料が含まれます",paypal_usd_note:"PayPalはこの通貨に対応していないため、米ドルで決済されます：",send_proof_email:"支払い証明をメールで送信",send_proof_wa:"WhatsAppで通知",paypal_label:"PayPal／クレジットカード・デビットカード" },
+      ko: { crypto_name:"암호화폐",crypto_sub:"다양한 암호화폐 지원",fx_fee_note:"HKD 이외 통화 금액에는 서비스 수수료 15%가 포함됩니다",paypal_usd_note:"PayPal은 이 통화를 지원하지 않아 USD로 결제됩니다:",send_proof_email:"결제 증빙을 이메일로 보내기",send_proof_wa:"WhatsApp으로 알리기",paypal_label:"PayPal / 신용카드 또는 체크카드" },
+      fr: { crypto_name:"Cryptomonnaies",crypto_sub:"Prise en charge de plusieurs cryptomonnaies",fx_fee_note:"Les montants dans une devise autre que HKD incluent des frais de service de 15 %",paypal_usd_note:"PayPal ne prend pas en charge cette devise ; le paiement sera effectué en USD :",send_proof_email:"Envoyer le justificatif de paiement par e-mail",send_proof_wa:"Notifier via WhatsApp",paypal_label:"PayPal / carte de crédit ou de débit" },
+      es: { crypto_name:"Criptomonedas",crypto_sub:"Admite varias criptomonedas",fx_fee_note:"Los importes en monedas distintas del HKD incluyen una comisión de servicio del 15 %",paypal_usd_note:"PayPal no admite esta moneda; el pago se realizará en USD:",send_proof_email:"Enviar el comprobante de pago por correo electrónico",send_proof_wa:"Avisar por WhatsApp",paypal_label:"PayPal / tarjeta de crédito o débito" },
+      pt: { crypto_name:"Criptomoedas",crypto_sub:"Suporta várias criptomoedas",fx_fee_note:"Os valores noutras moedas que não HKD incluem uma taxa de serviço de 15%",paypal_usd_note:"O PayPal não suporta esta moeda; o pagamento será efetuado em USD:",send_proof_email:"Enviar comprovativo de pagamento por e-mail",send_proof_wa:"Notificar por WhatsApp",paypal_label:"PayPal / cartão de crédito ou débito" },
+      de: { crypto_name:"Kryptowährungen",crypto_sub:"Unterstützt mehrere Kryptowährungen",fx_fee_note:"Beträge in anderen Währungen als HKD enthalten eine Servicegebühr von 15 %",paypal_usd_note:"PayPal unterstützt diese Währung nicht; die Zahlung erfolgt in USD:",send_proof_email:"Zahlungsnachweis per E-Mail senden",send_proof_wa:"Über WhatsApp benachrichtigen",paypal_label:"PayPal / Kredit- oder Debitkarte" },
+      ru: { crypto_name:"Криптовалюты",crypto_sub:"Поддерживаются различные криптовалюты",fx_fee_note:"Суммы не в HKD включают сервисный сбор 15%",paypal_usd_note:"PayPal не поддерживает эту валюту; оплата будет произведена в USD:",send_proof_email:"Отправить подтверждение оплаты по электронной почте",send_proof_wa:"Уведомить через WhatsApp",paypal_label:"PayPal / кредитная или дебетовая карта" },
+      ar: { crypto_name:"العملات المشفّرة",crypto_sub:"يدعم عدة عملات مشفّرة",fx_fee_note:"تشمل المبالغ بغير دولار هونغ كونغ رسوم خدمة بنسبة 15٪",paypal_usd_note:"لا يدعم PayPal هذه العملة؛ سيتم الدفع بالدولار الأمريكي:",send_proof_email:"إرسال إثبات الدفع عبر البريد الإلكتروني",send_proof_wa:"الإشعار عبر WhatsApp",paypal_label:"PayPal / بطاقة ائتمان أو خصم" },
+      id: { crypto_name:"Mata uang kripto",crypto_sub:"Mendukung berbagai mata uang kripto",fx_fee_note:"Jumlah dalam mata uang selain HKD sudah termasuk biaya layanan 15%",paypal_usd_note:"PayPal tidak mendukung mata uang ini; pembayaran akan dilakukan dalam USD:",send_proof_email:"Kirim bukti pembayaran melalui email",send_proof_wa:"Beri tahu melalui WhatsApp",paypal_label:"PayPal / kartu kredit atau debit" },
+      vi: { crypto_name:"Tiền mã hóa",crypto_sub:"Hỗ trợ nhiều loại tiền mã hóa",fx_fee_note:"Số tiền không dùng HKD đã bao gồm phí dịch vụ 15%",paypal_usd_note:"PayPal không hỗ trợ loại tiền này; khoản thanh toán sẽ được thực hiện bằng USD:",send_proof_email:"Gửi bằng chứng thanh toán qua email",send_proof_wa:"Thông báo qua WhatsApp",paypal_label:"PayPal / thẻ tín dụng hoặc thẻ ghi nợ" },
+      th: { crypto_name:"สกุลเงินดิจิทัล",crypto_sub:"รองรับสกุลเงินดิจิทัลหลากหลายประเภท",fx_fee_note:"ยอดเงินที่ไม่ใช่ HKD รวมค่าบริการ 15% แล้ว",paypal_usd_note:"PayPal ไม่รองรับสกุลเงินนี้ ระบบจะชำระเงินเป็น USD:",send_proof_email:"ส่งหลักฐานการชำระเงินทางอีเมล",send_proof_wa:"แจ้งผ่าน WhatsApp",paypal_label:"PayPal / บัตรเครดิตหรือบัตรเดบิต" }
+    };
+    Object.entries(localeUiExtras).forEach(([locale, values]) => {
+      i18nData[locale] = Object.assign({}, i18nData[locale] || i18nData.en, values);
+    });
+
     let currentLang = 'zh-HK';
     // Shared visitor country code is declared with the language state above.
     let isEditMode = false;
