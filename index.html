@@ -691,6 +691,18 @@ html.has-intro .hero-actions{animation-delay:1.7s}
 .hero-btn.is-primary{background:var(--ma-teal);border-color:var(--ma-teal)}
 .hero-btn.is-primary:hover{background:#1ea0b5;border-color:#1ea0b5}
 @media (prefers-reduced-motion:reduce){.ma-wave-hero-rule{animation:none!important;width:64px}.hero-actions{animation:none!important;opacity:1}}
+
+    /* Accessibility and motion preferences: preserve the existing visual identity. */
+    :focus-visible { outline: 3px solid #188799 !important; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 </style>
 </head>
 <body class="antialiased">
@@ -1468,7 +1480,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       words_p1:"Добро пожаловать на мой официальный сайт! Я ценю независимое мышление, свободу и демократическое развитие общества. Здесь я делюсь своими взглядами, жизненным опытом и наблюдениями за актуальными событиями.",
       words_p2:"Будь то футбол, командная работа и стремление к высоким результатам или изучение технологий и создание цифровых проектов, я сохраняю энтузиазм и настойчивость.",
       words_p3:"Спасибо всем, кто поддерживает меня. Я продолжу публиковать здесь новости и обновления.",
-      signature_name:"Matthew Au", listen_spotify:"Слушать в Spotify", promo_kicker:"Авторская песня",
+      signature_name:"Matthew Au", quote_churchill_author:"—— Уинстон Черчилль", quote_napoleon_author:"—— Наполеон Бонапарт", listen_spotify:"Слушать в Spotify", promo_kicker:"Авторская песня",
       promo_text:"Моя авторская песня «嚴在心事» уже доступна на музыкальных платформах.", promo_later:"Позже",
       shop_title:"Официальный магазин", prod1_title:"Индивидуальные футбольные тренировки Matthew Au",
       btn_buy_now:"Условия и оплата", prod2_title:"Поддержать меня",
@@ -2130,6 +2142,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     function languageForCountry(countryCode) {
       const cc = (countryCode || '').toUpperCase();
       if (['DE','AT'].includes(cc)) return 'de';
+      if (['RU','BY','KZ','KG'].includes(cc)) return 'ru';
       if (['AR','BO','CL','CO','CR','CU','DO','EC','SV','GQ','GT','HN','MX','NI','PA','PY','PE','PR','ES','UY','VE'].includes(cc)) return 'es';
       if (['BR','PT','AO','MZ','CV','GW','ST','TL'].includes(cc)) return 'pt';
       if (['SA','AE','QA','KW','BH','OM','JO','EG','IQ','LB','SY','YE','PS','MA','DZ','TN','LY','SD'].includes(cc)) return 'ar';
