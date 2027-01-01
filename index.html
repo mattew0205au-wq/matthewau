@@ -1501,6 +1501,36 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       send_proof_email:"Отправить подтверждение оплаты по электронной почте",
       send_proof_wa:"Уведомить через WhatsApp"
     });
+    // Complete Russian UI coverage for keys that were previously inheriting English.
+    Object.assign(i18nData.ru, {
+      political_view_desc:"Я выступаю за демократию и развитие свободного общества и против авторитарного правления.",
+      review1_author:"Аноним — 11.02.2023", review2_author:"Аноним — 07.06.2023",
+      news_1:"Я приветствую визит президента США в Китай и сотрудничество с китайской стороной.",
+      news_3:"Моя авторская песня «嚴在心事» уже выпущена. Слушайте её на основных музыкальных платформах.",
+      news_2_body:"27-го числа около двух часов ночи мой официальный аккаунт в социальных сетях (@mattew0205_au) подвергся взлому. Публиковались изображения, связанные с финансовым мошенничеством. Я рассматриваю возможность обращения в полицию и принятия правовых мер.",
+      news_2_sub:"Я решительно осуждаю захват чужих аккаунтов и финансовое мошенничество и требую немедленно прекратить эти действия и возместить ущерб.",
+      opt_hkd:"HKD (гонконгский доллар)", opt_usd:"USD (доллар США)", opt_cny:"CNY (китайский юань)", opt_eur:"EUR (евро)", opt_twd:"TWD (новый тайваньский доллар)",
+      cookie_text:"Этот сайт использует файлы cookie и аналогичные технологии, например для статистики посещений и рекламы. Нажимая «Принять», вы соглашаетесь с их использованием. Изменить выбор можно в настройках cookie внизу страницы. Подробнее:",
+      pay_terms_prefix:"Оплачивая заказ, вы подтверждаете, что прочитали и принимаете",
+      alipay_name:"AlipayHK", alipay_sub:"Перевод напрямую по QR-коду", alipay_show:"Показать QR-код ➔",
+      alipay_amount_label:"Сумма перевода (HKD):", alipay_note:"После перевода сохраните снимок экрана и отправьте его по электронной почте, указав номер заказа.",
+      fps_note:"Укажите номер заказа в примечании к переводу. После оплаты сохраните подтверждение и сообщите нам по электронной почте.",
+      last_used:"Использовалось ранее", alipay_qr_missing:"Не удалось загрузить QR-код. Используйте PayPal или свяжитесь с нами по электронной почте.",
+      news_more:"Показать ещё", news_none:"Подходящие новости не найдены", guide_title:"Что делать после оплаты?",
+      guide_1:"Сохраните подтверждение оплаты (для криптовалюты — хэш транзакции TxID).",
+      guide_2:"Отправьте подтверждение и номер заказа на info@matthewau.cc.cd.",
+      guide_3:"После проверки мы ответим вам по электронной почте.",
+      contact_wait:"Подождите немного перед повторной отправкой.",
+      contact_invalid:"Введите корректные имя, адрес электронной почты и сообщение.",
+      amount_invalid:"Введите допустимую сумму (от 1 до 1 000 000).",
+      copy:"Копировать", copied:"Скопировано", share:"Поделиться",
+      footer_rights:"Все права защищены", admin_login:"Вход администратора",
+      ph_news_search:"Поиск новостей", ph_amount:"Другая сумма",
+      btc_sub:"Только сеть Bitcoin", eth_sub:"Только сеть Ethereum",
+      btc_title:"Оплатить Bitcoin", eth_title:"Оплатить Ethereum",
+      addr_label:"Адрес получателя:", crypto_note:"Сумма рассчитывается по курсу на день перевода. Перед оплатой подтвердите детали по электронной почте. Используйте только указанную сеть. После перевода отправьте хэш транзакции (TxID) и номер заказа.",
+      pay_receiver:"Получатель:", pay_go:"Перейти к оплате ➔", pay_order_ref:"Номер заказа:"
+    });
     Object.entries({'zh-HK':'非港幣金額已包含 15% 服務費',en:'Non-HKD prices include a 15% service fee','zh-CN':'非港币金额已包含 15% 服务费',ja:'香港ドル以外の金額には15%の手数料が含まれます',ko:'홍콩달러 외 금액에는 15% 수수료가 포함됩니다',fr:'Les montants hors HKD incluent 15 % de frais de service',es:'Los importes que no son en HKD incluyen un 15 % de comisión',pt:'Valores fora de HKD incluem 15% de taxa de serviço',de:'Beträge außerhalb HKD enthalten 15 % Servicegebühr',ru:'Суммы не в HKD включают сервисный сбор 15%',ar:'المبالغ بغير دولار هونغ كونغ تشمل رسوم خدمة 15%'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].fx_fee_note = v; });
     Object.entries({'zh-HK':'加密貨幣',en:'Cryptocurrency','zh-CN':'加密货币',ja:'暗号資産',ko:'암호화폐',fr:'Cryptomonnaie',es:'Criptomoneda',pt:'Criptomoeda',ar:'العملات الرقمية',de:'Kryptowährung',ru:'Криптовалюта'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_name = v; });
     Object.entries({'zh-HK':'支援多種加密貨幣',en:'Many cryptocurrencies supported','zh-CN':'支持多种加密货币',ja:'複数の暗号資産に対応',ko:'다양한 암호화폐 지원',fr:'Plusieurs cryptomonnaies acceptées',es:'Varias criptomonedas admitidas',pt:'Várias criptomoedas aceitas',ar:'ندعم عدة عملات رقمية',de:'Viele Kryptowährungen werden unterstützt',ru:'Поддерживается множество криптовалют'}).forEach(([l,v]) => { if (i18nData[l]) i18nData[l].crypto_sub = v; });
@@ -1861,23 +1891,34 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     function getIpInfo() {
       if (!ipInfoPromise) {
         ipInfoPromise = (async () => {
-          try {
-            const c = new AbortController();
-            const timer = setTimeout(() => c.abort(), 4000);
-            const r = await fetch('https://ipwho.is/', { signal: c.signal });
-            clearTimeout(timer);
-            const j = await r.json();
-            if (j && j.success) return j;
-            throw new Error('primary failed');
-          } catch (e) {
-            try { // 備援：ipapi.co
-              const c2 = new AbortController(); const t2 = setTimeout(() => c2.abort(), 4000);
-              const r2 = await fetch('https://ipapi.co/json/', { signal: c2.signal }); clearTimeout(t2);
-              const k = await r2.json();
-              if (!k || !k.country_code) return null;
-              return { success: true, ip: k.ip, country_code: k.country_code, country: k.country_name, region: k.region, city: k.city, is_eu: k.in_eu === true };
-            } catch (e2) { return null; }
-          }
+          // IP databases can disagree substantially on city-level locations.
+          // Compare independent country results; only expose a city when providers agree.
+          const safeJson = async (url) => {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3500);
+            try { const response = await fetch(url, { signal: controller.signal, cache: 'no-store' }); if (!response.ok) return null; return await response.json(); }
+            catch (_) { return null; } finally { clearTimeout(timer); }
+          };
+          const [a,b,c] = await Promise.all([
+            safeJson('https://ipwho.is/'),
+            safeJson('https://ipapi.co/json/'),
+            safeJson('https://api.country.is/')
+          ]);
+          const rows = [
+            a && a.success && a.country_code ? { cc:String(a.country_code).toUpperCase(), city:a.city || '', region:a.region || '', country:a.country || '', ip:a.ip || '' } : null,
+            b && b.country_code ? { cc:String(b.country_code).toUpperCase(), city:b.city || '', region:b.region || '', country:b.country_name || '', ip:b.ip || '' } : null,
+            c && c.country ? { cc:String(c.country).toUpperCase(), city:'', region:'', country:'', ip:c.ip || '' } : null
+          ].filter(Boolean);
+          if (!rows.length) return null;
+          const counts = {};
+          rows.forEach(x => counts[x.cc] = (counts[x.cc] || 0) + 1);
+          const sorted = Object.entries(counts).sort((x,y) => y[1]-x[1]);
+          const countryCode = sorted[0][0];
+          const matching = rows.filter(x => x.cc === countryCode);
+          const cityRows = matching.filter(x => x.city);
+          const city = cityRows.length >= 2 && cityRows.every(x => x.city.toLowerCase() === cityRows[0].city.toLowerCase()) ? cityRows[0].city : '';
+          const best = matching.find(x => x.country) || matching[0];
+          return { success:true, country_code:countryCode, country:best.country || '', region:city ? (best.region || '') : '', city, ip:best.ip || '', location_precision:city ? 'provider-consensus' : 'country-only' };
         })();
       }
       return ipInfoPromise;
@@ -2111,7 +2152,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         if (/^zh-(cn|sg|hans)/.test(tag)) { chosen = 'zh-CN'; break; }
         if (tag.startsWith('zh')) { chosen = 'zh-HK'; break; }
         const base = tag.split('-')[0];
-        if (['en','ja','ko','fr','es','pt','ar','de','hi'].includes(base)) { chosen = base; break; }
+        if (['en','ja','ko','fr','es','pt','ar','de','ru'].includes(base)) { chosen = base; break; }
       }
       if (chosen) { changeLanguage(chosen); return; }
       changeLanguage('en', false);
@@ -2294,14 +2335,16 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       XOF: { members: ['BJ','BF','CI','GW','ML','NE','SN','TG'], representative: 'CI' }
     };
     function currencyFlagMarkup(code) {
+      // TWD uses the ROC national flag for visitors outside mainland China.
+      // Mainland-China visitors see a neutral plum-blossom emblem instead.
+      if (code === 'TWD' && visitorCountryCode === 'CN') {
+        const plum = '<svg class="currency-flag-img" viewBox="0 0 48 32" role="img" aria-label="梅花旗" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="32" rx="2" fill="#fff"/><path d="M24 5l3.4 5.2 6.1-1.1-1.1 6.1 5.2 3.4-5.2 3.4 1.1 6.1-6.1-1.1L24 32l-3.4-5.2-6.1 1.1 1.1-6.1-5.2-3.4 5.2-3.4-1.1-6.1 6.1 1.1z" fill="#164b9a" transform="translate(0 -2)"/><circle cx="24" cy="17" r="5.3" fill="#d52b35"/><circle cx="24" cy="17" r="2" fill="#fff"/></svg>';
+        return plum;
+      }
       const shared = SHARED_CURRENCY_COUNTRIES[code];
       let country = '';
       if (shared) {
-        // Visitors inside the currency union see their own national flag.
-        // Visitors elsewhere see the largest member-country's flag as the representative.
-        country = shared.members.includes(visitorCountryCode)
-          ? visitorCountryCode.toLowerCase()
-          : shared.representative.toLowerCase();
+        country = shared.members.includes(visitorCountryCode) ? visitorCountryCode.toLowerCase() : shared.representative.toLowerCase();
       } else {
         country = CURRENCY_FLAG_COUNTRIES[code] || (code[0] !== 'X' && code !== 'ANG' ? code.slice(0, 2).toLowerCase() : '');
       }
@@ -2315,11 +2358,11 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       refreshCurrencyMenus();
       syncCurrencyPickers();
     }).catch(() => {});
-    const CUR_TEXT = {'zh-HK':['＋ 更多貨幣','− 收起','搜尋貨幣…'],en:['+ More currencies','− Show less','Search currencies…'],'zh-CN':['＋ 更多货币','− 收起','搜索货币…'],ja:['＋ その他の通貨','− 閉じる','通貨を検索…'],ko:['+ 더 많은 통화','− 접기','통화 검색…'],fr:['+ Plus de devises','− Réduire','Rechercher une devise…'],es:['+ Más monedas','− Ver menos','Buscar moneda…'],pt:['+ Mais moedas','− Ver menos','Pesquisar moeda…'],de:['+ Weitere Währungen','− Weniger','Währung suchen…'],ru:['+ और मुद्राएँ','− कम दिखाएँ','मुद्रा खोजें…'],ar:['+ المزيد من العملات','− عرض أقل','ابحث عن عملة…']};
+    const CUR_TEXT = {'zh-HK':['＋ 更多貨幣','− 收起','搜尋貨幣…'],en:['+ More currencies','− Show less','Search currencies…'],'zh-CN':['＋ 更多货币','− 收起','搜索货币…'],ja:['＋ その他の通貨','− 閉じる','通貨を検索…'],ko:['+ 더 많은 통화','− 접기','통화 검색…'],fr:['+ Plus de devises','− Réduire','Rechercher une devise…'],es:['+ Más monedas','− Ver menos','Buscar moneda…'],pt:['+ Mais moedas','− Ver menos','Pesquisar moeda…'],de:['+ Weitere Währungen','− Weniger','Währung suchen…'],ru:['+ Другие валюты','− Свернуть','Поиск валюты…'],ar:['+ المزيد من العملات','− عرض أقل','ابحث عن عملة…']};
     function curText(i) { return (CUR_TEXT[currentLang] || CUR_TEXT.en)[i]; }
     const LOCAL_CURRENCY_NAMES = {
-      TVD: { 'zh-HK': '圖瓦盧元', en: 'Tuvaluan dollar', 'zh-CN': '图瓦卢元', ja: 'ツバル・ドル', ko: '투발루 달러', fr: 'dollar tuvaluan', es: 'dólar tuvaluano', pt: 'dólar tuvaluano', de: 'Tuvaluischer Dollar', ru: 'तुवालुआई डॉलर', ar: 'دولار توفالو' },
-      KID: { 'zh-HK': '基里巴斯元', en: 'Kiribati dollar', 'zh-CN': '基里巴斯元', ja: 'キリバス・ドル', ko: '키리바시 달러', fr: 'dollar de Kiribati', es: 'dólar de Kiribati', pt: 'dólar de Quiribati', de: 'Kiribati-Dollar', ru: 'किरिबाती डॉलर', ar: 'دولار كيريباتي' }
+      TVD: { 'zh-HK': '圖瓦盧元', en: 'Tuvaluan dollar', 'zh-CN': '图瓦卢元', ja: 'ツバル・ドル', ko: '투발루 달러', fr: 'dollar tuvaluan', es: 'dólar tuvaluano', pt: 'dólar tuvaluano', de: 'Tuvaluischer Dollar', ru: 'доллар Тувалу', ar: 'دولار توفالو' },
+      KID: { 'zh-HK': '基里巴斯元', en: 'Kiribati dollar', 'zh-CN': '基里巴斯元', ja: 'キリバス・ドル', ko: '키리바시 달러', fr: 'dollar de Kiribati', es: 'dólar de Kiribati', pt: 'dólar de Quiribati', de: 'Kiribati-Dollar', ru: 'доллар Кирибати', ar: 'دولار كيريباتي' }
     };
     function currencyName(c) { const local = LOCAL_CURRENCY_NAMES[c]; if (local) return local[currentLang] || local.en; try { return new Intl.DisplayNames([currentLang], { type: 'currency' }).of(c); } catch (e) { return ''; } }
     function refreshCurrencyMenus() {
