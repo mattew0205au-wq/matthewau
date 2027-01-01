@@ -1915,12 +1915,14 @@ html.has-intro .hero-actions{animation-delay:1.7s}
           // IPinfo is the primary provider for city/region estimates.
           // This unauthenticated legacy endpoint is limited to 1,000 requests/day per visitor IP.
           const primary = await safeJson('https://ipinfo.io/json');
-          if (primary && primary.country) {
-            const countryCode = String(primary.country).toUpperCase();
+          if (primary && (primary.country_code || primary.country)) {
+            const countryCode = String(primary.country_code || primary.country).toUpperCase();
+            const countryName = primary.country_name ||
+              (countryCode.length === 2 ? (new Intl.DisplayNames(['en'], { type:'region' }).of(countryCode) || countryCode) : countryCode);
             return {
               success:true,
               country_code:countryCode,
-              country:primary.country,
+              country:countryName,
               region:primary.region || '',
               city:primary.city || '',
               ip:primary.ip || '',
