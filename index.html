@@ -80,7 +80,7 @@
   
   <!-- Google AdSense：改由下方 loadAds() 在符合同意規則後才載入（歐盟訪客須先按「接受」） -->
 
-  <script>document.documentElement.classList.add('js');try{var __t=localStorage.getItem('theme');if(!__t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)__t='dark';if(__t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}try{if(sessionStorage.getItem('intro_seen')!=='1'){sessionStorage.setItem('intro_seen','1');document.documentElement.classList.add('has-intro');}}catch(e){}try{if(localStorage.getItem('site_grayscale_mode')==='1')document.documentElement.classList.add('grayscale-mode');}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');window.__siteBootFallback=function(){document.documentElement.classList.remove('js','has-intro');var intro=document.getElementById('intro');if(intro)intro.remove();};window.addEventListener('error',window.__siteBootFallback);window.addEventListener('unhandledrejection',window.__siteBootFallback);setTimeout(function(){if(!window.__siteBootComplete)window.__siteBootFallback();},5000);try{var __t=localStorage.getItem('theme');if(!__t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)__t='dark';if(__t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}try{if(sessionStorage.getItem('intro_seen')!=='1'){sessionStorage.setItem('intro_seen','1');document.documentElement.classList.add('has-intro');}}catch(e){}try{if(localStorage.getItem('site_grayscale_mode')==='1')document.documentElement.classList.add('grayscale-mode');}catch(e){}</script>
   
   <!-- FontAwesome 圖標庫 -->
 
@@ -3035,6 +3035,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       initUX3();
       { const hadIntro = document.documentElement.classList.contains('has-intro'); consentReady.then(() => setTimeout(maybeShowPromo, hadIntro ? 1900 : 900)); }
       if (lsGet('admin_hint') === '1') ensureAuth().catch(() => { });
+      window.__siteBootComplete = true;
     });
   </script>
 
