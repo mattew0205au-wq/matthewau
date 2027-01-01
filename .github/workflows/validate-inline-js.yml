@@ -47,7 +47,7 @@ jobs:
         run: |
           npm init -y >/dev/null
           npm install --no-save playwright >/dev/null
-          npx playwright install chromium
+          npx playwright install --with-deps chromium > /tmp/playwright-install.log 2>&1 || { cat /tmp/playwright-install.log; exit 1; }
           python3 -m http.server 8000 >/tmp/http.log 2>&1 &
           SERVER_PID=$!
           sleep 2
@@ -87,4 +87,5 @@ jobs:
             /tmp/syntax.log
             /tmp/browser-report.json
             /tmp/http.log
+            /tmp/playwright-install.log
           if-no-files-found: warn
