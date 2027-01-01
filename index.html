@@ -443,6 +443,12 @@ html.has-intro .ma-wave-hero svg{animation:heroSvgIn 1.1s cubic-bezier(.22,1,.36
   .consent-banner{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .back-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+.contact-field{display:grid;gap:6px}
+.contact-field-error{margin:0;color:#b42318;font-size:.82rem;font-weight:600;line-height:1.45}
+.contact-field-error::before{content:"!";display:inline-grid;place-items:center;width:16px;height:16px;margin-inline-end:6px;border:1.5px solid currentColor;border-radius:50%;font-size:.68rem;vertical-align:1px}
+.contact-field input.is-invalid,.contact-field textarea.is-invalid{border-color:#b42318!important;box-shadow:0 0 0 2px rgba(180,35,24,.12)}
+.contact-field input:focus-visible,.contact-field textarea:focus-visible{outline:2px solid var(--ma-teal);outline-offset:2px}
+html[data-theme="dark"] .contact-field-error{color:#ff8b80}
 .contact-status{min-height:1.4em;margin-top:12px;font-size:.85rem;font-weight:600;text-align:center}
 .contact-status.ok{color:#0d6b4f}.contact-status.err{color:#b42318}
 #contact-submit.is-loading{opacity:.8;cursor:progress}
@@ -883,10 +889,19 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     <section class="max-w-3xl mx-auto px-6 py-20 text-center scroll-fade">
       <h2 id="editable-contact-title" class="text-3xl font-bold text-amber-600/90 mb-2 editable-element" data-i18n="contact_title">與我聯絡</h2>
       <p id="editable-contact-sub" class="text-gray-300 mb-8 editable-element" data-i18n="contact_sub">歡迎來信！</p>
-      <form onsubmit="handleContact(event)" class="space-y-4 text-left max-w-xl mx-auto mb-12">
-        <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" placeholder="名稱" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_name">
-        <input type="email" id="contact-email" name="email" autocomplete="email" maxlength="200" placeholder="電子郵件*" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_email">
-        <textarea rows="4" id="contact-msg" name="message" maxlength="5000" placeholder="訊息" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_msg"></textarea>
+      <form onsubmit="handleContact(event)" novalidate class="space-y-4 text-left max-w-xl mx-auto mb-12">
+        <div class="contact-field">
+          <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" placeholder="名稱" aria-describedby="contact-name-error" class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_name">
+          <p id="contact-name-error" class="contact-field-error" role="alert" hidden></p>
+        </div>
+        <div class="contact-field">
+          <input type="email" id="contact-email" name="email" autocomplete="email" maxlength="200" placeholder="電子郵件*" aria-describedby="contact-email-error" class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_email">
+          <p id="contact-email-error" class="contact-field-error" role="alert" hidden></p>
+        </div>
+        <div class="contact-field">
+          <textarea rows="4" id="contact-msg" name="message" maxlength="5000" placeholder="訊息" aria-describedby="contact-msg-error" class="w-full p-3 bg-gray-800 border border-gray-700 text-white rounded focus:border-amber-600 focus:outline-none" data-i18n-ph="ph_msg"></textarea>
+          <p id="contact-msg-error" class="contact-field-error" role="alert" hidden></p>
+        </div>
           <p id="contact-count" class="text-xs text-gray-400 text-right mt-1" aria-hidden="true">0 / 5000</p>
         <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
         <button type="submit" id="contact-submit" style="color: #ffffff !important;" class="w-full py-3.5 bg-amber-700 text-white font-bold text-base tracking-wider rounded hover:bg-amber-600 transition cursor-pointer shadow" data-i18n="btn_send">傳送</button>
@@ -1905,12 +1920,62 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     function closeAdminModal() { closeModal('admin-modal'); }
 
     function contactStatus(msg, ok) { const el = $('contact-status'); if (!el) return; el.textContent = msg; el.className = 'contact-status ' + (ok ? 'ok' : 'err'); }
-  async function handleContact(e) {
+    const CONTACT_VALIDATION_TEXT = {
+      'zh-HK': ['請輸入名稱。','請輸入電子郵件地址。','請填寫正確的電郵地址。','請輸入訊息。'],
+      en: ['Please enter your name.','Please enter your email address.','Please enter a valid email address.','Please enter a message.'],
+      'zh-CN': ['请输入名称。','请输入电子邮箱地址。','请填写正确的邮箱地址。','请输入消息内容。'],
+      ja: ['名前を入力してください。','メールアドレスを入力してください。','正しいメールアドレスを入力してください。','メッセージを入力してください。'],
+      ko: ['이름을 입력해 주세요.','이메일 주소를 입력해 주세요.','올바른 이메일 주소를 입력해 주세요.','메시지를 입력해 주세요.'],
+      fr: ['Veuillez saisir votre nom.','Veuillez saisir votre adresse e-mail.','Veuillez saisir une adresse e-mail valide.','Veuillez saisir un message.'],
+      es: ['Introduce tu nombre.','Introduce tu correo electrónico.','Introduce un correo electrónico válido.','Introduce un mensaje.'],
+      pt: ['Insira o seu nome.','Insira o seu endereço de e-mail.','Insira um endereço de e-mail válido.','Insira uma mensagem.'],
+      de: ['Bitte geben Sie Ihren Namen ein.','Bitte geben Sie Ihre E-Mail-Adresse ein.','Bitte geben Sie eine gültige E-Mail-Adresse ein.','Bitte geben Sie eine Nachricht ein.'],
+      ru: ['Введите имя.','Введите адрес электронной почты.','Введите корректный адрес электронной почты.','Введите сообщение.'],
+      ar: ['يرجى إدخال الاسم.','يرجى إدخال عنوان البريد الإلكتروني.','يرجى إدخال عنوان بريد إلكتروني صحيح.','يرجى إدخال الرسالة.']
+    };
+    function contactValidationText(index) { return (CONTACT_VALIDATION_TEXT[currentLang] || CONTACT_VALIDATION_TEXT.en)[index]; }
+    function setContactFieldError(id, message) {
+      const input = $(id), error = $(id + '-error');
+      if (!input || !error) return;
+      error.textContent = message || '';
+      error.hidden = !message;
+      input.classList.toggle('is-invalid', !!message);
+      if (message) input.setAttribute('aria-invalid','true');
+      else input.removeAttribute('aria-invalid');
+    }
+    function validateContactField(id) {
+      const value = $(id).value.trim();
+      let message = '';
+      if (id === 'contact-name' && !value) message = contactValidationText(0);
+      else if (id === 'contact-email') {
+        if (!value) message = contactValidationText(1);
+        else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) message = contactValidationText(2);
+      } else if (id === 'contact-msg' && !value) message = contactValidationText(3);
+      setContactFieldError(id, message);
+      return !message;
+    }
+    function initContactValidation() {
+      ['contact-name','contact-email','contact-msg'].forEach(id => {
+        const input = $(id);
+        if (!input) return;
+        input.addEventListener('blur', () => validateContactField(id));
+        input.addEventListener('input', () => {
+          if (input.getAttribute('aria-invalid') === 'true') validateContactField(id);
+        });
+      });
+    }
+    async function handleContact(e) {
       e.preventDefault();
       const t = i18nData[currentLang];
       if ($('contact-website').value) { e.target.reset(); return contactStatus(t.contact_ok, true); } // honeypot
+      const fields = ['contact-name','contact-email','contact-msg'];
+      const valid = fields.map(validateContactField);
+      if (valid.includes(false)) {
+        contactStatus('', false);
+        $(fields[valid.indexOf(false)]).focus();
+        return;
+      }
       const name = $('contact-name').value.trim(), email = $('contact-email').value.trim(), message = $('contact-msg').value.trim();
-      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return contactStatus(t.contact_invalid, false);
       const last = Number(lsGet('last_contact_ts')) || 0;
       if (Date.now() - last < 30000) return contactStatus(t.contact_wait, false);
       if (!db) return contactStatus(t.contact_fail, false);
@@ -2706,6 +2771,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       const startTab = isNewsItemHash ? 'news' : (TABS.includes(h) ? h : 'home');
       if (!isNewsItemHash) showTab(startTab, true);
       { const inp = $('custom-amount-input'); if (inp) inp.addEventListener('input', () => { setCustomAmountError(''); syncPresetActiveState(); }); }
+      initContactValidation();
       { const sc = lsGet('last_currency'); if (sc && RATES[sc] && !NON_STANDARD_CURRENCIES.has(sc)) { currencyChosenByUser = true; selectedCurrency = sc; } }
       renderCurrencyPickers();
       renderLanguagePickers();
