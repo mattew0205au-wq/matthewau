@@ -593,6 +593,7 @@ html[data-theme="dark"] body .hover\:bg-amber-600:hover,html[data-theme="dark"] 
 .consent-banner p{flex:1 1 320px;margin:0}
 .consent-banner a{color:#092847;text-decoration:underline}
 .consent-actions{display:flex;gap:10px;flex:0 0 auto}
+.consent-preferences{display:grid;gap:9px;margin:12px 0;font-size:.9rem}.consent-preferences label{display:flex;align-items:center;gap:9px}.consent-preferences input{width:17px;height:17px;accent-color:#188799}.consent-preferences p{margin:0;color:#aebbc2;font-size:.8rem}.consent-actions{display:flex;flex-wrap:wrap;gap:8px}.consent-actions button{min-height:40px;padding:8px 13px;border-radius:8px;cursor:pointer}
 .consent-actions button{padding:9px 22px;border-radius:999px;font-weight:700;font-size:.85rem;border:1px solid #092847;background:#fff;color:#092847;cursor:pointer;transition:background .2s,color .2s}
 .consent-actions button:hover{background:#092847;color:#fff}
 @keyframes bannerIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -1240,11 +1241,17 @@ html.has-intro .hero-actions{animation-delay:1.7s}
   <button type="button" id="back-top" class="back-top" aria-label="回到頂部 / Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
 
   <!-- 歐盟／GDPR Cookie 同意橫額（只對歐盟等地區 IP 顯示） -->
-  <div id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-labelledby="consent-text" hidden>
-    <p id="consent-text"><span data-i18n="cookie_text">本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見</span> <a href="privacy.html" onclick="return openLegalPage('privacy.html')" data-i18n="privacy_policy">隱私權政策</a></p>
+  <div id="consent-banner" class="consent-banner" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="consent-text" hidden>
+    <p id="consent-text">本站使用必要技術維持網站運作。只有在您選擇同意後，才會啟用可選的訪客統計。詳見 <a href="privacy.html" onclick="return openLegalPage('privacy.html')">私隱權政策</a>。</p>
+    <div class="consent-preferences">
+      <label><input type="checkbox" checked disabled> <span id="consent-essential-label">必要技術（必須）</span></label>
+      <label><input type="checkbox" id="consent-analytics-toggle"> <span id="consent-analytics-label">訪客統計（可選）</span></label>
+      <p id="consent-ads-notice">歐洲地區的廣告功能暫不啟用，直至完成所需的認證同意管理設定。</p>
+    </div>
     <div class="consent-actions">
-      <button type="button" id="consent-reject" onclick="setConsent('denied')" data-i18n="cookie_reject">拒絕</button>
-      <button type="button" id="consent-accept" onclick="setConsent('granted')" data-i18n="cookie_accept">接受</button>
+      <button type="button" id="consent-reject" onclick="setConsent('reject')">拒絕非必要項目</button>
+      <button type="button" id="consent-allow-analytics" onclick="setConsent('allow-analytics')">允許統計</button>
+      <button type="button" id="consent-save" onclick="setConsent('save')">儲存選擇</button>
     </div>
   </div>
 
@@ -1982,6 +1989,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       updateShopCurrencySetting(selectedCurrency, false);
       document.documentElement.lang = lang;
       if (window.renderSiteTurnstile) window.renderSiteTurnstile(lang);
+      if (typeof setCookieCopy === 'function') setCookieCopy();
     }
 
     // 自訂文字：依語言分開儲存，只存「與預設不同」的部分
@@ -2363,9 +2371,39 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     function saveLogToFirebase(data) {
       if (db) db.ref('visitor_logs').push(data).catch(() => { });
     }
+    function getCookiePreferences() {
+      try {
+        const value = JSON.parse(lsGet('cookie_preferences') || 'null');
+        return value && value.version === 2 ? value : null;
+      } catch (_) { return null; }
+    }
+    function setCookieCopy() {
+      const copy = {
+        'zh-HK':['必要技術（必須）','訪客統計（可選）','歐洲地區的廣告功能暫不啟用，直至完成所需的認證同意管理設定。','拒絕非必要項目','允許統計','儲存選擇','本站使用必要技術維持網站運作。只有在您選擇同意後，才會啟用可選的訪客統計。'],
+        'en':['Strictly necessary technologies (required)','Visitor analytics (optional)','Advertising is disabled in the EU/EEA, UK and Switzerland until the required certified consent-management setup is in place.','Reject optional','Allow analytics','Save choices','We use strictly necessary technologies to operate the site. Optional visitor analytics runs only if you choose to allow it.'],
+        'zh-CN':['必要技术（必需）','访客统计（可选）','在完成所需的认证同意管理设置前，欧洲地区暂不启用广告。','拒绝非必要项目','允许统计','保存选择','本站使用必要技术维持网站运行。只有在您选择同意后，才会启用可选的访客统计。'],
+        'ja':['必須技術（必須）','訪問分析（任意）','必要な認証済み同意管理設定が整うまで、欧州地域では広告を無効にします。','任意項目を拒否','分析を許可','選択を保存','サイト運営に必要な技術を使用します。任意の訪問分析は、許可を選択した場合にのみ有効になります。'],
+        'ko':['필수 기술(필수)','방문자 분석(선택)','필요한 인증 동의 관리 설정이 완료될 때까지 유럽 지역 광고를 비활성화합니다.','선택 항목 거부','분석 허용','선택 저장','사이트 운영에 필요한 기술을 사용합니다. 선택형 방문자 분석은 허용한 경우에만 활성화됩니다.'],
+        'fr':['Technologies strictement nécessaires (obligatoires)','Statistiques de visite (facultatives)','La publicité est désactivée dans l’UE/EEE, au Royaume-Uni et en Suisse jusqu’à la mise en place d’un mécanisme de consentement certifié requis.','Refuser les options','Autoriser les statistiques','Enregistrer mes choix','Nous utilisons les technologies nécessaires au fonctionnement du site. Les statistiques facultatives ne sont activées que si vous les autorisez.'],
+        'es':['Tecnologías estrictamente necesarias (obligatorias)','Estadísticas de visitas (opcional)','La publicidad está desactivada en la UE/EEE, Reino Unido y Suiza hasta disponer de la configuración certificada de consentimiento requerida.','Rechazar opcionales','Permitir estadísticas','Guardar opciones','Utilizamos tecnologías necesarias para el funcionamiento del sitio. Las estadísticas opcionales solo se activan si las autoriza.'],
+        'pt':['Tecnologias estritamente necessárias (obrigatórias)','Estatísticas de visitas (opcional)','A publicidade está desativada na UE/EEE, Reino Unido e Suíça até existir a configuração certificada de consentimento exigida.','Rejeitar opcionais','Permitir estatísticas','Guardar escolhas','Utilizamos tecnologias necessárias ao funcionamento do site. As estatísticas opcionais só são ativadas se as autorizar.'],
+        'de':['Unbedingt erforderliche Technologien (notwendig)','Besucherstatistik (optional)','Werbung ist in EU/EWR, Vereinigtem Königreich und der Schweiz deaktiviert, bis die erforderliche zertifizierte Einwilligungsverwaltung eingerichtet ist.','Optionale ablehnen','Statistik erlauben','Auswahl speichern','Wir verwenden notwendige Technologien für den Betrieb der Website. Optionale Besucherstatistiken werden nur aktiviert, wenn Sie zustimmen.'],
+        'ru':['Строго необходимые технологии (обязательно)','Статистика посещений (необязательно)','Реклама отключена в ЕС/ЕЭЗ, Великобритании и Швейцарии до настройки необходимого сертифицированного управления согласием.','Отклонить необязательное','Разрешить статистику','Сохранить выбор','Мы используем необходимые технологии для работы сайта. Необязательная статистика включается только с вашего разрешения.'],
+        'ar':['التقنيات الضرورية تمامًا (مطلوبة)','إحصاءات الزيارات (اختياري)','الإعلانات معطلة في الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا حتى إعداد إدارة موافقة معتمدة.','رفض الاختياري','السماح بالإحصاءات','حفظ الاختيارات','نستخدم التقنيات الضرورية لتشغيل الموقع. ولا تُفعّل إحصاءات الزيارات الاختيارية إلا إذا وافقت.'],
+        'id':['Teknologi yang benar-benar diperlukan (wajib)','Analitik pengunjung (opsional)','Iklan dinonaktifkan di UE/EEA, Inggris Raya, dan Swiss sampai pengelolaan persetujuan tersertifikasi yang diwajibkan tersedia.','Tolak opsional','Izinkan analitik','Simpan pilihan','Kami menggunakan teknologi yang diperlukan untuk menjalankan situs. Analitik pengunjung opsional hanya aktif jika Anda mengizinkannya.'],
+        'vi':['Công nghệ thực sự cần thiết (bắt buộc)','Phân tích lượt truy cập (tùy chọn)','Quảng cáo bị tắt tại EU/EEA, Vương quốc Anh và Thụy Sĩ cho đến khi có cấu hình quản lý đồng ý được chứng nhận theo yêu cầu.','Từ chối tùy chọn','Cho phép phân tích','Lưu lựa chọn','Chúng tôi sử dụng công nghệ cần thiết để vận hành trang web. Phân tích tùy chọn chỉ được bật khi bạn cho phép.'],
+        'th':['เทคโนโลยีที่จำเป็นอย่างเคร่งครัด (จำเป็น)','สถิติผู้เข้าชม (ไม่บังคับ)','ปิดโฆษณาในสหภาพยุโรป/เขตเศรษฐกิจยุโรป สหราชอาณาจักร และสวิตเซอร์แลนด์ จนกว่าจะตั้งค่าระบบจัดการความยินยอมที่ได้รับการรับรองตามข้อกำหนด','ปฏิเสธรายการที่ไม่จำเป็น','อนุญาตสถิติ','บันทึกตัวเลือก','เราใช้เทคโนโลยีที่จำเป็นต่อการทำงานของเว็บไซต์ สถิติผู้เข้าชมที่ไม่จำเป็นจะเปิดใช้เมื่อคุณอนุญาตเท่านั้น。']
+      };
+      const v = copy[currentLang] || copy.en;
+      const ids = ['consent-essential-label','consent-analytics-label','consent-ads-notice','consent-reject','consent-allow-analytics','consent-save','consent-text'];
+      ids.forEach((id,i)=>{const el=$(id);if(el){if(id==='consent-text'){el.firstChild.textContent=v[6]+' ';}else el.textContent=v[i];}});
+    }
     async function trackUserAnalytics(pageName) {
       await consentReady;
-      if (consentRequired && getConsent() !== 'granted') return; // 歐盟訪客未同意：不記錄
+      if (consentRequired) {
+        const prefs = getCookiePreferences();
+        if (!prefs || prefs.analytics !== true) return;
+      }
       const ipRes = await getIpInfo();
       const base = {
         ip: (ipRes && ipRes.ip) || '未知',
@@ -2396,24 +2434,40 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5676302736000722';
       document.head.appendChild(s);
     }
-    function showConsentBanner() { const b = $('consent-banner'); if (b) b.hidden = false; }
-    function setConsent(v) {
-      lsSet('cookie_consent', v);
-      $('consent-banner').hidden = true;
+    function showConsentBanner() {
+      setCookieCopy();
+      const b = $('consent-banner');
+      if (b) {
+        const prefs = getCookiePreferences();
+        const toggle = $('consent-analytics-toggle');
+        if (toggle) toggle.checked = !!(prefs && prefs.analytics === true);
+        b.hidden = false;
+      }
+    }
+    function setConsent(action) {
+      if (!consentRequired) return;
+      const previous = getCookiePreferences();
+      const analytics = action === 'allow-analytics' ? true :
+        action === 'reject' ? false : !!($('consent-analytics-toggle') && $('consent-analytics-toggle').checked);
+      const prefs = { version:2, essential:true, analytics, advertising:false, updatedAt:new Date().toISOString() };
+      lsSet('cookie_preferences', JSON.stringify(prefs));
+      const banner = $('consent-banner');
+      if (banner) banner.hidden = true;
       setTimeout(maybeShowPromo, 500);
-      if (v === 'granted') { loadAds(); trackUserAnalytics(currentTab); }
-      else if (adsLoaded) location.reload(); // 撤回同意：重新載入以停止廣告腳本
+      if (analytics) trackUserAnalytics(currentTab);
+      if ((previous && previous.analytics && !analytics) || adsLoaded) location.reload();
     }
     async function initConsent() {
       const j = await getIpInfo();
-      // 查唔到 IP 地區時，保守處理：當作需要同意
+      // IP 地區無法判定時採取保守設定；EU/EEA/英國/瑞士訪客先作選擇。
       consentRequired = j ? (j.is_eu === true || CONSENT_REGIONS.includes(j.country_code)) : true;
-      if (!consentRequired) { loadAds(); }
-      else {
+      if (!consentRequired) {
+        loadAds();
+      } else {
         const btn = $('cookie-settings-btn'); if (btn) btn.classList.remove('hidden');
-        const c = getConsent();
-        if (c === 'granted') loadAds();
-        else if (!c) showConsentBanner();
+        const prefs = getCookiePreferences();
+        // 舊版單一「接受」紀錄不等同分類同意，必須重新取得明確選擇。
+        if (!prefs) showConsentBanner();
       }
       consentResolve();
     }
