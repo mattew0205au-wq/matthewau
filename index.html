@@ -2374,7 +2374,9 @@ html.has-intro .hero-actions{animation-delay:1.7s}
     function getCookiePreferences() {
       try {
         const value = JSON.parse(lsGet('cookie_preferences') || 'null');
-        return value && value.version === 2 ? value : null;
+        if (!value || value.version !== 2 || !value.updatedAt) return null;
+        const age = Date.now() - Date.parse(value.updatedAt);
+        return Number.isFinite(age) && age >= 0 && age <= 180 * 24 * 60 * 60 * 1000 ? value : null;
       } catch (_) { return null; }
     }
     function setCookieCopy() {
