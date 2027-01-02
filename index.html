@@ -337,6 +337,8 @@
     .skip-link:focus{transform:translateY(0);outline:3px solid #42c6d6!important;outline-offset:3px}
     #main-content{scroll-margin-top:88px}
     #page-home,#page-words,#page-news,#page-shop{scroll-margin-top:88px}
+    /* Prevent the news page container from showing a persistent teal focus outline; keep focus indicators on interactive controls. */
+    #page-news:focus,#page-news:focus-visible{outline:none!important;outline-offset:0!important}
     #back-top{bottom:22px;transition:opacity .2s ease,transform .2s ease,background-color .2s ease}
     #back-top:hover{background:#eef5f6}
     @media(max-width:767px){
