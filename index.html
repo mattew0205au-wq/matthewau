@@ -734,6 +734,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       }
     }
 </style>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="antialiased">
   <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -904,6 +905,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         </div>
           <p id="contact-count" class="text-xs text-gray-400 text-right mt-1" aria-hidden="true">0 / 5000</p>
         <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
+        <div class="cf-turnstile flex justify-center" data-sitekey="0x4AAAAAAHNhE44ZC5dLfiw4"></div>
         <button type="submit" id="contact-submit" style="color: #ffffff !important;" class="w-full py-3.5 bg-amber-700 text-white font-bold text-base tracking-wider rounded hover:bg-amber-600 transition cursor-pointer shadow" data-i18n="btn_send">傳送</button>
           <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
       </form>
@@ -2224,16 +2226,24 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       const last = Number(lsGet('last_contact_ts')) || 0;
       if (Date.now() - last < 30000) return contactStatus(t.contact_wait, false);
       if (!db) return contactStatus(t.contact_fail, false);
+      const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || '';
+      if (!turnstileToken) return contactStatus(t.contact_fail, false);
       const btn = $('contact-submit');
       btn.disabled = true; btn.classList.add('is-loading'); contactStatus('', true);
       try {
+        const verification = await fetch('/api/turnstile-verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: turnstileToken }) });
+        const verificationResult = await verification.json();
+        if (!verification.ok || !verificationResult.success) throw new Error('Turnstile verification failed');
         await db.ref('contact_messages').push({ name: name.slice(0, 100), email: email.slice(0, 200), message: message.slice(0, 5000), timestamp: Date.now(), lang: currentLang });
         lsSet('last_contact_ts', String(Date.now()));
         e.target.reset();
         contactStatus(t.contact_ok, true);
       } catch (err) {
         contactStatus(t.contact_fail, false);
-      } finally { btn.disabled = false; btn.classList.remove('is-loading'); }
+      } finally {
+        btn.disabled = false; btn.classList.remove('is-loading');
+        if (window.turnstile) window.turnstile.reset();
+      }
     }
 
     // ===== 訪客統計（行為維持原樣，僅修正寫入方式與裝置判斷） =====
