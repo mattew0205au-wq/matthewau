@@ -1252,7 +1252,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
   <footer class="bg-black py-8 text-center text-xs text-gray-500 border-t border-gray-900 space-y-3 scroll-fade">
     <p><span>© 2026 Matthew Au</span> — <span data-i18n="footer_rights">保留所有權利</span></p>
     <div class="flex justify-center flex-wrap gap-6 text-gray-400">
-      <a href="privacy.html" class="hover:underline cursor-pointer" data-i18n="privacy_policy">隱私權政策</a>
+      <a href="privacy.html" onclick="return openLegalPage('privacy.html')" class="hover:underline cursor-pointer" data-i18n="privacy_policy">隱私權政策</a>
       <a href="terms.html" onclick="return openLegalPage('terms.html')" class="hover:underline cursor-pointer" data-i18n="terms_of_use">網站使用條款及免責聲明</a>
       <a href="https://kwokfenix.net" target="_blank" rel="noopener noreferrer" class="hover:underline cursor-pointer">KWOKFENIX.NET</a>
       <button type="button" id="cookie-settings-btn" onclick="showConsentBanner()" class="hidden hover:underline cursor-pointer footer-admin-btn" data-i18n="cookie_settings">Cookie 設定</button>
@@ -2208,7 +2208,10 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       pt: ['Insira o seu nome.','Insira o seu endereço de e-mail.','Insira um endereço de e-mail válido.','Insira uma mensagem.'],
       de: ['Bitte geben Sie Ihren Namen ein.','Bitte geben Sie Ihre E-Mail-Adresse ein.','Bitte geben Sie eine gültige E-Mail-Adresse ein.','Bitte geben Sie eine Nachricht ein.'],
       ru: ['Введите имя.','Введите адрес электронной почты.','Введите корректный адрес электронной почты.','Введите сообщение.'],
-      ar: ['يرجى إدخال الاسم.','يرجى إدخال عنوان البريد الإلكتروني.','يرجى إدخال عنوان بريد إلكتروني صحيح.','يرجى إدخال الرسالة.']
+      ar: ['يرجى إدخال الاسم.','يرجى إدخال عنوان البريد الإلكتروني.','يرجى إدخال عنوان بريد إلكتروني صحيح.','يرجى إدخال الرسالة.'],
+      id: ['Silakan masukkan nama Anda.','Silakan masukkan alamat email Anda.','Silakan masukkan alamat email yang valid.','Silakan masukkan pesan Anda.'],
+      vi: ['Vui lòng nhập tên của bạn.','Vui lòng nhập địa chỉ email.','Vui lòng nhập địa chỉ email hợp lệ.','Vui lòng nhập nội dung tin nhắn.'],
+      th: ['โปรดกรอกชื่อของคุณ','โปรดกรอกที่อยู่อีเมล','โปรดกรอกที่อยู่อีเมลที่ถูกต้อง','โปรดกรอกข้อความ']
     };
     function contactValidationText(index) { return (CONTACT_VALIDATION_TEXT[currentLang] || CONTACT_VALIDATION_TEXT.en)[index]; }
     function setContactFieldError(id, message) {
