@@ -20,4 +20,24 @@
     const pack=(window.PRIVACY_TRANSLATIONS||{})[lang];
     if(pack && Array.isArray(pack.sections) && !pack.sections.some(s=>s[0]===extra[lang][0])) pack.sections.push(extra[lang]);
   });
+  const retention = {
+    en:"Your optional analytics choice is stored in local storage for up to 180 days, after which the Site asks you to choose again. You can change or withdraw it at any time through Cookie Settings in the footer.",
+    "zh-CN":"您的可选分析选择会保存在本地存储中，最长为180天；期满后本站会再次征求您的选择。您也可随时通过页尾的 Cookie 设置更改或撤回。",
+    ja:"任意の分析に関する選択はローカルストレージに最長180日間保存され、その後は再度選択を求めます。フッターのCookie設定からいつでも変更または撤回できます。",
+    ko:"선택형 분석에 관한 선택은 로컬 저장소에 최대 180일 동안 저장되며, 이후 다시 선택을 요청합니다. 페이지 하단의 쿠키 설정에서 언제든지 변경하거나 철회할 수 있습니다.",
+    fr:"Votre choix concernant les statistiques facultatives est conservé dans le stockage local pendant 180 jours au maximum ; le Site vous demandera ensuite de choisir à nouveau. Vous pouvez le modifier ou le retirer à tout moment dans les paramètres des cookies du pied de page.",
+    es:"Su elección sobre las estadísticas opcionales se guarda en el almacenamiento local durante un máximo de 180 días; después, el Sitio volverá a solicitarla. Puede cambiarla o retirarla en cualquier momento desde la configuración de cookies del pie de página.",
+    pt:"A sua escolha relativa às estatísticas opcionais é guardada no armazenamento local por um máximo de 180 dias; depois, o Site voltará a pedir uma escolha. Pode alterá-la ou retirá-la a qualquer momento nas definições de cookies no rodapé.",
+    de:"Ihre Auswahl zu optionalen Statistiken wird bis zu 180 Tage im lokalen Speicher gespeichert; danach bittet die Website erneut um eine Auswahl. Sie können sie jederzeit über die Cookie-Einstellungen im Fußbereich ändern oder widerrufen.",
+    ru:"Ваш выбор в отношении необязательной аналитики хранится в локальном хранилище не более 180 дней; после этого сайт снова запросит ваш выбор. Вы можете изменить или отозвать его в любое время через настройки файлов cookie внизу страницы.",
+    ar:"يُحفظ اختيارك بشأن التحليلات الاختيارية في التخزين المحلي لمدة تصل إلى 180 يومًا، وبعدها سيطلب الموقع اختيارك مرة أخرى. ويمكنك تغييره أو سحبه في أي وقت من إعدادات ملفات تعريف الارتباط أسفل الصفحة.",
+    id:"Pilihan Anda untuk analitik opsional disimpan di penyimpanan lokal hingga 180 hari; setelah itu Situs akan meminta pilihan kembali. Anda dapat mengubah atau menariknya kapan saja melalui Pengaturan Cookie di bagian footer.",
+    vi:"Lựa chọn của bạn về phân tích tùy chọn được lưu trong bộ nhớ cục bộ tối đa 180 ngày; sau đó Trang web sẽ yêu cầu bạn chọn lại. Bạn có thể thay đổi hoặc rút lại bất cứ lúc nào trong phần Cài đặt Cookie ở chân trang.",
+    th:"ตัวเลือกเกี่ยวกับสถิติที่ไม่จำเป็นของคุณจะถูกเก็บไว้ในพื้นที่จัดเก็บในเครื่องไม่เกิน 180 วัน หลังจากนั้นเว็บไซต์จะขอให้เลือกอีกครั้ง คุณสามารถเปลี่ยนหรือถอนตัวเลือกได้ทุกเมื่อผ่านการตั้งค่า Cookie ที่ส่วนท้ายของหน้า"
+  };
+  Object.keys(retention).forEach(lang=>{
+    const pack=(window.PRIVACY_TRANSLATIONS||{})[lang];
+    const section=pack && pack.sections && pack.sections.find(s=>s[0]===extra[lang]?.[0]);
+    if(section && !section[1].includes(retention[lang])) section[1]+=" "+retention[lang];
+  });
 })();
