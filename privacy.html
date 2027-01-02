@@ -39,7 +39,7 @@ p{margin:9px 0}ul{padding-left:1.4rem}li{margin:7px 0}.contact{overflow-wrap:any
 <section class="section"><h2>七、您的資料權利</h2><p>視乎您所在地法律及相關例外，您可要求查閱、更正或刪除個人資料、限制或反對特定處理、要求資料可攜、撤回同意，或向相關資料保護監管機構提出投訴。香港《個人資料（私隱）條例》下的查閱及改正權利，按該條例及適用程序處理。</p><p>請透過 <a href="mailto:info@matthewau.cc.cd">info@matthewau.cc.cd</a> 提出請求，並說明所需協助。為防止未經授權披露，本站可要求合理且相稱的身份核實資料；不會例行要求您提供完整身份證明文件，亦不會收集超出核實所需的資料。對明顯無理、重複或法律容許拒絕的請求，本站可依法拒絕或收取法律容許的合理費用，並在適當情況下說明原因。</p><p>本站會按適用法律期限回覆。香港資料查閱要求一般須在收到要求後 40 日內遵守，或按法律規定發出延期通知。撤回同意不影響撤回前處理的合法性；如資料是提供您所要求服務的必要資料，撤回可能影響服務提供。</p></section>
 <section class="section"><h2>八、未成年人資料</h2><p>本站不會刻意要求未成年人提供超出使用相關功能所需的個人資料。若您未達所在地法律規定可自行同意資料處理的年齡，請在家長或監護人適當參與下使用涉及個人資料提交或付款的功能。若您認為未成年人向本站提交了不適當的個人資料，請聯絡本站以便評估及依法處理。</p></section>
 <section class="section"><h2>九、外部連結</h2><p>本站可能連結至第三方網站、社交媒體或支付平台。當您離開本站後，第三方如何處理資料由其自身政策及設定規管。請在提交資料前閱讀相關第三方的私隱政策；本站不控制第三方網站，但仍會履行適用法律對本站自身行為所規定的責任。</p></section>
-<section class="section"><h2>十、政策更新</h2><p>本站可能因網站功能、供應商或法律要求變更而修訂本政策。更新版本會刊登於本頁並修改「最後更新日期」。如屬重大變更且法律要求通知或重新取得同意，本站會採取適當通知或同意程序。繼續瀏覽本站不會取代法律要求的明確同意。</p><p>如有其他語言版本，繁體中文版本為解釋上的參考版本；但本條不會限制任何適用法律賦予您的權利。</p></section>
+<section class="section"><h2>十、政策更新</h2><p>本站可能因網站功能、供應商或法律要求變更而修訂本政策。更新版本會刊登於本頁並修改「最後更新日期」。如屬重大變更且法律要求通知或重新取得同意，本站會採取適當通知或同意程序。繼續瀏覽本站不會取代法律要求的明確同意。</p><p>語言及解釋：其他語言版本僅供閱讀參考；就不同語言版本之間的解釋而言，在適用法律容許的範圍內，以繁體中文（香港）版本為正式、具權威性及最終版本。本條不會排除或限制您依適用法律享有的任何強制性權利。</p></section>
 <section class="section"><h2>十一、適用法律及聯絡方式</h2><p>本政策按香港特別行政區法律及其他適用的強制性資料保障法律解釋。任何管轄或爭議條款均不會剝奪您依法享有的強制性權利或向監管機構投訴的權利。</p><p class="contact">私隱事宜、查閱或改正資料請聯絡：<a href="mailto:info@matthewau.cc.cd">info@matthewau.cc.cd</a><br>官方網站：<a href="https://matthewau.cc.cd/">https://matthewau.cc.cd/</a></p></section>
 <p class="note">本政策是網站資料處理安排的說明，並非對任何特定司法管轄區法律合規的保證。實際處理方式須與本站啟用的 Cookie、分析、託管及付款服務設定保持一致。</p>
 </main><footer>© 2027 Matthew Au · 保留所有權利</footer>
@@ -222,7 +222,7 @@ const X={
 };
 function escapeHtml(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function render(d,lang){
- const ex=extra[lang]||[d.title,'Terms of Use','Back to official website ←',d.date];
+ const ex=X[lang]?[X[lang].title,X[lang].nav,X[lang].back,X[lang].date]:[d.title,d.nav||'Terms of Use',d.back||'Back to official website ←',d.date];
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.title=d.title+'｜Matthew Au';
  const main=document.querySelector('main');
