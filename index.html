@@ -1114,7 +1114,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       </div>
 
       <p class="text-xs text-gray-400 mb-1"><span data-i18n="pay_order_ref">訂單編號：</span><strong id="order-ref" class="text-white"></strong> <button type="button" class="copy-btn" style="margin-inline-start:8px;padding:3px 12px" onclick="copyText($('order-ref').textContent,this)" data-i18n="copy">複製</button></p>
-      <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="terms.html" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
+      <p class="text-xs text-gray-400 mb-5"><span data-i18n="pay_terms_prefix">付款即表示您已閱讀並同意</span> <a href="terms.html" onclick="return openLegalPage('terms.html')" class="underline text-amber-500" data-i18n="terms_of_use">網站使用條款及免責聲明</a></p>
 
       <div class="space-y-4">
         <div class="fx-fee-note" data-i18n="fx_fee_note" hidden>非港幣金額已包含 15% 服務費</div>
@@ -1241,7 +1241,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
 
   <!-- 歐盟／GDPR Cookie 同意橫額（只對歐盟等地區 IP 顯示） -->
   <div id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-labelledby="consent-text" hidden>
-    <p id="consent-text"><span data-i18n="cookie_text">本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見</span> <a href="privacy.html" data-i18n="privacy_policy">隱私權政策</a></p>
+    <p id="consent-text"><span data-i18n="cookie_text">本網站會使用 Cookie 及類似技術（如瀏覽統計、廣告）。按「接受」即表示你同意；你可隨時透過頁尾「Cookie 設定」更改。詳見</span> <a href="privacy.html" onclick="return openLegalPage('privacy.html')" data-i18n="privacy_policy">隱私權政策</a></p>
     <div class="consent-actions">
       <button type="button" id="consent-reject" onclick="setConsent('denied')" data-i18n="cookie_reject">拒絕</button>
       <button type="button" id="consent-accept" onclick="setConsent('granted')" data-i18n="cookie_accept">接受</button>
