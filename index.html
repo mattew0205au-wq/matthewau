@@ -736,7 +736,33 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       }
     }
 </style>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+    window.__siteTurnstileWidgetId = null;
+    window.__siteTurnstileLang = function (lang) {
+      const map = {'zh-HK':'zh-tw','zh-CN':'zh','en':'en','ja':'ja','ko':'ko','fr':'fr','es':'es','pt':'pt','ar':'ar','de':'de','ru':'ru','id':'id','vi':'vi','th':'th'};
+      return map[lang] || 'auto';
+    };
+    window.onTurnstileApiReady = function () {
+      window.renderSiteTurnstile = function (lang) {
+        const box = document.getElementById('turnstile-container');
+        if (!box || !window.turnstile) return;
+        if (window.__siteTurnstileWidgetId !== null) {
+          try { window.turnstile.remove(window.__siteTurnstileWidgetId); } catch (e) {}
+          window.__siteTurnstileWidgetId = null;
+        }
+        box.replaceChildren();
+        window.__siteTurnstileWidgetId = window.turnstile.render(box, {
+          sitekey: '0x4AAAAAAHNhE44ZC5dLfiw4',
+          language: window.__siteTurnstileLang(lang || 'zh-HK'),
+          theme: 'auto'
+        });
+      };
+      let preferred = 'zh-HK';
+      try { preferred = localStorage.getItem('user_preferred_lang') || preferred; } catch (e) {}
+      window.renderSiteTurnstile(preferred);
+    };
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileApiReady" defer></script>
 </head>
 <body class="antialiased">
   <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -907,7 +933,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
         </div>
           <p id="contact-count" class="text-xs text-gray-400 text-right mt-1" aria-hidden="true">0 / 5000</p>
         <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
-        <div class="cf-turnstile flex justify-center" data-sitekey="0x4AAAAAAHNhE44ZC5dLfiw4"></div>
+        <div id="turnstile-container" class="flex justify-center" aria-label="Security verification"></div>
         <button type="submit" id="contact-submit" style="color: #ffffff !important;" class="w-full py-3.5 bg-amber-700 text-white font-bold text-base tracking-wider rounded hover:bg-amber-600 transition cursor-pointer shadow" data-i18n="btn_send">傳送</button>
           <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
       </form>
@@ -1954,6 +1980,7 @@ html.has-intro .hero-actions{animation-delay:1.7s}
       refreshCurrencyMenus();
       updateShopCurrencySetting(selectedCurrency, false);
       document.documentElement.lang = lang;
+      if (window.renderSiteTurnstile) window.renderSiteTurnstile(lang);
     }
 
     // 自訂文字：依語言分開儲存，只存「與預設不同」的部分
